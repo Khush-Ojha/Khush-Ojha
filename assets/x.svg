@@ -1,11 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="160" height="45" viewBox="0 0 160 45" role="img" aria-label="X">
-    <defs>
-      <clipPath id="cut"><rect width="160" height="45" rx="14"/></clipPath>
-      <linearGradient id="black" x1="0" y1="0" x2=".86" y2="1"><stop stop-color="#08090b"/><stop offset=".91" stop-color="#010102"/></linearGradient>
-    </defs>
-    <g clip-path="url(#cut)" font-family="Arial,'Liberation Sans',sans-serif">
-      <rect width="160" height="45" fill="url(#black)"/>
-      <g transform="translate(19 13)" fill="#e6e7eb"><path fill-rule="evenodd" d="M0 1H5.7L10 7 15 1H17L11 8.4 17.5 17H12L7.3 10.8 2.1 17H0L6.3 9.5ZM3 2.5L12.7 15.5H14.7L5 2.5Z"/></g>
-    <text x="44" y="27" fill="#e6e7eb" font-size="12" font-weight="bold">@syntax_free</text><path d="M134 27l10 -10m-9 0h9v9" stroke="#e9edf3" stroke-width="1.35" fill="none"/>
-    </g>
-  </svg>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="210" height="55" viewBox="0 0 210 55" role="img" aria-label="X @syntax_free">
+    <defs><clipPath id="edge"><rect x="-16" y="-16" width="226" height="71" rx="16"/></clipPath><radialGradient id="mist"><stop stop-color="#accdf0" stop-opacity=".47"/><stop offset=".43" stop-color="#92b9e3" stop-opacity=".175"/><stop offset="1" stop-color="#7c9dc3" stop-opacity="0"/></radialGradient>
+  </defs>
+    <g clip-path="url(#edge)" font-family="'Segoe UI',Arial,sans-serif"><rect width="210" height="55" fill="#000"/>
+    <path d="M0 .5H182" stroke="#202934"/>
+    <path d="M2 2h4.8L18 18h-4.8ZM2 18l6.6-7.5M11.4 9.5 18 2" transform="translate(31 19) scale(.86)" fill="none" stroke="#b6cee7" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="57" y="32.5" fill="#edf1f6" font-size="15" font-family="Consolas,'Liberation Mono',monospace" >@syntax_free</text>
+    <path d="M169.6 32l9 -9m-8 0h8v8" fill="none" stroke="#b6cee7" stroke-linecap="round" stroke-width="1.4"/></g></svg>

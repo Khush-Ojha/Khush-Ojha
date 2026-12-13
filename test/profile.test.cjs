@@ -6,7 +6,8 @@ const path=require('node:path');
 const {summary,calendar}=require('../scripts/stats.cjs');
 const {collect,contacts,avatarType}=require('../scripts/github.cjs');
 const {assemble,saved,portrait,sky}=require('../scripts/build.cjs');
-const {circuit}=require('../scripts/circuit.cjs');
+const {createPanels}=require('../scripts/panels.cjs');
+const {pose,drift,period,course,radius,labelFor,capacity,camera}=require('../scripts/circuit.cjs');
 const {profile,avatar}=saved();
 const today='2024-03-01';
 const now=new Date(today+'T12:00:00.000Z');
@@ -109,33 +110,109 @@ test('incomplete data prevents a refresh',async()=>{
   assert.throws(()=>summary({...profile,repositories:[]}),/Missing language/);
 });
 
-test('the projected circuit loops and the labels stay on screen throughout a lap',()=>{
-  const scene=circuit(summary(profile).languages,portrait(avatar),sky);
-  assert.ok(scene.render(0)===scene.render(scene.lap));
-  assert.ok(scene.render(0)!==scene.render(scene.lap/4));
-  for(let step=0;step<500;step++){
-    const positions=scene.cars.map((_,i)=>scene.pose(i,step*scene.lap/500));
-    for(const p of positions){
-      assert.ok(p.lx>p.w/2 && p.lx<1000-p.w/2);
-      assert.ok(p.ly>p.h/2 && p.ly<590-p.h/2);
-      for(const q of positions)if(q!==p){
-        assert.ok(Math.abs(p.lx-q.lx)>(p.w+q.w)/2 || Math.abs(p.ly-q.ly)>(p.h+q.h)/2);
+const {languages,dimensions,hero}=createPanels(profile,portrait(avatar),sky);
+test('three equal course sectors at 120-degree intervals',()=>{
+  const distances=[0,0,0];
+  course.forEach((p,i)=>{
+    const next=course[(i+1)%course.length];
+    distances[Math.floor(i*3/course.length)]+=Math.hypot(...p.map((v,k)=>next[k]-v));
+  });
+  assert.ok(Math.max(...distances)-Math.min(...distances)<1e-6);
+});
+test('the entire course is outside the terrain',()=>{
+  assert.ok(course.every(p=>Math.hypot(...p)>radius+20));
+});
+test('the star field, camera and cars loop on both layouts',()=>{
+  for(const small of [false,true])assert.ok(hero(small,0,false)===hero(small,period,false));
+});
+function sampleLap(languages){
+  const passes=languages.map(()=>({hidden:false,crossed:false}));
+  const d=dimensions(false);
+  for(let j=0;j<2000;j++){
+    const t=period*j/2000, movement=drift(t);
+    const cars=languages.map((_,i)=>pose(t,i,languages));
+    for(const [i,p] of cars.entries()){
+      if(p.radial<radius-20)passes[i][p.front?'crossed':'hidden']=true;
+      if(p.clearance<.15)continue;
+      const x=d.x+d.k*(movement.x+movement.k*p.lx),y=d.y+d.k*(movement.y+movement.k*p.ly);
+      const half=d.k*movement.k*p.width/2;
+      assert.ok(x-half>14&&x+half<d.w-14&&y>21&&y<d.h-21,'Keep labels within the scene');
+      for(const q of cars){
+        if(p!==q&&q.clearance>.15){
+          assert.ok(Math.abs(p.lx-q.lx)>(p.width+q.width)/2+3||Math.abs(p.ly-q.ly)>21,'Keep labels separated');
+        }
+        if(q.front||q.radial>radius-18){
+          const gap=Math.hypot(Math.max(0,Math.abs(q.x-p.lx)-p.width/2),Math.max(0,Math.abs(q.y-p.ly)-8));
+          assert.ok(gap>q.scale*30,'Keep the car visible');
+        }
       }
     }
   }
+  assert.ok(passes.every(x=>x.hidden&&x.crossed));
+}
+test('the foreground and far side both carry cars, with readable labels',()=>{
+  sampleLap(languages);
 });
-
+test('one to five simultaneous languages fit even with long names',()=>{
+  const rows=['TypeScript','JavaScript','Jupyter Notebook','Visual Basic .NET','A very long new language'];
+  for(let i=1;i<=capacity;i++){
+    const entries=rows.slice(0,i).map((name)=>({name,pct:(100/i).toFixed(1)+'%'}));
+    assert.ok(entries.every(row=>Array.from(labelFor(row.name)).length<=10));
+    sampleLap(entries);
+    for(const phone of [false,true]){
+      const image=hero(phone,0,false,'all',entries);
+      assert.equal((image.match(/id="car\d"/g)||[]).length,i);
+      assert.ok(image.includes(entries[i-1].name));
+      assert.ok(image.includes(labelFor(entries[i-1].name)));
+    }
+  }
+});
+test('a sixth language replaces a car only after entering the top five',()=>{
+  const usage={Go:600,Python:300,TypeScript:90,HTML:50,JavaScript:20};
+  const readRanks=bytes=>summary({
+    login:'Test',through:'2026-12-13',pinned:[],contributions:{},
+    repositories:[{name:'Example',stars:0,languages:{...usage,Rust:bytes}}]
+  }).languages;
+  const below=readRanks(10),promoted=readRanks(60);
+  assert.equal(below.length,5);
+  assert.deepEqual(below.map(row=>row.name),Object.keys(usage));
+  assert.deepEqual(promoted.map(row=>row.name),['Go','Python','TypeScript','Rust','HTML']);
+  const tracks=s=>Array.from(s.matchAll(/<path id="(?:far|near)" d="([^"]+)"/g),m=>m[1]);
+  const before=hero(false,0,false,'all',below);
+  const after=hero(false,0,false,'all',promoted);
+  assert.equal(tracks(before).length,2);
+  assert.deepEqual(tracks(before),tracks(after));
+  assert.ok(!before.includes('Rust')&&after.includes('Rust')&&!after.includes('JavaScript'));
+  sampleLap(promoted);
+});
+test('large input cannot add extra vehicles or change the frame',()=>{
+  const rows=Array.from({length:24},(_,i)=>({name:'Lang-'+i,pct:'4.2%'}));
+  for(const phone of [true,false]){
+    assert.ok(hero(phone,0,false,'all',rows)===hero(phone,0,false,'all',rows.slice(0,5)));
+  }
+  const {w,h,k}=dimensions(false);
+  for(let tick=0;tick<40;tick++){
+    const points=course.map(camera(tick));
+    const span=axis=>{
+      const values=points.map(p=>p[axis]);
+      return k*drift(tick).k*(Math.max(...values)-Math.min(...values));
+    };
+    assert.ok(span('x')<.47*w);
+    assert.ok(span('y')<.49*h);
+  }
+});
 test('saved data reproduces all linked images, including phone variants',()=>{
   const files=assemble(profile,avatar);
   const md=files['README.md'];
   const images=[...md.matchAll(/(?:src|srcset)="\.\/(assets\/[^"]+)"/g)].map(m=>m[1]);
   assert.deepEqual(images.sort(),Object.keys(files).filter(f=>f.startsWith('assets/')).sort());
-  assert.doesNotMatch(md,/href="(?!https:\/\/)/);
+  assert.doesNotMatch(md,/href="(?!(?:https:\/\/|mailto:))/);
   assert.match(files['assets/circuit.svg'],/<animateTransform\b/);
   for(const [file,svg] of Object.entries(files)){
     const actual=fs.readFileSync(path.resolve(__dirname,'..',file),'utf8').replace(/\r\n/g,'\n');
     assert.ok(actual===svg,'Rebuild '+file+' with node scripts/build.cjs');
     if(file.endsWith('.svg')){
+      assert.match(svg,/<rect width="\d+" height="\d+" fill="#000"\/>/,file);
       const markup=svg.replace(/data:image\/[^;"]+;base64,[^"]+/g,'');
       assert.ok(!/<script\b|href="https?:/i.test(markup),file+' must be self-contained');
       assert.ok(!/\b(NaN|Infinity)\b/.test(markup),file+' contains invalid coordinates');

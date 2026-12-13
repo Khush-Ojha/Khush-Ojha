@@ -1,15 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="417" height="182" viewBox="0 0 417 182" role="img" aria-label="Load-Balancer">
-    <defs>
-      <clipPath id="cut"><rect width="417" height="182" rx="14"/></clipPath>
-      <linearGradient id="black" x1="0" y1="0" x2=".86" y2="1"><stop stop-color="#08090b"/><stop offset=".91" stop-color="#010102"/></linearGradient>
-    </defs>
-    <g clip-path="url(#cut)" font-family="Arial,'Liberation Sans',sans-serif">
-      <rect width="417" height="182" fill="url(#black)"/>
-      <circle cx="272" cy="59" r="0.86" fill="#cdd7ea" opacity="0.30"/><circle cx="349" cy="20" r="0.25" fill="#cdd7ea" opacity="0.14"/><circle cx="228" cy="59" r="0.71" fill="#cdd7ea" opacity="0.42"/><circle cx="91" cy="91" r="0.61" fill="#cdd7ea" opacity="0.27"/><circle cx="76" cy="22" r="0.21" fill="#cdd7ea" opacity="0.31"/><circle cx="360" cy="34" r="0.71" fill="#cdd7ea" opacity="0.31"/><circle cx="133" cy="149" r="0.27" fill="#cdd7ea" opacity="0.51"/><circle cx="403" cy="82" r="0.60" fill="#cdd7ea" opacity="0.47"/><circle cx="219" cy="147" r="0.51" fill="#cdd7ea" opacity="0.40"/><circle cx="238" cy="151" r="0.46" fill="#cdd7ea" opacity="0.21"/><circle cx="87" cy="18" r="0.87" fill="#cdd7ea" opacity="0.22"/><circle cx="313" cy="92" r="0.45" fill="#cdd7ea" opacity="0.27"/><circle cx="188" cy="40" r="0.60" fill="#cdd7ea" opacity="0.50"/><circle cx="254" cy="34" r="0.70" fill="#cdd7ea" opacity="0.28"/><circle cx="278" cy="122" r="0.30" fill="#cdd7ea" opacity="0.49"/><circle cx="32" cy="114" r="0.82" fill="#cdd7ea" opacity="0.49"/><circle cx="23" cy="168" r="0.66" fill="#cdd7ea" opacity="0.12"/><circle cx="223" cy="118" r="0.38" fill="#cdd7ea" opacity="0.20"/><circle cx="369" cy="7" r="0.83" fill="#cdd7ea" opacity="0.42"/><circle cx="105" cy="143" r="0.87" fill="#cdd7ea" opacity="0.37"/><circle cx="240" cy="140" r="0.35" fill="#cdd7ea" opacity="0.37"/><circle cx="258" cy="76" r="0.46" fill="#cdd7ea" opacity="0.50"/><circle cx="249" cy="53" r="0.61" fill="#cdd7ea" opacity="0.14"/><circle cx="89" cy="100" r="0.52" fill="#cdd7ea" opacity="0.44"/><circle cx="80" cy="83" r="0.43" fill="#cdd7ea" opacity="0.41"/><circle cx="275" cy="11" r="0.76" fill="#cdd7ea" opacity="0.20"/><circle cx="372" cy="116" r="0.67" fill="#cdd7ea" opacity="0.44"/><circle cx="135" cy="113" r="0.71" fill="#cdd7ea" opacity="0.13"/><circle cx="357" cy="19" r="0.22" fill="#cdd7ea" opacity="0.25"/><circle cx="332" cy="13" r="0.79" fill="#cdd7ea" opacity="0.44"/>
-    <defs>
-      <linearGradient id="fade"><stop offset=".49" stop-color="#030405"/><stop offset=".64" stop-color="#030405" stop-opacity=".9"/><stop offset=".79" stop-color="#030405" stop-opacity=".2"/><stop offset="1" stop-color="#030405" stop-opacity="0"/></linearGradient>
-    </defs>
-    <g stroke="#aab3bf" stroke-width=".98" stroke-linejoin="round" fill="none" opacity=".62">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="418" height="166" viewBox="0 0 418 166" role="img" aria-label="Load-Balancer · Go · Distributes HTTP requests across backend servers.">
+    <defs><clipPath id="edge"><rect width="418" height="166" rx="16"/></clipPath><radialGradient id="mist"><stop stop-color="#accdf0" stop-opacity=".47"/><stop offset=".43" stop-color="#92b9e3" stop-opacity=".175"/><stop offset="1" stop-color="#7c9dc3" stop-opacity="0"/></radialGradient>
+  </defs>
+    <g clip-path="url(#edge)" font-family="'Segoe UI',Arial,sans-serif"><rect width="418" height="166" fill="#000"/><g fill="#d7e2ef"><circle cx="137" cy="132" r="0.37" opacity="0.13"/><circle cx="258" cy="165" r="0.27" opacity="0.58"/><circle cx="31" cy="29" r="0.94" opacity="0.32"/><circle cx="195" cy="116" r="0.25" opacity="0.12"/><circle cx="38" cy="41" r="0.29" opacity="0.41"/><circle cx="361" cy="84" r="0.74" opacity="0.48"/><circle cx="340" cy="41" r="0.26" opacity="0.14"/><circle cx="88" cy="107" r="0.28" opacity="0.14"/><circle cx="275" cy="145" r="0.57" opacity="0.16"/><circle cx="344" cy="64" r="0.26" opacity="0.13"/><circle cx="278" cy="65" r="0.29" opacity="0.59"/><circle cx="146" cy="59" r="1.04" opacity="0.51"/><circle cx="74" cy="107" r="0.42" opacity="0.34"/><circle cx="97" cy="105" r="0.38" opacity="0.70"/><circle cx="247" cy="133" r="0.78" opacity="0.35"/><circle cx="104" cy="118" r="0.58" opacity="0.21"/><circle cx="73" cy="155" r="0.33" opacity="0.12"/><circle cx="41" cy="35" r="0.81" opacity="0.32"/><circle cx="396" cy="76" r="0.26" opacity="0.35"/><circle cx="29" cy="76" r="0.40" opacity="0.56"/><circle cx="257" cy="50" r="0.87" opacity="0.42"/><circle cx="315" cy="142" r="0.26" opacity="0.47"/><circle cx="239" cy="159" r="0.25" opacity="0.29"/><circle cx="348" cy="6" r="1.01" opacity="0.45"/><circle cx="403" cy="52" r="0.32" opacity="0.59"/><circle cx="386" cy="149" r="0.33" opacity="0.13"/><circle cx="345" cy="52" r="0.32" opacity="0.58"/><circle cx="202" cy="62" r="0.61" opacity="0.34"/><circle cx="105" cy="64" r="0.28" opacity="0.17"/><circle cx="329" cy="12" r="0.27" opacity="0.32"/><circle cx="279" cy="127" r="0.25" opacity="0.14"/><circle cx="399" cy="118" r="0.64" opacity="0.20"/><circle cx="55" cy="91" r="0.97" opacity="0.28"/><circle cx="18" cy="56" r="0.64" opacity="0.19"/><circle cx="300" cy="101" r="0.56" opacity="0.28"/></g>
+    <defs><linearGradient id="cut"><stop offset=".54" stop-color="#000" stop-opacity="0"/><stop offset=".94" stop-color="white"/></linearGradient>
+      <mask id="edgeArt"><rect width="418" height="166" fill="url(#cut)"/></mask></defs>
+    <g mask="url(#edgeArt)" opacity=".86" transform="translate(4 -6)"><g stroke="#aab3bf" stroke-width=".98" stroke-linejoin="round" fill="none" opacity=".62">
     <g opacity=".37" stroke-width=".8">
       <path stroke-dasharray="8 5 2 5" d="M240 95H418M363 0V186"/>
       <circle cx="364" cy="95" r="86" stroke-dasharray="3 6"/>
@@ -34,12 +29,9 @@
       <path d="M5 9V4H20V9Z M7 6.5H19"/>
     </g>
   </g>
-  </g><rect width="417" height="182" fill="url(#fade)"/>
-    <text x="24" y="30" fill="#a4abb4" font-size="11" font-family="Consolas,'Liberation Mono',monospace" letter-spacing="1" >P04</text>
-    <text x="23" y="66" fill="#f4f6f8" font-size="21" font-weight="bold" letter-spacing="-.45">Load-Balancer</text>
-    <text x="24" y="94" fill="#b4b9c1" font-size="14" >Distributes HTTP requests across</text><text x="24" y="113" fill="#b4b9c1" font-size="14" >backend servers.</text>
-    <circle cx="385" cy="28" r="12" fill="#030405"/>
-    <text x="24" y="156" fill="#d2d7df" font-size="12" font-family="Consolas,'Liberation Mono',monospace" letter-spacing="1" >Go</text><path d="M380 33l10 -10m-9 0h9v9" stroke="#e9edf3" stroke-width="1.35" fill="none"/>
-
-    </g>
-  </svg>
+  </g></g>
+    <text x="26" y="32" fill="#b6cee7" font-size="12" font-family="Consolas,'Liberation Mono',monospace" font-weight="bold" letter-spacing="1.45" >P04  /  GO</text>
+    <text x="25" y="69" fill="#edf1f6" font-size="23" font-weight="700" letter-spacing="-.52">Load-Balancer</text>
+    <text x="26" y="98" fill="#c1c9d3" font-size="15" >Distributes HTTP requests across</text><text x="26" y="118" fill="#c1c9d3" font-size="15" >backend servers.</text>
+    <circle cx="386" cy="28" r="11" fill="#000"/>
+    <path d="M381 33l9 -9m-8 0h8v8" fill="none" stroke="#b6cee7" stroke-linecap="round" stroke-width="1.4"/></g></svg>

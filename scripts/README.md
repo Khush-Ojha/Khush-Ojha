@@ -12,9 +12,10 @@ The generator rewrites `README.md` and the artwork in `assets/`. Edit the source
 | File | What to edit |
 | --- | --- |
 | `build.cjs` | Section order, accessibility text, links and phone images |
-| `panels.cjs` | Bio layout, job title, card descriptions, graphs and social icons |
+| `panels.cjs`, `driver-lettering.cjs` | Profile layout, role lettering, cards and activity graph |
+| `contacts.md` | Résumé, email and portfolio destinations |
 | `illustrations.cjs` | Motorsport illustrations on the project cards |
-| `circuit.cjs`, `track.cjs`, `car.cjs` | Animated SVG, racing line and car drawings |
+| `circuit.cjs`, `lights.cjs`, `car.cjs` | Moon circuit, moving stars and car drawings |
 | `stats.cjs` | Repository selection, language totals and streaks |
 | `github.cjs` | GitHub queries and validation |
 
@@ -25,4 +26,4 @@ The generator rewrites `README.md` and the artwork in `assets/`. Edit the source
 - The circuit shows the five largest languages by bytes. Percentages use all languages in original, public, unarchived repositories, excluding the profile repo.
 - Project cards follow the first four eligible pins. Recently pushed projects fill empty slots. The latest push uses the same eligibility rules. The public repo count includes all public repos.
 - The graphs cover 30 and 365 UTC days through the refresh date. Streaks count consecutive days with contributions. The current streak ends on the refresh date.
-- Bio, location, portrait, followers and supported social links come from the public profile. The job title and drawings are part of the design.
+- Bio, portrait and X link come from the public profile. The job title and drawings are part of the design.

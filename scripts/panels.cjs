@@ -1,82 +1,8 @@
 'use strict';
-const {xml}=require('./stats.cjs');
+const {summary,xml}=require('./stats.cjs');
 const {illustration}=require('./illustrations.cjs');
-const mono="Consolas,'Liberation Mono',monospace";
-const sans="Arial,'Liberation Sans',sans-serif";
-const months='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
-const compact=n=>Intl.NumberFormat('en',{notation:'compact',maximumFractionDigits:1}).format(n);
-const many=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
-function date(d,year=false){
-  const [y,m,a]=d.slice(0,10).split('-');
-  return dayMonth(a,m)+(year?' '+y:'');
-}
-function dayMonth(a,m){return Number(a)+' '+months[Number(m)-1]}
-function limit(str,k){
-  const s=Array.from(str);
-  return s.length<=k?str:s.slice(0,k-1).join('')+'…';
-}
-function text(x,y,str,size=14,col='#eceff2',extra=''){
-  return `<text x="${x}" y="${y}" fill="${col}" font-size="${size}" ${extra}>${xml(str)}</text>`;
-}
-function code(x,y,s,size=11,col='#a4abb5',right=false){
-  return text(x,y,s,size,col,`font-family="${mono}" letter-spacing="1" ${right?'text-anchor="end"':''}`);
-}
-function arrow(x,y){
-  return `<path d="M${x} ${y}l10 -10m-9 0h9v9" stroke="#e9edf3" stroke-width="1.35" fill="none"/>`;
-}
-function heading(k,name,y=33){
-  return `<g transform="translate(26 ${y-10})">
-    <path fill="#fff" d="M0 11 5 0h3L3 11Zm6 0L11 0h3L9 11Z"/>
-    ${code(25,10,k,12,'#999fa8')}${code(53,10,name,12,'#ecedf0')}
-  </g>`;
-}
-function starfield(w,h){
-  let seed=w*h+13;
-  const rnd=()=>(seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296;
-  return many(Math.floor(w*h/2470),()=>`<circle cx="${Math.floor(rnd()*w)}" cy="${Math.floor(rnd()*h)}" r="${(.2+rnd()*.68).toFixed(2)}" fill="#cdd7ea" opacity="${(.11+rnd()*.4).toFixed(2)}"/>`);
-}
-function panel(w,h,title,body,bg=true){
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${xml(title)}">
-    <defs>
-      <clipPath id="cut"><rect width="${w}" height="${h}" rx="14"/></clipPath>
-      <linearGradient id="black" x1="0" y1="0" x2=".86" y2="1"><stop stop-color="#08090b"/><stop offset=".91" stop-color="#010102"/></linearGradient>
-    </defs>
-    <g clip-path="url(#cut)" font-family="${sans}">
-      <rect width="${w}" height="${h}" fill="url(#black)"/>
-      ${bg?starfield(w,h):''}${body}
-    </g>
-  </svg>`;
-}
-function split(s,count,rows=2) {
-  const words=s.trim().split(/\s+/),lines=[''];
-  for(const word of words) {
-    const current=lines.at(-1);
-    if(current&&current.length+1+word.length>count)lines.push(word);
-    else lines[lines.length-1]=(current+' '+word).trim();
-  }
-  if(lines.length>rows)lines.splice(rows-1,Infinity,lines.slice(rows-1).join(' '));
-  return lines.map(line=>limit(line,count));
-}
-function bio(profile,stats){
-  const latest=stats.latest;
-  const lines=split(profile.bio,69,3);
-  const h=145+(lines.length-1)*27;
-  const place=limit(profile.location||'',22).toUpperCase();
-  return panel(840,h,profile.bio,`
-    ${heading('01','DRIVER PROFILE')}
-    ${place?code(813,33,place,12,'#abb0ba',true):''}
-    ${lines.map((t,i)=>text(25,79+i*27,t,23,'#f4f4f6','font-weight="bold" letter-spacing="-.55"')).join('')}
-    ${text(26,h-27,'Full-Stack Developer · Go Developer',14,'#b3b7bf')}
-    ${latest?code(791,h-27,'Latest push  /  '+limit(latest.name,24)+'  ·  '+date(latest.pushedAt,true),11.5,'#cfd3db',true)+arrow(804,h-27):''}
-  `);
-}
-function builds(p,stats,small=false) {
-  const w=small?400:840;
-  const details=small?'ALL REPOS':p.followers+' FOLLOWERS    /    '+stats.stars+' STARS    /    ALL REPOSITORIES';
-  return panel(w,56,'Selected builds',heading('02','SELECTED BUILDS')+
-    code(w-50,33,details+'  /  '+p.publicRepos,11,'#b4bac3',true)+arrow(w-36,33),false);
-}
-// Shorten the current descriptions for the cards. Use new GitHub copy after an edit.
+const {readLinks}=require('./contacts.cjs');
+const {lights:starLight}=require('./lights.cjs');
 const copy=new Map([
   ['A program that translates a human-readable domain name (like google.com) into an IP address',
     'Translates domain names into IP addresses.'],
@@ -90,102 +16,198 @@ const copy=new Map([
 function description(repo){
   return copy.get(repo.description)||repo.description||'Open the repository on GitHub.';
 }
-function card(repo,i) {
-  const title=limit(repo.name,25), lines=split(description(repo),32,2);
-  const foot=[repo.language,repo.stars?'★ '+compact(repo.stars):'',repo.forks?compact(repo.forks)+' forks':''].filter(Boolean).join('   /   ');
-  return panel(417,182,repo.name,`
+function createPanels(profile,face,sky){
+const {languages,featured,activity}=summary(profile);
+const links=readLinks(profile);
+const sans="'Segoe UI',Arial,sans-serif", mono="Consolas,'Liberation Mono',monospace";
+const ink='#edf1f6',ice='#b6cee7',soft='#c1c9d3',muted='#98a9bf';
+const {role,roleMark}=require('./driver-lettering.cjs');
+const availability='Open to internships & full-time roles';
+const base='https://github.com/'+profile.login;
+const many=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+const say=(x,y,s,size=16,color=ink,extra='')=>`<text x="${x}" y="${y}" fill="${color}" font-size="${size}" ${extra}>${xml(s)}</text>`;
+const tag=(x,y,s,extra='')=>say(x,y,s,12,ice,`font-family="${mono}" font-weight="bold" letter-spacing="1.45" ${extra}`);
+const detail=(x,y,s,size=12.5,color=muted,extra='')=>say(x,y,s,size,color,`font-family="${mono}" ${extra}`);
+const arrow=(x,y)=>`<path d="M${x} ${y}l9 -9m-8 0h8v8" fill="none" stroke="${ice}" stroke-linecap="round" stroke-width="1.4"/>`;
+const def=`<radialGradient id="mist"><stop stop-color="#accdf0" stop-opacity=".47"/><stop offset=".43" stop-color="#92b9e3" stop-opacity=".175"/><stop offset="1" stop-color="#7c9dc3" stop-opacity="0"/></radialGradient>
+  <linearGradient id="night" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#090e17"/><stop offset="1" stop-color="#03060b"/></linearGradient>
+  <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#03060b" stop-opacity="0"/><stop offset="1" stop-color="#03060b"/></linearGradient>`;
+function stars(w,h,seed,visible){
+  let n=seed*9871+31;
+  const random=()=> (n=Math.imul(n,1664525)+1013904223>>>0)/4294967296;
+  return `<g fill="#d7e2ef">`+many(Math.round(w*h/1960),()=>{
+    const x=~~(random()*w),y=~~(random()*h),r=(.25+.96*random()**2).toFixed(2);
+    const alpha=(.12+.64*random()**2).toFixed(2);
+    if(visible&&!visible(x,y))return '';
+    return `<circle cx="${x}" cy="${y}" r="${r}" opacity="${alpha}"/>`;
+  })+'</g>';
+}
+function svg(w,h,title,contents,seed,mode='full'){
+  const r=16;
+  let shape=`<rect width="${w}" height="${h}" rx="${r}"/>`;
+  if(mode==='top')shape=`<rect width="${w}" height="${h+r}" rx="${r}"/>`;
+  if(mode==='left'||mode==='right'||mode==='middle')
+    shape=`<rect x="${mode==='left'?0:-r}" y="-${r}" width="${w+(mode==='middle'?2*r:r)}" height="${h+r}" rx="${r}"/>`;
+  const bg=mode==='scene'?'':`<rect width="${w}" height="${h}" fill="#000"/>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${xml(title)}">
+    <defs><clipPath id="edge">${shape}</clipPath>${mode==='scene'?def:def.split('<linearGradient')[0]}</defs>
+    <g clip-path="url(#edge)" font-family="${sans}">${bg}${seed?stars(w,h,seed):''}${contents}</g></svg>`;
+}
+function checker(x,y){
+  return `<g transform="translate(${x+3} ${y-10}) skewX(-13)" fill="${ice}">${many(15,i=>{
+    const x=i%5,y=~~(i/5);
+    return (x+y)%2?'':`<rect x="${x*3.7}" y="${y*3.7}" width="3.7" height="3.7"/>`;
+  })}</g>`;
+}
+const describe=rows=>'Top languages in my public projects by code size. '+rows.map(l=>l.name+' '+l.pct).join(', ')+'.';
+const heroTitle=describe(languages);
+const orbit=require('./circuit.cjs');
+function dimensions(phone){
+  return phone?{w:420,h:303,x:210,y:135,k:.53}:{w:1000,h:590,x:510,y:312,k:1};
+}
+function hero(phone=false,t=0,animate=true,part='all',ranked=languages) {
+  const grid=ranked.slice(0,orbit.capacity);
+  const {w,h,x,y,k}=dimensions(phone);
+  const lights=starLight(t,animate);
+  const bottom=phone?grid.map((l,i)=>{
+    const xx=20+(i+.5)*(w-40)/grid.length;
+    const name=orbit.labelFor(l.name);
+    return detail(xx,h-36,name,Math.min(13.5,112/name.length),ink,'text-anchor="middle"')+
+      detail(xx,h-18,l.pct,12.5,ice,'text-anchor="middle"');
+  }).join(''):'';
+  return svg(w,h,describe(grid),`
     <defs>
-      <linearGradient id="fade"><stop offset=".49" stop-color="#030405"/><stop offset=".64" stop-color="#030405" stop-opacity=".9"/><stop offset=".79" stop-color="#030405" stop-opacity=".2"/><stop offset="1" stop-color="#030405" stop-opacity="0"/></linearGradient>
+      <radialGradient id="spark"><stop stop-color="#fff"/><stop offset=".08" stop-color="#eff7ff" stop-opacity=".76"/><stop offset=".18" stop-color="#e1ecff" stop-opacity=".37"/><stop offset=".45" stop-color="#cfdeff" stop-opacity=".083"/><stop offset="1" stop-color="#c1d4ff" stop-opacity="0"/></radialGradient>
+      <linearGradient id="beam"><stop stop-color="#e2eeff" stop-opacity="0"/><stop offset=".72" stop-color="#e2eeff" stop-opacity=".38"/><stop offset="1" stop-color="white" stop-opacity=".96"/></linearGradient>
     </defs>
-    ${illustration(i)}<rect width="417" height="182" fill="url(#fade)"/>
-    ${code(24,30,'P0'+(i+1),11,'#a4abb4')}
-    ${text(23,66,title,title.length>19?16:21,'#f4f6f8','font-weight="bold" letter-spacing="-.45"')}
-    ${lines.map((t,k)=>text(24,94+k*19,t,14,'#b4b9c1')).join('')}
-    <circle cx="385" cy="28" r="12" fill="#030405"/>
-    ${code(24,156,foot,12,'#d2d7df')+arrow(380,33)}
-  `);
+    ${part==='motion'?'':`<rect width="${w}" height="${h}" fill="#000"/>
+    <g transform="scale(${w/1000})">
+      <image width="1000" height="590" xlink:href="data:image/png;base64,${sky}"/>
+    </g>`}
+    ${part==='sky'?'':`<g transform="scale(${w/1000})">${lights}</g>
+    <g transform="translate(${x} ${y}) scale(${k})">${orbit.scene(grid,phone,t,animate)}</g>`}
+    ${bottom}`,0,'scene');
 }
-function trace(stats,small=false){
-  const {recent,last30}=stats.activity;
-  const top=Math.max(1,...recent.map(d=>d.count));
-  const left=small?149:221,right=small?372:801;
-  const xs=i=>Math.round(left+i*(right-left)/29);
-  const points=recent.map((d,i)=>[xs(i),130-Math.round(65*d.count/top)]);
-  const d='M'+points.map(v=>v.join(' ')).join('L');
-  return `<defs><linearGradient id="area" x2="0" y2="1">
-    <stop stop-color="#aebacc" stop-opacity=".35"/><stop offset="1" stop-color="#aebacc" stop-opacity=".01"/></linearGradient></defs>
-    ${heading('03','TELEMETRY')}${code(small?374:812,33,'30 DAYS',11,'#b4bac3',true)}
-    ${text(26,111,compact(last30),43,'#f1f2f4','font-weight="bold"')}
-    ${code(28,137,last30===1?'CONTRIBUTION':'CONTRIBUTIONS',11)}
-    <g stroke="#222429" stroke-width=".8" fill="none">
-      ${many(3,i=>`<path d="M${left} ${66+i*32}H${right}"/>`)}
-      ${many(30,i=>`<path d="M${xs(i)} 130v${i%7===0?6:3}"/>`)}
-    </g>
-    <path fill="url(#area)" d="${d}L${right} 130H${left}Z"/>
-    <path d="${d}" stroke="#bcc4d1" stroke-width="1.4" stroke-linejoin="round" fill="none"/>
-    ${points.map(([x,y])=>y<130?`<circle cx="${x}" cy="${y}" r="2.4" fill="#fff"/>`:'').join('')}
-    <circle r="2.6" fill="#fff"><animateMotion dur="14s" repeatCount="indefinite" path="${d}" calcMode="linear" /></circle>
-    ${code(left,154,date(recent[0].date))}${code(right,154,date(recent.at(-1).date),11,'#a4abb5',true)}`;
+function lines(str,width,max=3){
+  const parts=[''];
+  for (const word of str.trim().split(/\s+/)){
+    if(parts.at(-1)&&parts.at(-1).length+1+word.length>width)parts.push(word);
+    else parts[parts.length-1]=(parts.at(-1)+' '+word).trim();
+  }
+  if(parts.length>max)parts.splice(max-1,Infinity,parts.slice(max-1).join(' '));
+  return parts.map(l=>l.length>width?l.slice(0,width-1)+'…':l);
 }
-function history(data,stats,small=false){
-  const {days,total,streak,longest,active}=stats.activity;
+function avatarMark(x,y,r){
+  const k=r/52;
+  return `<defs>
+      <clipPath id="driver"><circle r="52"/></clipPath>
+      <linearGradient id="rim" x2=".36" y2="1"><stop stop-color="#f6fbff"/><stop offset=".57" stop-color="#8c9daf"/><stop offset="1" stop-color="#35424e"/></linearGradient>
+      <linearGradient id="orbit"><stop stop-color="#d4e6ff"/><stop offset=".4" stop-color="#7387a4" stop-opacity=".25"/><stop offset="1" stop-color="#c8dbf3"/></linearGradient>
+    </defs>
+    <g transform="translate(${x} ${y}) scale(${k})">
+      <circle r="102" fill="url(#mist)" opacity=".32"/>
+      <g transform="rotate(-25)">
+        <ellipse rx="98" ry="25" stroke="url(#orbit)" stroke-width="1.1" fill="none" opacity=".59"/>
+        <circle cx="-84" cy="12.88" r="13" fill="url(#mist)"/>
+        <circle cx="-84" cy="12.88" r="2.1" fill="#f1f6ff"/>
+        <circle cx="93" cy="-7.88" r="1.4" fill="#d2e0f4"/>
+      </g>
+      <circle r="57.5" stroke="#a6bdd5" stroke-width=".6" opacity=".39" fill="#000"/>
+      <image x="-52" y="-52" width="104" height="104" clip-path="url(#driver)" xlink:href="${face}"/>
+      <circle r="52" fill="none" stroke="url(#rim)" stroke-width="1.7"/>
+    </g>`;
+}
+const bioTitle=[role+'.',profile.bio,availability+'.'].filter(Boolean).join(' ');
+function driverLines(text,phone){
+  if(!text)return [];
+  const limit=phone?39:61;
+  const rows=lines(text,limit,5);
+  if(rows.length!==2)return rows;
+  // Balance two short lines, favoring punctuation and the start of a phrase.
+  const line=rows.join(' ');
+  let best=Infinity,result=rows;
+  for(const {index} of line.matchAll(/ /g)){
+    const before=line.slice(0,index),after=line.slice(index+1);
+    if(Math.max(before.length,after.length)>limit)continue;
+    const score=Math.abs(before.length-after.length)-(/[,!.?]$/.test(before)?24:/^(of|by|with|from|and) /.test(after)?12:0);
+    if(score<best){best=score;result=[before,after]}
+  }
+  return result;
+}
+function bio(phone){
+  const w=phone?420:840,x=phone?24:28;
+  const body=driverLines(profile.bio,phone);
+  const y=phone?129:114;
+  const status=y+body.length*23+10,h=status+(phone?23:26);
+  // Leave clear space around the heading, body copy and availability line.
+  const sky=stars(w,h,26,(sx,sy)=>{
+    if(sx<x-8||sy<13||sy>status+9)return true;
+    if(sy<40)return sx>180;
+    if(sy<y-21)return sx>(phone?307:600);
+    return sx>(phone?373:594);
+  });
+  const heading=roleMark(x,phone);
+  return svg(w,h,bioTitle,`
+    ${sky}
+    ${checker(x,phone?30:33)}${tag(x+31,phone?30:33,'DRIVER PROFILE')}
+    ${heading}
+    ${body.map((s,i)=>say(x,y+i*23,s,phone?17:18,soft)).join('')}
+    <circle cx="${x+4}" cy="${status-4.5}" r="10" fill="url(#mist)" opacity=".8"/>
+    <circle cx="${x+4}" cy="${status-4.5}" r="3.1" fill="#d9ebfb"/>
+    ${detail(x+18,status,availability,phone?14.2:14.5,ice)}
+    ${avatarMark(phone?352:717,phone?62:87,phone?31:52)}
+  `,0,'top');
+}
+const icons=[
+  'M4 1h8l5 5v13H3V1h1Zm8 0v6h5M7 10h6m-6 4h6',
+  'M1 4h18v12H1ZM1 4l9 7 9-7',
+  'M10 1a9 9 0 1 0 .01 0M10 1c-5 0-5 18 0 18S15 1 10 1M1 10h18',
+  'M2 2h4.8L18 18h-4.8ZM2 18l6.6-7.5M11.4 9.5 18 2'
+];
+function contact(c,phone){
+  const i=c.index,w=phone?105:210,h=phone?70:55;
+  const name=c.name==='X'?c.handle:c.name;
+  const title=(c.name==='X'?'X '+c.handle:c.name)+(c.href?'':' (preview)');
+  const size=phone?Math.min(14.5,147/name.length):Math.min(15,260/name.length);
+  const labelWidth=name.length*size*.57;
+  const start=Math.round((w-labelWidth-26-(c.href?20:0))/2);
+  const pos=phone?'translate(43.5 13) scale(.9)':`translate(${start} 19) scale(.86)`;
+  const pad=phone?24:28;
+  return svg(w,h,title,`
+    <path d="M${i===0?pad:0} .5H${i===3?w-pad:w}" stroke="#202934"/>
+    <path d="${icons[i]}" transform="${pos}" fill="none" stroke="${ice}" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round"/>
+    ${detail(phone?w/2:start+26,phone?52:32.5,name,size,ink,phone?'text-anchor="middle"':'')}
+    ${c.href&&!phone?arrow(start+26+labelWidth+10,32):''}`,0,i===0?'left':i===3?'right':'middle');
+}
+function card(repo,i){
+  const lang=repo.language||'Project';
+  const text=description(repo),rows=lines(text,34,3);
+  const name=repo.name.length>25?repo.name.slice(0,24)+'…':repo.name;
+  return svg(418,166,repo.name+' · '+lang+' · '+text,`
+    <defs><linearGradient id="cut"><stop offset=".54" stop-color="#000" stop-opacity="0"/><stop offset=".94" stop-color="white"/></linearGradient>
+      <mask id="edgeArt"><rect width="418" height="166" fill="url(#cut)"/></mask></defs>
+    <g mask="url(#edgeArt)" opacity=".86" transform="translate(4 -6)">${illustration(i)}</g>
+    ${tag(26,32,'P0'+(i+1)+'  /  '+lang.toUpperCase())}
+    ${say(25,69,name,name.length>18?18:23,ink,'font-weight="700" letter-spacing="-.52"')}
+    ${rows.map((row,j)=>say(26,98+j*20,row,15,soft)).join('')}
+    <circle cx="386" cy="28" r="11" fill="#000"/>
+    ${arrow(381,33)}`,i+8);
+}
+function history(phone){
+  const {days,total,active,longest,streak}=activity;
+  const w=phone?420:840,h=phone?155:198,left=phone?24:28;
   const start=new Date(days[0].date).getUTCDay();
-  const bright=['#16181c','#40454e','#717989','#abb4c1','#f9fbff'];
-  const title=total+' contributions in the last 365 days';
-  const heat=days.map(({date:iso,count},i)=>{
-    const x=27+Math.floor((i+start)/7)*14.87,y=231+((i+start)%7)*14.6;
-    const level=count===0?0:count<2?1:count<4?2:count<7?3:4;
-    return `<rect x="${x.toFixed(2)}" y="${y.toFixed(2)}" width="11.6" height="11.6" rx="2" fill="${bright[level]}" ${i===364?'stroke="#949aa6"':''}><title>${iso} · ${count}</title></rect>`;
+  const dx=(w-2*left)/53, side=dx*.78;
+  const heat=days.map(({count,date},i)=>{
+    const x=left+Math.floor((i+start)/7)*dx,y=55+((i+start)%7)*dx;
+    const intensity=count===0?0:count===1?1:count<4?2:count<7?3:4;
+    const color=['#141b25','#354455','#60768e','#a0b6ca','#eaf6ff'][intensity];
+    return `<rect x="${x.toFixed(2)}" y="${y.toFixed(2)}" width="${side.toFixed(2)}" height="${side.toFixed(2)}" rx="${phone?.8:2}" fill="${color}"><title>${date} · ${count}</title></rect>`;
   }).join('');
-  let previous=-10;
-  const labels=days.map(({date:iso},i)=>{
-    const week=Math.floor((i+start)/7), month=months[Number(iso.slice(5,7))-1];
-    if(i!==0&&(!iso.endsWith('-01')||week-previous<(small?6:2)||week>50))return '';
-    previous=week;
-    return code(27+week*(small?6.58:14.87),small?293:351,month,10.8);
-  }).join('');
-  const figures=[
-    ['CONTRIBUTIONS',compact(total)],['ACTIVE DAYS',active],['CURRENT STREAK',streak+'d'],['LONGEST STREAK',longest+'d']
-  ];
-  if(small) return panel(400,457,title,`
-    ${trace(stats,true)}
-    <path d="M27 176H373" stroke="#222429"/>
-    ${heading('04','RACE HISTORY',207)}
-    ${code(372,207,'365 DAYS',11,'#b4bac3',true)}
-    <g transform="translate(27 229) scale(.4425) translate(-27 -231)">${heat}</g>${labels}
-    ${figures.map(([s,v],i)=>{
-      const x=27+i%2*182,y=329+Math.floor(i/2)*70;
-      return code(x,y,s,11)+text(x,y+30,v,24,'#eceef1','font-weight="bold"');
-    }).join('')}
-  `,false);
-  return panel(840,451,title,`
-    ${trace(stats)}
-    <path d="M27 176H813" stroke="#212328"/>
-    ${heading('04','RACE HISTORY',207)}
-    ${code(811,207,date(days[0].date,true)+' — '+date(data.through,true),11,'#acb1ba',true)}
-    ${heat}${labels}
-    ${figures.map(([s,v],i)=>code(27+i*201,388,s,10.5)+text(27+i*201,424,v,26,'#ecedef','font-weight="bold"')).join('')}
-  `,false);
+  const facts=phone?total+' contributions · '+active+' active days':total+' contributions    /    '+active+' active days    /    '+streak+'d current streak    /    '+longest+'d longest streak';
+  return svg(w,h,facts,tag(left,34,'RACE HISTORY')+detail(w-left-20,34,'365 DAYS',12,ice,'text-anchor="end"')+
+    arrow(w-left-9,34)+heat+detail(left,h-21,facts,phone?13:14,soft,'xml:space="preserve"'),71);
 }
-function mobileBio(data,stats) {
-  const lines=split(data.bio,33,4),h=218+26*(lines.length-1);
-  const latest=stats.latest;
-  return panel(400,h,data.bio,`
-    ${heading('01','DRIVER PROFILE')}
-    ${code(374,33,limit(data.location||'',14).toUpperCase(),11,'#a4abb5',true)}
-    ${lines.map((t,i)=>text(25,71+i*26,t,19,'#f4f4f6','font-weight="bold"')).join('')}
-    ${text(26,h-117,'Full-Stack Developer · Go Developer',15)}
-    ${latest?text(26,h-90,'Latest push  /  '+limit(latest.name,21)+'  ·  '+date(latest.pushedAt,true),13,'#adb5c1')+arrow(363,h-90):''}
-    <path d="M26 ${h-72}H374" stroke="#22252b"/>
-    ${[stats.languages.slice(0,3),stats.languages.slice(3)].map((group,i)=>
-      text(26,h-44+22*i,group.map(c=>limit(c.name,13)+' '+c.pct).join('   ·   '),13,'#c6cbd3')).join('')}
-  `);
+return {links,profile,base,featured,languages,dimensions,hero,heroTitle,bio,bioTitle,contact,card,history,activity};
 }
-function social(name,link) {
-  const icon=name==='LinkedIn'?
-    '<rect width="18" height="18" rx="2"/><circle cx="4.5" cy="4.3" r="1.65" fill="#070809"/><path d="M3 7h3v8H3zM8 7h2.7v1.1Q15.7 4.6 15.7 11v4H13v-4q0-3-2.3-.7V15H8Z" fill="#070809"/>':
-    '<path fill-rule="evenodd" d="M0 1H5.7L10 7 15 1H17L11 8.4 17.5 17H12L7.3 10.8 2.1 17H0L6.3 9.5ZM3 2.5L12.7 15.5H14.7L5 2.5Z"/>';
-  return panel(160,45,name,`<g transform="translate(19 13)" fill="#e6e7eb">${icon}</g>
-    ${text(44,27,name==='X'?'@'+limit(link.split('/').at(-1),12):name,name==='X'?12:14,'#e6e7eb','font-weight="bold"')}${arrow(134,27)}`,false);
-}
-module.exports={bio,mobileBio,builds,card,history,social,description};
+module.exports={createPanels,description};

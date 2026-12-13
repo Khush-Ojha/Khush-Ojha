@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="105" height="70" viewBox="0 0 105 70" role="img" aria-label="Email (preview)">
+    <defs><clipPath id="edge"><rect x="-16" y="-16" width="137" height="86" rx="16"/></clipPath><radialGradient id="mist"><stop stop-color="#accdf0" stop-opacity=".47"/><stop offset=".43" stop-color="#92b9e3" stop-opacity=".175"/><stop offset="1" stop-color="#7c9dc3" stop-opacity="0"/></radialGradient>
+  </defs>
+    <g clip-path="url(#edge)" font-family="'Segoe UI',Arial,sans-serif"><rect width="105" height="70" fill="#000"/>
+    <path d="M0 .5H105" stroke="#202934"/>
+    <path d="M1 4h18v12H1ZM1 4l9 7 9-7" transform="translate(43.5 13) scale(.9)" fill="none" stroke="#b6cee7" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="52.5" y="52" fill="#edf1f6" font-size="14.5" font-family="Consolas,'Liberation Mono',monospace" text-anchor="middle">Email</text>
+    </g></svg>
