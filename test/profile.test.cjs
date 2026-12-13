@@ -221,17 +221,16 @@ test('moon rotation covers the sphere once, stays between the rails and respects
     assert.doesNotMatch(still,/<animate|id="moonEdge"/);
   }
 });
-test('one collapsed Email control reveals a single copyable address',()=>{
-  const {contactRow}=require('../scripts/contacts.cjs');
-  const render=links=>contactRow(links,id=>'<img alt="'+id+'">',(url,content)=>'<a href="'+url+'">'+content+'</a>');
-  const x={id:'x',href:'https://x.com/example',handle:'@example'};
-  const email={id:'email',href:'mailto:hiring%2Bteam@example.org'};
-  assert.doesNotMatch(render([x]),/details|summary/);
-  const row=render([x,email]);
-  assert.match(row,/^<details>\n<summary><img align="middle" alt="email"> <a href="https:\/\/x.com\/example">/);
-  assert.ok(row.endsWith('</summary>\n\n```\nhiring+team@example.org\n```\n\n</details>'));
-  assert.doesNotMatch(row,/mailto:|mail.google.com|<details open/);
-  assert.throws(()=>render([{id:'email',href:'mailto:test%0A@example.org'}]),/single email/);
+test('email is selectable and Gmail compose uses the same recipient as the mail app',()=>{
+  const {emailOptions}=require('../scripts/contacts.cjs');
+  assert.equal(emailOptions([{id:'email'}]),'');
+  const recipient='hiring+team@example.org';
+  const html=emailOptions([{id:'email',href:'mailto:'+recipient}]);
+  assert.ok(html.includes('<code>'+recipient+'</code>'));
+  const url=new URL(html.match(/href="([^"]+)"/)[1].replaceAll('&amp;','&'));
+  assert.equal(url.origin,'https://mail.google.com');
+  assert.equal(url.searchParams.get('view'),'cm');
+  assert.equal(url.searchParams.get('to'),recipient);
 });
 test('saved data reproduces all linked images, including phone variants',()=>{
   const files=assemble(profile,avatar);

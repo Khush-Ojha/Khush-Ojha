@@ -156,7 +156,7 @@ function bio(phone){
     <circle cx="${x+4}" cy="${status-4.5}" r="3.1" fill="#d9ebfb"/>
     ${detail(x+18,status,availability,phone?14.2:14.5,ice)}
     ${avatarMark(phone?352:717,phone?62:87,phone?31:52)}
-  `,0);
+  `,0,'top');
 }
 const icons=[
   'M4 1h8l5 5v13H3V1h1Zm8 0v6h5M7 10h6m-6 4h6',
@@ -165,18 +165,19 @@ const icons=[
   'M2 2h4.8L18 18h-4.8ZM2 18l6.6-7.5M11.4 9.5 18 2'
 ];
 function contact(c,phone){
-  const i=c.index,w=Math.round((phone?420:840)*Math.floor(88/Math.max(2,links.length))/100);
-  const stack=phone&&links.length>2,h=stack?62:48;
-  const name=c.id==='x'?c.handle:c.name;
-  const outbound=c.id!=='email'&&!stack;
-  const size=Math.min(phone?14:15,(w-(stack?8:outbound?52:36))/(name.length*.6));
+  const i=c.index,w=phone?105:210,h=phone?70:55;
+  const name=c.name==='X'?c.handle:c.name;
+  const title=(c.name==='X'?'X '+c.handle:c.name)+(c.href?'':' (preview)');
+  const size=phone?Math.min(14.5,147/name.length):Math.min(15,260/name.length);
   const labelWidth=name.length*size*.57;
-  const start=Math.round((w-labelWidth-26-(outbound?20:0))/2);
-  const pos='translate('+(stack?w/2-9:start)+' '+(stack?9:15)+') scale(.9)';
-  return svg(w,h,name,`
+  const start=Math.round((w-labelWidth-26-(c.href?20:0))/2);
+  const pos=phone?'translate(43.5 13) scale(.9)':`translate(${start} 19) scale(.86)`;
+  const pad=phone?24:28;
+  return svg(w,h,title,`
+    <path d="M${i===0?pad:0} .5H${i===3?w-pad:w}" stroke="#202934"/>
     <path d="${icons[i]}" transform="${pos}" fill="none" stroke="${ice}" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round"/>
-    ${detail(stack?w/2:start+26,stack?47:29,name,size,ink,stack?'text-anchor="middle"':'')}
-    ${outbound?arrow(start+26+labelWidth+10,28):''}`,0);
+    ${detail(phone?w/2:start+26,phone?52:32.5,name,size,ink,phone?'text-anchor="middle"':'')}
+    ${c.href&&!phone?arrow(start+26+labelWidth+10,32):''}`,0,i===0?'left':i===3?'right':'middle');
 }
 function card(repo,i){
   const lang=repo.language||'Project';
