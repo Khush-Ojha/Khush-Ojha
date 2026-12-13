@@ -94,17 +94,17 @@ function indexAt(phase){
   return (low+(t-times[low])/(times[high]-times[low]))/density;
 }
 function pathAt(project,front) {
-  let commands='',prev=false;
-  for(let i=0;i<count;i++){
-    if(near[i]!==front){prev=false;continue;}
+  // Close the full stroke under the moon. The foreground pass fades out
+  // before either outer bend, keeping its end caps off the visible track.
+  let commands='';
+  for(let i=0;i<(front?sector:count);i++){
     const [p,b,c,q]=segments[i].map(project);
     // Match the perspective derivatives at the exact 3D endpoints.
     const h=(a,u)=>point({x:a.x+(u.x-a.x)*a.k/u.k,y:a.y+(u.y-a.y)*a.k/u.k});
-    if(!prev)commands+='M'+point(p);
+    if(i===0)commands+='M'+point(p);
     commands+='C'+h(p,b)+' '+h(q,c)+' '+point(q);
-    prev=true;
   }
-  return commands;
+  return front?commands:commands+'Z';
 }
 function pose(t,i,languages,phone=false,project=camera(t)){
   const phase=t/lap+start[grid[languages.length][i]];
@@ -197,9 +197,14 @@ function scene(ranked,phone,t=0,live=false){
   });
   const layer=front=>cars.map(({p,frames},i)=>alpha(p,frames,u=>front?u.front:1-u.front,`<use xlink:href="#car${i}"/>`,'discrete')).join('');
   const sphere=moon(radius,live);
-  const content=`<defs>${defs}${paths}${cars.map(c=>c.markup).join('')}</defs>
+  const content=`<defs>${defs}${paths}${cars.map(c=>c.markup).join('')}
+    <radialGradient id="depth"><stop offset=".49" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+    <mask id="crossing" maskUnits="userSpaceOnUse" x="-145" y="-145" width="290" height="290">
+      <circle r="145" fill="url(#depth)"/>
+    </mask></defs>
     <circle cx="-24" cy="-16" r="67" fill="url(#rimLight)" opacity=".72"/>
-    ${rail('far',false)}${layer(false)}${sphere}${rail('near',true)}${layer(true)}${cars.map(c=>c.label).join('')}`;
+    ${rail('far',false)}${layer(false)}${sphere}
+    <g mask="url(#crossing)">${rail('near',true)}</g>${layer(true)}${cars.map(c=>c.label).join('')}`;
   return group('translate',d,drifts,point,group('scale',d,drifts,p=>+p.k.toFixed(5),content));
 }
 module.exports={scene,pose,drift,lap,period,radius,camera,course,nodes,segments,near,labelFor,capacity:start.length};
