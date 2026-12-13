@@ -6,4 +6,4 @@
 
 <p align="center"><a href="https://github.com/Khush-Ojha/Go-Key-Value"><img src="./assets/project-3.svg" alt="Go-Key-Value · Go · Keeps keys in memory and logs every write to disk." width="418"></a> <a href="https://github.com/Khush-Ojha/Load-Balancer"><img src="./assets/project-4.svg" alt="Load-Balancer · Go · Distributes HTTP requests across backend servers." width="418"></a></p>
 
-<p align="center"><a href="https://github.com/Khush-Ojha?tab=overview"><picture><source media="(max-width: 760px)" srcset="./assets/history-phone.svg"><img src="./assets/history.svg" alt="12 contributions in the last 30 days. 100 contributions over 24 active days in the last 365 days through 2026-12-13. Current streak 1 day. Longest streak 6 days." width="100%"></picture></a></p>
+<p align="center"><a href="https://github.com/Khush-Ojha?tab=overview"><picture><source media="(max-width: 760px)" srcset="./assets/history-phone.svg"><img src="./assets/history.svg" alt="13 contributions in the last 30 days. 101 contributions over 24 active days in the last 365 days through 2026-12-13. Current streak 1 day. Longest streak 6 days." width="100%"></picture></a></p>
