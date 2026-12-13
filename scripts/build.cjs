@@ -4,7 +4,7 @@ const path=require('node:path');
 const {xml}=require('./stats.cjs');
 const {collect,avatarType}=require('./github.cjs');
 const {createPanels,description}=require('./panels.cjs');
-const {emailOptions}=require('./contacts.cjs');
+const {contactRow}=require('./contacts.cjs');
 const root=path.join(__dirname,'..');
 const read=p=>fs.readFileSync(path.join(root,p));
 const sky=read('scripts/art/space.png').toString('base64');
@@ -32,8 +32,8 @@ function assemble(profile,avatar){
     for(const c of links)files[c.id+s]=contact(c,phone);
   }
   blocks.push(anchor(repo,picture('circuit',heroTitle,'100%')));
-  const labels=links.map(c=>anchor(c.href,picture(c.id,(c.name==='X'?'X '+c.handle:c.name)+(c.href?'':' (preview)'),'25%')));
-  blocks.push(picture('driver',bioTitle,'100%')+'<br>'+labels.join('')+emailOptions(links));
+  const driver=picture('driver',bioTitle,'100%');
+  blocks.push([driver,contactRow(links,picture,anchor)].join('\n'));
   const cards=featured.map((p,i)=>{
     const id='project-'+(i+1);
     files[id]=card(p,i);
@@ -43,7 +43,7 @@ function assemble(profile,avatar){
   const a=activity;
   const details=`${count(a.last30,'contribution')} in the last 30 days. ${count(a.total,'contribution')} over ${count(a.active,'active day')} in the last 365 days through ${profile.through}. Current streak ${count(a.streak,'day')}. Longest streak ${count(a.longest,'day')}.`;
   blocks.push(anchor(base+'?tab=overview',picture('history',details,'100%')));
-  const md=blocks.map(b=>`<p align="center">${b}</p>`).join('\n\n')+'\n';
+  const md=blocks.map(b=>b.startsWith('<picture>')?`<div align="center">\n${b}\n</div>`:`<p align="center">${b}</p>`).join('\n\n')+'\n';
   const outputs={'README.md':md};
   for(const [id,svg] of Object.entries(files))outputs['assets/'+id+'.svg']=svg.replace(/[ \t]+$/gm,'');
   return outputs;
@@ -64,7 +64,7 @@ async function build(live=false){
     fs.writeFileSync(path.join(root,name),content);
   }
   for(const name of fs.readdirSync(path.join(root,'assets'))){
-    if(/^(project-[1-4]|x|linkedin|activity(-small)?|builds(-small)?|driver-small)\.svg$/.test(name)&&!outputs['assets/'+name]){
+    if(/^(project-[1-4]|(resume|email|portfolio|x)(-phone)?|linkedin|activity(-small)?|builds(-small)?|driver-small)\.svg$/.test(name)&&!outputs['assets/'+name]){
       fs.unlinkSync(path.join(root,'assets',name));
     }
   }
