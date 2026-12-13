@@ -4,6 +4,7 @@ const path=require('node:path');
 const {xml}=require('./stats.cjs');
 const {collect,avatarType}=require('./github.cjs');
 const {createPanels,description}=require('./panels.cjs');
+const {emailOptions}=require('./contacts.cjs');
 const root=path.join(__dirname,'..');
 const read=p=>fs.readFileSync(path.join(root,p));
 const sky=read('scripts/art/space.png').toString('base64');
@@ -32,7 +33,7 @@ function assemble(profile,avatar){
   }
   blocks.push(anchor(repo,picture('circuit',heroTitle,'100%')));
   const labels=links.map(c=>anchor(c.href,picture(c.id,(c.name==='X'?'X '+c.handle:c.name)+(c.href?'':' (preview)'),'25%')));
-  blocks.push(picture('driver',bioTitle,'100%')+'<br>'+labels.join(''));
+  blocks.push(picture('driver',bioTitle,'100%')+'<br>'+labels.join('')+emailOptions(links));
   const cards=featured.map((p,i)=>{
     const id='project-'+(i+1);
     files[id]=card(p,i);

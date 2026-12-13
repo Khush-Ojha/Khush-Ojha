@@ -221,6 +221,17 @@ test('moon rotation covers the sphere once, stays between the rails and respects
     assert.doesNotMatch(still,/<animate|id="moonEdge"/);
   }
 });
+test('email is selectable and Gmail compose uses the same recipient as the mail app',()=>{
+  const {emailOptions}=require('../scripts/contacts.cjs');
+  assert.equal(emailOptions([{id:'email'}]),'');
+  const recipient='hiring+team@example.org';
+  const html=emailOptions([{id:'email',href:'mailto:'+recipient}]);
+  assert.ok(html.includes('<code>'+recipient+'</code>'));
+  const url=new URL(html.match(/href="([^"]+)"/)[1].replaceAll('&amp;','&'));
+  assert.equal(url.origin,'https://mail.google.com');
+  assert.equal(url.searchParams.get('view'),'cm');
+  assert.equal(url.searchParams.get('to'),recipient);
+});
 test('saved data reproduces all linked images, including phone variants',()=>{
   const files=assemble(profile,avatar);
   const md=files['README.md'];
