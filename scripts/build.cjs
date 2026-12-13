@@ -12,7 +12,7 @@ const count=(n,unit)=>n+' '+unit+(n===1?'':'s');
 
 function anchor(url,content){
   if(!url)return content;
-  const title=url.startsWith('mailto:')?` title="${xml(decodeURIComponent(new URL(url).pathname))}"`:'';
+  const title=url.startsWith('mailto:')?` title="${xml(decodeURIComponent(new URL(url).pathname))}&#10;Right-click → Copy email address"`:'';
   return `<a href="${xml(url)}"${title}>${content}</a>`;
 }
 function picture(id,alt,width,small=true){

@@ -228,7 +228,7 @@ test('Email hover shows the address without adding a second contact row',()=>{
   if(email.href){
     const {xml}=require('../scripts/stats.cjs');
     const address=decodeURIComponent(new URL(email.href).pathname);
-    assert.ok(md.includes('<a href="'+xml(email.href)+'" title="'+xml(address)+'"><picture>'));
+    assert.ok(md.includes('<a href="'+xml(email.href)+'" title="'+xml(address)+'&#10;Right-click → Copy email address"><picture>'));
     assert.equal((md.match(/width="25%"/g)||[]).length,4);
   }
   const panel=md.split('\n\n').find(section=>section.includes('assets/driver.svg'));
