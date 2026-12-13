@@ -201,6 +201,26 @@ test('large input cannot add extra vehicles or change the frame',()=>{
     assert.ok(span('y')<.49*h);
   }
 });
+test('moon rotation covers the sphere once, stays between the rails and respects reduced motion',()=>{
+  const {moon,rotation,columns,rows,frames}=require('../scripts/moon.cjs');
+  const sprite=moon(radius,true);
+  const steps=sprite.match(/values="([^"]+)"/)[1].split(';');
+  assert.equal(steps.length,frames);
+  assert.equal(new Set(steps).size,frames);
+  assert.equal(rotation%period,0);
+  assert.ok(sprite.includes('calcMode="discrete" dur="'+rotation+'s"'));
+  for(let i=0;i<frames;i++){
+    assert.equal(steps[i],[i%columns,Math.floor(i/columns)%rows].map(v=>-v*2*radius).join(' '));
+  }
+  for(const phone of [false,true]){
+    const live=hero(phone,0,true);
+    const still=hero(phone,0,false);
+    const index=live.indexOf(sprite);
+    assert.ok(index>0&&live.indexOf('href="#far"')<index&&live.indexOf('href="#near"')>index);
+    assert.ok(still.includes(moon(radius,false)));
+    assert.doesNotMatch(still,/<animate|id="moonEdge"/);
+  }
+});
 test('saved data reproduces all linked images, including phone variants',()=>{
   const files=assemble(profile,avatar);
   const md=files['README.md'];

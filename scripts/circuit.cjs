@@ -1,8 +1,7 @@
 'use strict';
-const fs=require('node:fs'),path=require('node:path');
+const {moon}=require('./moon.cjs');
 const {car}=require('./car.cjs');
 const {xml}=require('./stats.cjs');
-const moon=fs.readFileSync(path.join(__dirname,'art/moon.png'),'base64');
 const tau=2*Math.PI, lap=20, period=2*lap, radius=49, lens=2600;
 const n=v=>+v.toFixed(2),wrap=(t,m=1)=>((t%m)+m)%m, point=p=>n(p.x)+' '+n(p.y);
 const mix=(a,b,u)=>a.map((v,i)=>v+(b[i]-v)*u);
@@ -197,8 +196,7 @@ function scene(ranked,phone,t=0,live=false){
     return {p,frames,markup:`<g id="car${i}">${artwork.body}</g>`,label:artwork.label};
   });
   const layer=front=>cars.map(({p,frames},i)=>alpha(p,frames,u=>front?u.front:1-u.front,`<use xlink:href="#car${i}"/>`,'discrete')).join('');
-  const sphere=`<circle r="${radius-.6}" fill="#04070c"/>
-    <image x="-${radius}" y="-${radius}" width="${radius*2}" height="${radius*2}" xlink:href="data:image/png;base64,${moon}"/>`;
+  const sphere=moon(radius,live);
   const content=`<defs>${defs}${paths}${cars.map(c=>c.markup).join('')}</defs>
     <circle cx="-24" cy="-16" r="67" fill="url(#rimLight)" opacity=".72"/>
     ${rail('far',false)}${layer(false)}${sphere}${rail('near',true)}${layer(true)}${cars.map(c=>c.label).join('')}`;

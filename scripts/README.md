@@ -16,6 +16,7 @@ The generator rewrites `README.md` and the artwork in `assets/`. Edit the source
 | `contacts.md` | Résumé, email and portfolio destinations |
 | `illustrations.cjs` | Motorsport illustrations on the project cards |
 | `circuit.cjs`, `lights.cjs`, `car.cjs` | Moon circuit, moving stars and car drawings |
+| `moon.cjs` | Moon rotation speed in seconds per turn. The animated view uses `art/moon-spin.jpg` and the reduced-motion view uses `art/moon.png`. |
 | `stats.cjs` | Repository selection, language totals and streaks |
 | `github.cjs` | GitHub queries and validation |
 
