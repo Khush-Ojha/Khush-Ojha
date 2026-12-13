@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="45" viewBox="0 0 160 45" role="img" aria-label="LinkedIn">
+    <defs>
+      <clipPath id="cut"><rect width="160" height="45" rx="14"/></clipPath>
+      <linearGradient id="black" x1="0" y1="0" x2=".86" y2="1"><stop stop-color="#08090b"/><stop offset=".91" stop-color="#010102"/></linearGradient>
+    </defs>
+    <g clip-path="url(#cut)" font-family="Arial,'Liberation Sans',sans-serif">
+      <rect width="160" height="45" fill="url(#black)"/>
+      <g transform="translate(19 13)" fill="#e6e7eb"><rect width="18" height="18" rx="2"/><circle cx="4.5" cy="4.3" r="1.65" fill="#070809"/><path d="M3 7h3v8H3zM8 7h2.7v1.1Q15.7 4.6 15.7 11v4H13v-4q0-3-2.3-.7V15H8Z" fill="#070809"/></g>
+    <text x="44" y="27" fill="#e6e7eb" font-size="14" font-weight="bold">LinkedIn</text><path d="M134 27l10 -10m-9 0h9v9" stroke="#e9edf3" stroke-width="1.35" fill="none"/>
+    </g>
+  </svg>

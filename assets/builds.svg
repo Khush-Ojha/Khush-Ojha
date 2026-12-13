@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="56" viewBox="0 0 840 56" role="img" aria-label="Selected builds">
+    <defs>
+      <clipPath id="cut"><rect width="840" height="56" rx="14"/></clipPath>
+      <linearGradient id="black" x1="0" y1="0" x2=".86" y2="1"><stop stop-color="#08090b"/><stop offset=".91" stop-color="#010102"/></linearGradient>
+    </defs>
+    <g clip-path="url(#cut)" font-family="Arial,'Liberation Sans',sans-serif">
+      <rect width="840" height="56" fill="url(#black)"/>
+      <g transform="translate(26 23)">
+    <path fill="#fff" d="M0 11 5 0h3L3 11Zm6 0L11 0h3L9 11Z"/>
+    <text x="25" y="10" fill="#999fa8" font-size="12" font-family="Consolas,'Liberation Mono',monospace" letter-spacing="1" >02</text><text x="53" y="10" fill="#ecedf0" font-size="12" font-family="Consolas,'Liberation Mono',monospace" letter-spacing="1" >SELECTED BUILDS</text>
+  </g><text x="790" y="33" fill="#b4bac3" font-size="11" font-family="Consolas,'Liberation Mono',monospace" letter-spacing="1" text-anchor="end">9 FOLLOWERS    /    0 STARS    /    ALL REPOSITORIES  /  8</text><path d="M804 33l10 -10m-9 0h9v9" stroke="#e9edf3" stroke-width="1.35" fill="none"/>
+    </g>
+  </svg>

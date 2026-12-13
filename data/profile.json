@@ -1,0 +1,114 @@
+{
+  "login": "Khush-Ojha",
+  "bio": "Building small things, breaking them, learning from it.",
+  "location": "CYBERTRON",
+  "publicRepos": 8,
+  "followers": 9,
+  "socials": [
+    "https://www.linkedin.com/in/khush-ojha",
+    "https://x.com/syntax_free"
+  ],
+  "pinned": [
+    "DNS-Resolver",
+    "Mini-ORM",
+    "Go-Key-Value",
+    "Load-Balancer",
+    "Server-Go"
+  ],
+  "repositories": [
+    {
+      "name": "DNS-Resolver",
+      "description": "A program that translates a human-readable domain name (like google.com) into an IP address",
+      "language": "Go",
+      "pushedAt": "2026-01-02T04:02:54Z",
+      "stars": 0,
+      "forks": 0,
+      "languages": {
+        "Go": 8371
+      }
+    },
+    {
+      "name": "Mini-ORM",
+      "description": "Type-safe ORM with automatic static inference",
+      "language": "TypeScript",
+      "pushedAt": "2025-12-24T04:55:28Z",
+      "stars": 0,
+      "forks": 0,
+      "languages": {
+        "TypeScript": 4893,
+        "JavaScript": 247
+      }
+    },
+    {
+      "name": "Go-Key-Value",
+      "description": "A Persistent, Thread-Safe In-Memory Key-Value Store",
+      "language": "Go",
+      "pushedAt": "2025-12-23T06:02:14Z",
+      "stars": 0,
+      "forks": 0,
+      "languages": {
+        "Go": 3882
+      }
+    },
+    {
+      "name": "Load-Balancer",
+      "description": "Go-LoadBalancer: A High-Performance HTTP Load Balancer",
+      "language": "Go",
+      "pushedAt": "2025-12-15T15:13:45Z",
+      "stars": 0,
+      "forks": 0,
+      "languages": {
+        "Go": 4801
+      }
+    },
+    {
+      "name": "Server-Go",
+      "description": "A simple Go server that serves static files and handles GET/POST routes.",
+      "language": "Go",
+      "pushedAt": "2025-12-12T17:59:22Z",
+      "stars": 0,
+      "forks": 0,
+      "languages": {
+        "Go": 2291,
+        "HTML": 517
+      }
+    },
+    {
+      "name": "GIT-intelligent-issue-triage",
+      "description": "An AI-powered bot that automatically classifies and labels GitHub issues using NLP.",
+      "language": "Python",
+      "pushedAt": "2025-09-25T08:41:05Z",
+      "stars": 0,
+      "forks": 0,
+      "languages": {
+        "Python": 11403
+      }
+    }
+  ],
+  "through": "2026-12-13",
+  "contributions": {
+    "2025-12-15": 1,
+    "2025-12-22": 3,
+    "2025-12-23": 9,
+    "2025-12-24": 3,
+    "2025-12-27": 6,
+    "2026-01-01": 4,
+    "2026-01-02": 17,
+    "2026-01-17": 1,
+    "2026-01-18": 1,
+    "2026-01-20": 2,
+    "2026-02-08": 1,
+    "2026-02-09": 2,
+    "2026-02-10": 2,
+    "2026-02-11": 3,
+    "2026-02-12": 1,
+    "2026-02-13": 1,
+    "2026-02-15": 3,
+    "2026-02-17": 1,
+    "2026-04-21": 23,
+    "2026-04-22": 3,
+    "2026-04-23": 1,
+    "2026-11-16": 3,
+    "2026-11-17": 1
+  }
+}
