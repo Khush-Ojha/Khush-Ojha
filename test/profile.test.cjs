@@ -93,6 +93,8 @@ test('refresh loads every page, skips the profile and only authenticates the API
   assert.match(output['assets/project-1.svg'],/A &lt; B &amp; C/);
   assert.ok(!output['assets/project-3.svg']);
   assert.match(output['README.md'],/Racer\/beta/);
+  assert.ok(output['README.md'].includes('2 contributions over 1 active day in the last 365 days'));
+  assert.ok(output['README.md'].includes('Current streak 1 day. Longest streak 1 day.'));
 });
 
 test('incomplete data prevents a refresh',async()=>{

@@ -9,6 +9,7 @@ const root=path.join(__dirname,'..');
 const read=p=>fs.readFileSync(path.join(root,p));
 const sky=read('scripts/art/space.png').toString('base64');
 const portrait=avatar=>'data:'+avatarType(avatar)+';base64,'+avatar.toString('base64');
+const count=(n,unit)=>n+' '+unit+(n===1?'':'s');
 
 function image(asset,width,alt,href,small){
   const img=`<img src="./assets/${asset}.svg" width="${width}" alt="${xml(alt)}">`;
@@ -40,7 +41,7 @@ function assemble(data,avatar) {
   // Two cards fit an 840 px column and wrap into individual links on phones.
   for(let i=0;i<cards.length;i+=2)section(cards.slice(i,i+2).join('\n  '));
   const a=stats.activity;
-  const details=`${a.last30} contributions in the last 30 days. ${a.total} contributions over ${a.active} active days in the last 365 days through ${data.through}. Current streak ${a.streak} days. Longest streak ${a.longest} days.`;
+  const details=`${count(a.last30,'contribution')} in the last 30 days. ${count(a.total,'contribution')} over ${count(a.active,'active day')} in the last 365 days through ${data.through}. Current streak ${count(a.streak,'day')}. Longest streak ${count(a.longest,'day')}.`;
   section(tile('activity',panels.history(data,stats),840,details,url+'?tab=overview',panels.history(data,stats,true)));
   const social=contacts(data.socials).map(([name,link])=>tile(name.toLowerCase(),panels.social(name,link),160,name,link));
   if(social.length)section(social.join('\n  '));
