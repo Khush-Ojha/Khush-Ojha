@@ -23,7 +23,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Khush-Ojha?tab=overview"><picture><source media="(max-width: 760px)" srcset="./assets/activity-small.svg"><img src="./assets/activity.svg" width="840" alt="4 contributions in the last 30 days. 92 contributions over 23 active days in the last 365 days through 2026-12-13. Current streak 0 days. Longest streak 6 days."></picture></a>
+  <a href="https://github.com/Khush-Ojha?tab=overview"><picture><source media="(max-width: 760px)" srcset="./assets/activity-small.svg"><img src="./assets/activity.svg" width="840" alt="5 contributions in the last 30 days. 93 contributions over 24 active days in the last 365 days through 2026-12-13. Current streak 1 days. Longest streak 6 days."></picture></a>
 </p>
 
 <p align="center">

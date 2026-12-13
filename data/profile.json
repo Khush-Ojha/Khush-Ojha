@@ -1,7 +1,7 @@
 {
   "login": "Khush-Ojha",
   "bio": "Building small things, breaking them, learning from it.",
-  "location": "CYBERTRON",
+  "location": "",
   "publicRepos": 8,
   "followers": 9,
   "socials": [
@@ -109,6 +109,7 @@
     "2026-04-22": 3,
     "2026-04-23": 1,
     "2026-11-16": 3,
-    "2026-11-17": 1
+    "2026-11-17": 1,
+    "2026-12-13": 1
   }
 }

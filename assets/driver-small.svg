@@ -10,7 +10,7 @@
     <path fill="#fff" d="M0 11 5 0h3L3 11Zm6 0L11 0h3L9 11Z"/>
     <text x="25" y="10" fill="#999fa8" font-size="12" font-family="Consolas,'Liberation Mono',monospace" letter-spacing="1" >01</text><text x="53" y="10" fill="#ecedf0" font-size="12" font-family="Consolas,'Liberation Mono',monospace" letter-spacing="1" >DRIVER PROFILE</text>
   </g>
-    <text x="374" y="33" fill="#a4abb5" font-size="11" font-family="Consolas,'Liberation Mono',monospace" letter-spacing="1" text-anchor="end">CYBERTRON</text>
+    <text x="374" y="33" fill="#a4abb5" font-size="11" font-family="Consolas,'Liberation Mono',monospace" letter-spacing="1" text-anchor="end"></text>
     <text x="25" y="71" fill="#f4f4f6" font-size="19" font-weight="bold">Building small things, breaking</text><text x="25" y="97" fill="#f4f4f6" font-size="19" font-weight="bold">them, learning from it.</text>
     <text x="26" y="127" fill="#eceff2" font-size="15" >Full-Stack Developer · Go Developer</text>
     <text x="26" y="154" fill="#adb5c1" font-size="13" >Latest push  /  DNS-Resolver  ·  2 Jan 2026</text><path d="M363 154l10 -10m-9 0h9v9" stroke="#e9edf3" stroke-width="1.35" fill="none"/>
