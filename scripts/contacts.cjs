@@ -1,6 +1,5 @@
 'use strict';
 const fs=require('node:fs'), path=require('node:path');
-const {xml}=require('./stats.cjs');
 const labels=['Résumé','Email','Portfolio','X'];
 function readLinks(profile){
   const text=fs.readFileSync(path.join(__dirname,'contacts.md'),'utf8');
@@ -18,13 +17,4 @@ function readLinks(profile){
     handle:x?'@'+new URL(x).pathname.slice(1):'X'
   }));
 }
-// Keep a selectable address outside the artwork for visitors without a mail app.
-function emailOptions(links){
-  const href=links.find(link=>link.id==='email')?.href;
-  if(!href)return '';
-  const address=decodeURIComponent(new URL(href).pathname);
-  const compose=new URL('https://mail.google.com/mail/?view=cm&fs=1');
-  compose.searchParams.set('to',address);
-  return '<br><code>'+xml(address)+'</code> · <a href="'+xml(compose.href)+'">Gmail ↗</a>';
-}
-module.exports={readLinks,emailOptions};
+module.exports={readLinks};
