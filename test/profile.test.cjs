@@ -236,9 +236,30 @@ test('Email hover shows the address without adding a second contact row',()=>{
     assert.ok(md.includes('<a href="'+xml(email.href)+'" title="'+xml(address)+'"><picture>'));
     assert.equal((md.match(/width="25%"/g)||[]).length,4);
   }
-  const panel=md.split('\n\n').find(section=>section.includes('assets/driver.svg'));
-  assert.doesNotMatch(panel,/mail\.google\.com|<code>|<details>/);
-  assert.equal((panel.match(/<br>/g)||[]).length,1);
+  const rows=md.split('<br>');
+  const contacts=rows[rows.findIndex(row=>row.includes('assets/driver.svg'))+1];
+  assert.equal((contacts.match(/width="25%"/g)||[]).length,4);
+  assert.deepEqual([...contacts.matchAll(/<img src="\.\/assets\/(.+?)\.svg"/g)].map(m=>m[1]),
+    ['resume','email','portfolio','x']);
+  assert.doesNotMatch(md,/mail\.google\.com|<code>|<details>/);
+});
+test('Featured Builds pairs independent links and keeps both still and animated artwork',()=>{
+  const projects=Array.from({length:4},(_,i)=>({...profile.repositories[0],name:'Example-'+i}));
+  const files=assemble({...profile,repositories:projects,pinned:projects.map(p=>p.name)},avatar);
+  const grid=files['README.md'].split('<br>').filter(row=>row.includes('assets/project-'));
+  assert.equal(grid.length,2);
+  projects.forEach((repo,i)=>{
+    const row=grid[Math.floor(i/2)],id='project-'+(i+1);
+    assert.equal((row.match(/width="420"/g)||[]).length,2);
+    assert.ok(row.includes('/'+repo.name+'"><picture>'));
+    for(const suffix of ['','-phone']){
+      const path='assets/'+id+suffix;
+      assert.ok(row.includes(path+'.svg')&&row.includes(path+'-still.svg'));
+      assert.match(files[path+'.svg'],/<animate/);
+      assert.doesNotMatch(files[path+'-still.svg'],/<animate/);
+      if(!suffix)assert.match(files[path+'.svg'],/width="420" height="166"/);
+    }
+  });
 });
 test('saved data reproduces all linked images, including phone variants',()=>{
   const files=assemble(profile,avatar);

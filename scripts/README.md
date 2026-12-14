@@ -15,8 +15,8 @@ The generator rewrites `README.md` and the artwork in `assets/`. Edit the source
 | `panels.cjs`, `driver-lettering.cjs` | Profile layout, role lettering, cards and activity graph |
 | `profile.md` | Editable role, introduction and skill groups |
 | `contacts.md` | Résumé, email and portfolio destinations |
-| `illustrations.cjs` | Motorsport illustrations on the project cards |
-| `circuit.cjs`, `lights.cjs`, `car.cjs` | Moon circuit, moving stars and car drawings |
+| `illustrations.cjs` | Moving brake rotor, wing airflow, suspension and steering wheel on the project cards |
+| `circuit.cjs`, `lights.cjs`, `space.cjs`, `car.cjs` | Moon circuit, layered starfield, dividers and car drawings |
 | `moon.cjs` | Moon rotation speed in seconds per turn. The animated view uses `art/moon-spin.jpg` and the reduced-motion view uses `art/moon.png`. |
 | `stats.cjs` | Repository selection, language totals and streaks |
 | `github.cjs` | GitHub queries and validation |
@@ -48,4 +48,6 @@ flowchart LR
 
 The camera drifts over 40 seconds while each car takes 20 seconds per lap. Perspective projection turns the 3D points into SVG paths. The far rail and cars draw first, then the moon, then the front crossing. One continuous base rail keeps the joins smooth as the camera turns.
 
-[The moon](moon.cjs) cycles through 640 views in 80 seconds. The phone atlas uses 64-pixel frames and the desktop atlas uses 112-pixel frames. Phone labels stay below the circuit. The README uses `picture` sources for both sizes and for still versions of the circuit when reduced motion is preferred.
+[The moon](moon.cjs) cycles through 640 views in 80 seconds. The phone atlas uses 64-pixel frames and the desktop atlas uses 112-pixel frames. Phone labels stay below the circuit. Three layers of [stars](space.cjs) drift at different speeds to give the background depth.
+
+Featured Builds groups four independently linked project images in pairs. Each pair wraps onto separate lines on narrow screens. The README uses `picture` sources for desktop and phone artwork, including still versions of the circuit and project illustrations for readers who prefer reduced motion.

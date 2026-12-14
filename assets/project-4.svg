@@ -1,19 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="418" height="166" viewBox="0 0 418 166" role="img" aria-label="Go-Key-Value · Go · Expires keys and replays an append-only log on restart.">
-    <defs><clipPath id="edge"><rect width="418" height="166" rx="16"/></clipPath><radialGradient id="mist"><stop stop-color="#accdf0" stop-opacity=".47"/><stop offset=".43" stop-color="#92b9e3" stop-opacity=".175"/><stop offset="1" stop-color="#7c9dc3" stop-opacity="0"/></radialGradient>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="420" height="166" viewBox="0 0 420 166" role="img" aria-label="Go Key-Value Store · Go · Expires keys and replays an append-only log on restart.">
+    <defs><clipPath id="edge"><rect width="420" height="166"/></clipPath><radialGradient id="mist"><stop stop-color="#accdf0" stop-opacity=".47"/><stop offset=".43" stop-color="#92b9e3" stop-opacity=".175"/><stop offset="1" stop-color="#7c9dc3" stop-opacity="0"/></radialGradient>
   </defs>
-    <g clip-path="url(#edge)" font-family="'Segoe UI',Arial,sans-serif"><rect width="418" height="166" fill="#000"/><g fill="#d7e2ef"><circle cx="137" cy="132" r="0.37" opacity="0.13"/><circle cx="258" cy="165" r="0.27" opacity="0.58"/><circle cx="31" cy="29" r="0.94" opacity="0.32"/><circle cx="195" cy="116" r="0.25" opacity="0.12"/><circle cx="38" cy="41" r="0.29" opacity="0.41"/><circle cx="361" cy="84" r="0.74" opacity="0.48"/><circle cx="340" cy="41" r="0.26" opacity="0.14"/><circle cx="88" cy="107" r="0.28" opacity="0.14"/><circle cx="275" cy="145" r="0.57" opacity="0.16"/><circle cx="344" cy="64" r="0.26" opacity="0.13"/><circle cx="278" cy="65" r="0.29" opacity="0.59"/><circle cx="146" cy="59" r="1.04" opacity="0.51"/><circle cx="74" cy="107" r="0.42" opacity="0.34"/><circle cx="97" cy="105" r="0.38" opacity="0.70"/><circle cx="247" cy="133" r="0.78" opacity="0.35"/><circle cx="104" cy="118" r="0.58" opacity="0.21"/><circle cx="73" cy="155" r="0.33" opacity="0.12"/><circle cx="41" cy="35" r="0.81" opacity="0.32"/><circle cx="396" cy="76" r="0.26" opacity="0.35"/><circle cx="29" cy="76" r="0.40" opacity="0.56"/><circle cx="257" cy="50" r="0.87" opacity="0.42"/><circle cx="315" cy="142" r="0.26" opacity="0.47"/><circle cx="239" cy="159" r="0.25" opacity="0.29"/><circle cx="348" cy="6" r="1.01" opacity="0.45"/><circle cx="403" cy="52" r="0.32" opacity="0.59"/><circle cx="386" cy="149" r="0.33" opacity="0.13"/><circle cx="345" cy="52" r="0.32" opacity="0.58"/><circle cx="202" cy="62" r="0.61" opacity="0.34"/><circle cx="105" cy="64" r="0.28" opacity="0.17"/><circle cx="329" cy="12" r="0.27" opacity="0.32"/><circle cx="279" cy="127" r="0.25" opacity="0.14"/><circle cx="399" cy="118" r="0.64" opacity="0.20"/><circle cx="55" cy="91" r="0.97" opacity="0.28"/><circle cx="18" cy="56" r="0.64" opacity="0.19"/><circle cx="300" cy="101" r="0.56" opacity="0.28"/></g>
-    <defs><linearGradient id="cut"><stop offset=".54" stop-color="#000" stop-opacity="0"/><stop offset=".94" stop-color="white"/></linearGradient>
-      <mask id="edgeArt"><rect width="418" height="166" fill="url(#cut)"/></mask></defs>
-    <g mask="url(#edgeArt)" opacity=".86" transform="translate(4 -6)"><g stroke="#aab3bf" stroke-width=".98" stroke-linejoin="round" fill="none" opacity=".62">
+    <g clip-path="url(#edge)" font-family="'Segoe UI',Arial,sans-serif"><rect width="420" height="166" fill="#000"/><g fill="#deeeff"><circle cx="355" cy="18" r="0.55" opacity="0.12"/><circle cx="388" cy="130" r="0.55" opacity="0.34"/><circle cx="360" cy="32" r="0.43" opacity="0.32"/><circle cx="315" cy="151" r="0.55" opacity="0.13"/><circle cx="417" cy="27" r="0.40" opacity="0.10"/></g><g fill="#deeeff"><circle cx="409" cy="90" r="0.74" opacity="0.31"/><circle cx="376" cy="80" r="0.81" opacity="0.25"/><circle cx="382" cy="40" r="0.71" opacity="0.21"/></g><g fill="#deeeff"></g>
+    <defs>
+      <linearGradient id="cut"><stop offset=".65" stop-color="#000"/><stop offset=".81" stop-color="#fff"/></linearGradient>
+      <mask id="plate" maskUnits="userSpaceOnUse" x="0" y="0" width="420" height="166">
+      <rect width="420" height="166" fill="url(#cut)"/></mask>
+      <clipPath id="frame"><rect y="6" width="420" height="154"/></clipPath>
+    </defs>
+    <path d="M26 .5H394" stroke="#1c2833"/>
+    <path d="M.5 13V153" stroke="#1c2833"/>
+    <g clip-path="url(#frame)" mask="url(#plate)">
+      <g transform="translate(349 83)">
+        <circle r="90" fill="url(#mist)" opacity=".17"/>
+        <g opacity=".35" stroke="#65819a" fill="none" stroke-width=".8">
+        <path d="M-121 0h242M0 -64V64" stroke-dasharray="12 4 2 4"/>
+        <path d="M-101 -45v-7h7m188 0h7v7m0 90v7h-7m-188 0h-7v-7"/>
+        </g>
+        <g transform="scale(0.62) translate(-366 -95)" opacity="0.92"><g stroke="#bfd2e7" stroke-width=".98" stroke-linejoin="round" fill="none" opacity=".82">
     <g opacity=".37" stroke-width=".8">
       <path stroke-dasharray="8 5 2 5" d="M240 95H418M363 0V186"/>
       <circle cx="364" cy="95" r="86" stroke-dasharray="3 6"/>
       <path d="M257 9v10m-5 -5h10m21 143v10m-5 -5h10"/>
     </g>
     <g transform="translate(366 95) rotate(-18)">
+    <g><animateTransform attributeName="transform" type="rotate" values="0;21;0;-9;0" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1" dur="14s" repeatCount="indefinite"/>
     <path d="M-50 -37L-36 -50H36L50 -37 45 36 29 46H-29L-45 36Z" fill="#08090b"/>
     <rect x="-23" y="-32" width="46" height="29" rx="3"/><rect x="-20" y="-29" width="40" height="23" rx="2"/>
-    <circle cx="-24" cy="-40" r="1.2"/><circle cx="-20" cy="-40" r="1.2"/><circle cx="-16" cy="-40" r="1.2"/><circle cx="-12" cy="-40" r="1.2"/><circle cx="-8" cy="-40" r="1.2"/><circle cx="-4" cy="-40" r="1.2"/><circle cx="0" cy="-40" r="1.2"/><circle cx="4" cy="-40" r="1.2"/><circle cx="8" cy="-40" r="1.2"/><circle cx="12" cy="-40" r="1.2"/><circle cx="16" cy="-40" r="1.2"/><circle cx="20" cy="-40" r="1.2"/><circle cx="24" cy="-40" r="1.2"/>
+    <circle cx="-24" cy="-40" r="1.2" fill="#e1f0ff" opacity=".58"><animate attributeName="opacity" values=".58;1;.58;.1;.58" dur="4s" begin="0s" repeatCount="indefinite"/></circle><circle cx="-20" cy="-40" r="1.2" fill="#e1f0ff" opacity=".58"><animate attributeName="opacity" values=".58;1;.58;.1;.58" dur="4s" begin="0.12s" repeatCount="indefinite"/></circle><circle cx="-16" cy="-40" r="1.2" fill="#e1f0ff" opacity=".58"><animate attributeName="opacity" values=".58;1;.58;.1;.58" dur="4s" begin="0.24s" repeatCount="indefinite"/></circle><circle cx="-12" cy="-40" r="1.2" fill="#e1f0ff" opacity=".58"><animate attributeName="opacity" values=".58;1;.58;.1;.58" dur="4s" begin="0.36s" repeatCount="indefinite"/></circle><circle cx="-8" cy="-40" r="1.2" fill="#e1f0ff" opacity=".58"><animate attributeName="opacity" values=".58;1;.58;.1;.58" dur="4s" begin="0.48s" repeatCount="indefinite"/></circle><circle cx="-4" cy="-40" r="1.2" fill="#e1f0ff" opacity=".58"><animate attributeName="opacity" values=".58;1;.58;.1;.58" dur="4s" begin="0.6s" repeatCount="indefinite"/></circle><circle cx="0" cy="-40" r="1.2" fill="#e1f0ff" opacity=".58"><animate attributeName="opacity" values=".58;1;.58;.1;.58" dur="4s" begin="0.72s" repeatCount="indefinite"/></circle><circle cx="4" cy="-40" r="1.2" fill="#e1f0ff" opacity=".58"><animate attributeName="opacity" values=".58;1;.58;.1;.58" dur="4s" begin="0.84s" repeatCount="indefinite"/></circle><circle cx="8" cy="-40" r="1.2" fill="#e1f0ff" opacity=".58"><animate attributeName="opacity" values=".58;1;.58;.1;.58" dur="4s" begin="0.96s" repeatCount="indefinite"/></circle><circle cx="12" cy="-40" r="1.2" fill="#e1f0ff" opacity=".58"><animate attributeName="opacity" values=".58;1;.58;.1;.58" dur="4s" begin="1.08s" repeatCount="indefinite"/></circle><circle cx="16" cy="-40" r="1.2" fill="#e1f0ff" opacity=".58"><animate attributeName="opacity" values=".58;1;.58;.1;.58" dur="4s" begin="1.2s" repeatCount="indefinite"/></circle><circle cx="20" cy="-40" r="1.2" fill="#e1f0ff" opacity=".58"><animate attributeName="opacity" values=".58;1;.58;.1;.58" dur="4s" begin="1.3199999999999998s" repeatCount="indefinite"/></circle><circle cx="24" cy="-40" r="1.2" fill="#e1f0ff" opacity=".58"><animate attributeName="opacity" values=".58;1;.58;.1;.58" dur="4s" begin="1.44s" repeatCount="indefinite"/></circle>
     <g transform="translate(0 23)"><circle r="10"/><circle r="6"/><g transform="rotate(0)"><path d="M0 7v3"/></g><g transform="rotate(30)"><path d="M0 7v3"/></g><g transform="rotate(60)"><path d="M0 7v3"/></g><g transform="rotate(90)"><path d="M0 7v3"/></g><g transform="rotate(120)"><path d="M0 7v3"/></g><g transform="rotate(150)"><path d="M0 7v3"/></g><g transform="rotate(180)"><path d="M0 7v3"/></g><g transform="rotate(210)"><path d="M0 7v3"/></g><g transform="rotate(240)"><path d="M0 7v3"/></g><g transform="rotate(270)"><path d="M0 7v3"/></g><g transform="rotate(300)"><path d="M0 7v3"/></g><g transform="rotate(330)"><path d="M0 7v3"/></g></g>
     <g transform="scale(-1 1)">
       <path d="M46 -38Q73 -54 79 -27Q86 1 78 23Q70 48 46 35L45 24Q65 28 63 1Q67 -33 47 -24Z"/>
@@ -28,10 +42,12 @@
       <g transform="translate(24 23)"><circle r="9"/><circle r="6.8"/><g transform="rotate(0)"><path d="M0 8V6"/></g><g transform="rotate(45)"><path d="M0 8V6"/></g><g transform="rotate(90)"><path d="M0 8V6"/></g><g transform="rotate(135)"><path d="M0 8V6"/></g><g transform="rotate(180)"><path d="M0 8V6"/></g><g transform="rotate(225)"><path d="M0 8V6"/></g><g transform="rotate(270)"><path d="M0 8V6"/></g><g transform="rotate(315)"><path d="M0 8V6"/></g></g>
       <path d="M5 9V4H20V9Z M7 6.5H19"/>
     </g>
-  </g>
   </g></g>
-    <text x="26" y="32" fill="#b6cee7" font-size="12" font-family="Consolas,'Liberation Mono',monospace" font-weight="bold" letter-spacing="1.45" >P04  /  GO</text>
-    <text x="25" y="69" fill="#edf1f6" font-size="23" font-weight="700" letter-spacing="-.52">Go Key-Value Store</text>
-    <text x="26" y="98" fill="#c1c9d3" font-size="15" >Expires keys and replays an</text><text x="26" y="118" fill="#c1c9d3" font-size="15" >append-only log on restart.</text>
-    <circle cx="386" cy="28" r="11" fill="#000"/>
-    <path d="M381 33l9 -9m-8 0h8v8" fill="none" stroke="#b6cee7" stroke-linecap="round" stroke-width="1.4"/></g></svg>
+  </g></g>
+      </g>
+    </g>
+    <text x="26" y="30" fill="#b6cee7" font-size="12.5" font-family="Consolas,'Liberation Mono',monospace" font-weight="bold" letter-spacing="1.25">P04   /   GO</text>
+    <text x="25" y="62" fill="#edf1f6" font-size="24" font-weight="700" letter-spacing="-.65">Go Key-Value Store</text>
+    <text x="26" y="93" fill="#c1c9d3" font-size="15.5" >Expires keys and replays</text><text x="26" y="114" fill="#c1c9d3" font-size="15.5" >an append-only log on restart.</text>
+    <circle cx="389" cy="23" r="11" fill="#000"/>
+    <path d="M384 28l9 -9m-8 0h8v8" fill="none" stroke="#b6cee7" stroke-linecap="round" stroke-width="1.4"/></g></svg>

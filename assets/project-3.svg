@@ -1,17 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="418" height="166" viewBox="0 0 418 166" role="img" aria-label="Mini-ORM · TypeScript · Infers TypeScript types from a schema and rejects invalid records at runtime.">
-    <defs><clipPath id="edge"><rect width="418" height="166" rx="16"/></clipPath><radialGradient id="mist"><stop stop-color="#accdf0" stop-opacity=".47"/><stop offset=".43" stop-color="#92b9e3" stop-opacity=".175"/><stop offset="1" stop-color="#7c9dc3" stop-opacity="0"/></radialGradient>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="420" height="166" viewBox="0 0 420 166" role="img" aria-label="Mini ORM · TypeScript · Infers TypeScript types from a schema and rejects invalid records at runtime.">
+    <defs><clipPath id="edge"><rect width="420" height="166"/></clipPath><radialGradient id="mist"><stop stop-color="#accdf0" stop-opacity=".47"/><stop offset=".43" stop-color="#92b9e3" stop-opacity=".175"/><stop offset="1" stop-color="#7c9dc3" stop-opacity="0"/></radialGradient>
   </defs>
-    <g clip-path="url(#edge)" font-family="'Segoe UI',Arial,sans-serif"><rect width="418" height="166" fill="#000"/><g fill="#d7e2ef"><circle cx="210" cy="76" r="0.59" opacity="0.43"/><circle cx="388" cy="56" r="0.38" opacity="0.28"/><circle cx="229" cy="17" r="0.26" opacity="0.51"/><circle cx="363" cy="51" r="0.29" opacity="0.15"/><circle cx="128" cy="34" r="1.01" opacity="0.16"/><circle cx="60" cy="136" r="0.94" opacity="0.65"/><circle cx="409" cy="22" r="0.27" opacity="0.21"/><circle cx="63" cy="26" r="1.07" opacity="0.70"/><circle cx="335" cy="28" r="0.26" opacity="0.52"/><circle cx="243" cy="68" r="0.50" opacity="0.56"/><circle cx="60" cy="145" r="0.53" opacity="0.72"/><circle cx="391" cy="25" r="0.30" opacity="0.12"/><circle cx="391" cy="75" r="0.25" opacity="0.16"/><circle cx="144" cy="15" r="0.29" opacity="0.30"/><circle cx="161" cy="45" r="0.26" opacity="0.19"/><circle cx="293" cy="140" r="1.05" opacity="0.12"/><circle cx="10" cy="61" r="0.25" opacity="0.21"/><circle cx="45" cy="121" r="0.68" opacity="0.18"/><circle cx="27" cy="7" r="1.15" opacity="0.50"/><circle cx="268" cy="112" r="0.26" opacity="0.54"/><circle cx="25" cy="90" r="1.10" opacity="0.16"/><circle cx="176" cy="20" r="0.35" opacity="0.12"/><circle cx="368" cy="122" r="0.69" opacity="0.50"/><circle cx="416" cy="10" r="1.19" opacity="0.15"/><circle cx="7" cy="159" r="0.58" opacity="0.57"/><circle cx="14" cy="12" r="0.26" opacity="0.61"/><circle cx="73" cy="131" r="0.84" opacity="0.25"/><circle cx="144" cy="76" r="0.74" opacity="0.28"/><circle cx="77" cy="3" r="1.06" opacity="0.34"/><circle cx="80" cy="73" r="0.34" opacity="0.30"/><circle cx="102" cy="97" r="0.82" opacity="0.15"/><circle cx="390" cy="67" r="0.27" opacity="0.61"/><circle cx="189" cy="103" r="0.69" opacity="0.69"/><circle cx="403" cy="37" r="0.34" opacity="0.13"/><circle cx="276" cy="89" r="0.89" opacity="0.15"/></g>
-    <defs><linearGradient id="cut"><stop offset=".54" stop-color="#000" stop-opacity="0"/><stop offset=".94" stop-color="white"/></linearGradient>
-      <mask id="edgeArt"><rect width="418" height="166" fill="url(#cut)"/></mask></defs>
-    <g mask="url(#edgeArt)" opacity=".86" transform="translate(4 -6)"><g stroke="#aab3bf" stroke-width=".98" stroke-linejoin="round" fill="none" opacity=".62">
+    <g clip-path="url(#edge)" font-family="'Segoe UI',Arial,sans-serif"><rect width="420" height="166" fill="#000"/><g fill="#deeeff"><circle cx="287" cy="157" r="0.43" opacity="0.24"/><circle cx="405" cy="138" r="0.40" opacity="0.20"/><circle cx="403" cy="9" r="0.50" opacity="0.35"/><circle cx="357" cy="47" r="0.37" opacity="0.11"/><circle cx="318" cy="68" r="0.42" opacity="0.34"/><circle cx="305" cy="15" r="0.39" opacity="0.12"/><circle cx="393" cy="103" r="0.47" opacity="0.13"/></g><g fill="#deeeff"><circle cx="402" cy="136" r="0.69" opacity="0.10"/><circle cx="353" cy="153" r="0.57" opacity="0.24"/><circle cx="332" cy="155" r="0.61" opacity="0.19"/></g><g fill="#deeeff"><circle cx="152" cy="149" r="0.89" opacity="0.17"/><path d="M148 149h8m-4 -4v8" stroke="#d8ecff" opacity=".32" stroke-width=".46"/></g>
+    <defs>
+      <linearGradient id="cut"><stop offset=".65" stop-color="#000"/><stop offset=".81" stop-color="#fff"/></linearGradient>
+      <mask id="plate" maskUnits="userSpaceOnUse" x="0" y="0" width="420" height="166">
+      <rect width="420" height="166" fill="url(#cut)"/></mask>
+      <clipPath id="frame"><rect y="6" width="420" height="154"/></clipPath>
+    </defs>
+    <path d="M26 .5H394" stroke="#1c2833"/>
+
+    <g clip-path="url(#frame)" mask="url(#plate)">
+      <g transform="translate(349 83)">
+        <circle r="90" fill="url(#mist)" opacity=".17"/>
+        <g opacity=".35" stroke="#65819a" fill="none" stroke-width=".8">
+        <path d="M-121 0h242M0 -64V64" stroke-dasharray="12 4 2 4"/>
+        <path d="M-101 -45v-7h7m188 0h7v7m0 90v7h-7m-188 0h-7v-7"/>
+        </g>
+        <g transform="scale(0.67) translate(-358 -92)" opacity="0.92"><g stroke="#bfd2e7" stroke-width=".98" stroke-linejoin="round" fill="none" opacity=".82">
     <g opacity=".37" stroke-width=".8">
       <path stroke-dasharray="8 5 2 5" d="M240 95H418M363 0V186"/>
       <circle cx="364" cy="95" r="86" stroke-dasharray="3 6"/>
       <path d="M257 9v10m-5 -5h10m21 143v10m-5 -5h10"/>
     </g>
     <g transform="translate(358 92) rotate(33)">
-    <path d="M-16 -46H16V21H-16ZM-11 21V48H11V21M-4 48V67H4V48"/>
+    <g><animateTransform attributeName="transform" type="scale" values="1 1;1 1;1 .87;1 1;1 1" keyTimes="0;.15;.34;.63;1" calcMode="spline" keySplines=".4 0 .6 1;.4 0 .6 1;.4 0 .6 1;.4 0 .6 1" dur="8s" repeatCount="indefinite"/><path d="M-16 -46H16V21H-16ZM-11 21V48H11V21M-4 48V67H4V48"/>
     <g stroke-width=".7" opacity=".7"><path d="M-15 -40q15 5 30 0"/><path d="M-15 -36q15 5 30 0"/><path d="M-15 -32q15 5 30 0"/><path d="M-15 -28q15 5 30 0"/><path d="M-15 -24q15 5 30 0"/><path d="M-15 -20q15 5 30 0"/><path d="M-15 -16q15 5 30 0"/><path d="M-15 -12q15 5 30 0"/><path d="M-15 -8q15 5 30 0"/><path d="M-15 -4q15 5 30 0"/><path d="M-15 0q15 5 30 0"/></g>
     <g transform="scale(1 -1)">
       <rect x="-28" y="48" width="56" height="5" rx="2"/><rect x="-25" y="53" width="50" height="5" rx="2"/>
@@ -23,12 +36,14 @@
       <circle cy="76" r="5.4"/><circle cy="76" r="7.5"/>
     </g>
     <path transform="translate(0 -44)" fill="#0a0a0c" d="M-24 -4C-37 -1 -22 1 6 5S27 11 19 12L24 15C40 7 8 4 -12 1Q-24 0 -19 -2Z"/><path transform="translate(0 -32.5)" fill="#0a0a0c" d="M-24 -4C-37 -1 -22 1 6 5S27 11 19 12L24 15C40 7 8 4 -12 1Q-24 0 -19 -2Z"/><path transform="translate(0 -21)" fill="#0a0a0c" d="M-24 -4C-37 -1 -22 1 6 5S27 11 19 12L24 15C40 7 8 4 -12 1Q-24 0 -19 -2Z"/><path transform="translate(0 -9.5)" fill="#0a0a0c" d="M-24 -4C-37 -1 -22 1 6 5S27 11 19 12L24 15C40 7 8 4 -12 1Q-24 0 -19 -2Z"/><path transform="translate(0 2)" fill="#0a0a0c" d="M-24 -4C-37 -1 -22 1 6 5S27 11 19 12L24 15C40 7 8 4 -12 1Q-24 0 -19 -2Z"/><path transform="translate(0 13.5)" fill="#0a0a0c" d="M-24 -4C-37 -1 -22 1 6 5S27 11 19 12L24 15C40 7 8 4 -12 1Q-24 0 -19 -2Z"/><path transform="translate(0 25)" fill="#0a0a0c" d="M-24 -4C-37 -1 -22 1 6 5S27 11 19 12L24 15C40 7 8 4 -12 1Q-24 0 -19 -2Z"/><path transform="translate(0 36.5)" fill="#0a0a0c" d="M-24 -4C-37 -1 -22 1 6 5S27 11 19 12L24 15C40 7 8 4 -12 1Q-24 0 -19 -2Z"/>
-    <g opacity=".7" stroke-dasharray="4 4"><path d="M-61 -76H55M-61 76H55M-47 -85V85M39 -48V48"/></g>
+    </g><g opacity=".7" stroke-dasharray="4 4"><path d="M-61 -76H55M-61 76H55M-47 -85V85M39 -48V48"/></g>
     <path d="M-51 69l4 7 4 -7M-51 -69l4 -7 4 7"/>
   </g>
   </g></g>
-    <text x="26" y="32" fill="#b6cee7" font-size="12" font-family="Consolas,'Liberation Mono',monospace" font-weight="bold" letter-spacing="1.45" >P03  /  TYPESCRIPT</text>
-    <text x="25" y="69" fill="#edf1f6" font-size="23" font-weight="700" letter-spacing="-.52">Mini ORM</text>
-    <text x="26" y="98" fill="#c1c9d3" font-size="15" >Infers TypeScript types from a</text><text x="26" y="118" fill="#c1c9d3" font-size="15" >schema and rejects invalid records</text><text x="26" y="138" fill="#c1c9d3" font-size="15" >at runtime.</text>
-    <circle cx="386" cy="28" r="11" fill="#000"/>
-    <path d="M381 33l9 -9m-8 0h8v8" fill="none" stroke="#b6cee7" stroke-linecap="round" stroke-width="1.4"/></g></svg>
+      </g>
+    </g>
+    <text x="26" y="30" fill="#b6cee7" font-size="12.5" font-family="Consolas,'Liberation Mono',monospace" font-weight="bold" letter-spacing="1.25">P03   /   TYPESCRIPT</text>
+    <text x="25" y="62" fill="#edf1f6" font-size="24" font-weight="700" letter-spacing="-.65">Mini ORM</text>
+    <text x="26" y="93" fill="#c1c9d3" font-size="15.5" >Infers TypeScript types from a</text><text x="26" y="114" fill="#c1c9d3" font-size="15.5" >schema and rejects invalid records</text><text x="26" y="135" fill="#c1c9d3" font-size="15.5" >at runtime.</text>
+    <circle cx="389" cy="23" r="11" fill="#000"/>
+    <path d="M384 28l9 -9m-8 0h8v8" fill="none" stroke="#b6cee7" stroke-linecap="round" stroke-width="1.4"/></g></svg>

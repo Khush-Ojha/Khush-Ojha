@@ -132,8 +132,10 @@ function pose(t,i,languages,phone=false,project=camera(t)){
   const to=distance-Math.min((width*.5+6)/Math.abs(ux),14/Math.abs(uy));
   const thread=`M${n(from*ux)} ${n(from*uy)}L${n(Math.max(to,from)*ux)} ${n(Math.max(to,from)*uy)}`;
   const sample=Math.floor(atTime*density);
-  const braking=cap((speed[wrap(sample-24,N)]-speed[wrap(sample+24,N)])/18);
-  return {...p,braking,angle,scale,front,clearance,radial,ly,lx,width,phase,atTime,thread};
+  const delta=speed[wrap(sample+32,N)]-speed[wrap(sample-32,N)];
+  const braking=smooth(-delta/19);
+  const thrust=.28+.49*speed[wrap(sample,N)]/168+.4*smooth(delta/12);
+  return {...p,braking,thrust,angle,scale,front,clearance,radial,ly,lx,width,phase,atTime,thread};
 }
 const cycle=(steps,cb)=>Array.from({length:steps+1},(_,i)=>cb(i*period/steps));
 function anim(attr,data,mode='linear',type=''){
@@ -174,9 +176,13 @@ function machine(i,info,phone,p,frames){
   <text y="5" font-weight="bold" fill="#f0f4f9">${xml(labelFor(info.name))}<tspan dx="7" fill="#d1e1f7" font-weight="normal">${xml(info.pct)}</tspan></text></g>`;
   const leader=`<path d="${p.thread}" stroke="#abbccc" stroke-width=".87" opacity=".7">${anim('d',frames&&frames.map(f=>f.thread))}</path>`;
   const label=phone?'':alpha(p,frames,u=>n(u.clearance),leader+group('translate',p,frames,u=>n(u.lx-u.x)+' '+n(u.ly-u.y),type));
-  const brake=alpha(p,frames,u=>n(.17+.76*u.braking),`<circle cx="-29" r="13" fill="url(#light)"/>`);
-  const body=`<path d="M-61 -6L-25 -8V-6ZM-61 6L-25 8V6Z" fill="url(#wake)"/><ellipse rx="36" ry="16" fill="#020307" opacity=".65"/>${car(i)}${brake}
-    <circle cx="-30" r="7" fill="url(#light)"/><circle cx="-30" r="1.6" fill="#fff"/>`;
+  const brake=alpha(p,frames,u=>n(.17+.76*u.braking),`<circle cx="-29" r="15" fill="url(#light)"/>`);
+  // Keep each wake anchored to its rear wing, following the pace of the car.
+  const trace=group('scale',p,frames,u=>n(u.thrust)+' 1',
+    `<path fill="url(#wake)" d="M-57 -5.4L0 -8V-6ZM-57 5.4L0 8V6Z"/>
+      <path fill="url(#wake)" opacity=".32" d="M-42 -5L0 -10V-2ZM-42 5L0 10V2Z"/>`);
+  const body=`<g transform="translate(-28 0)">${trace}</g><ellipse rx="36" ry="16" fill="#020307" opacity=".65"/>${car(i)}${brake}
+    <circle cx="-30" r="8" fill="url(#light)"/><circle cx="-30" r="1.6" fill="#fff"/>`;
   return {
     body:group('translate',p,frames,point,group('rotate',p,frames,u=>n(u.angle),
       group('scale',p,frames,u=>+u.scale.toFixed(4),body))),
@@ -205,8 +211,11 @@ function scene(ranked,phone,t=0,live=false){
     <mask id="crossing" maskUnits="userSpaceOnUse" x="-145" y="-145" width="290" height="290">
       <circle r="145" fill="url(#depth)"/>
     </mask></defs>
-    <circle cx="-24" cy="-16" r="67" fill="url(#rimLight)" opacity=".72"/>
+    <circle cx="-21" cy="-15" r="87" fill="url(#rimLight)" opacity=".57"/>
+    <circle cx="-27" cy="-19" r="52" fill="url(#rimLight)" opacity=".52"/>
     ${rail('far',false)}${layer(false)}${sphere}
+    <path d="M-48 8A49 49 0 0 1 8 -48" fill="none" stroke="#e1f1ff" stroke-width=".95" opacity=".54"/>
+    <circle cx="-35" cy="-34" r="6.5" fill="url(#light)" opacity=".38"/>
     <g mask="url(#crossing)">${rail('near',true)}</g>${layer(true)}${cars.map(c=>c.label).join('')}`;
   return group('translate',d,drifts,point,group('scale',d,drifts,p=>+p.k.toFixed(5),content));
 }

@@ -15,46 +15,39 @@ function anchor(url,content){
   const title=url.startsWith('mailto:')?` title="${xml(decodeURIComponent(new URL(url).pathname))}"`:'';
   return `<a href="${xml(url)}"${title}>${content}</a>`;
 }
-function picture(id,alt,width,small=true){
-  const src=(suffix,media)=>`<source media="${media}" srcset="./assets/${id}${suffix}.svg">`;
-  const motion=id==='circuit'?
-    src('-phone-still','(max-width: 760px) and (prefers-reduced-motion: reduce)')+src('-still','(prefers-reduced-motion: reduce)'):'';
-  const img=`<img src="./assets/${id}.svg" alt="${xml(alt)}" width="${width}">`;
-  return small?`<picture>${motion}${src('-phone','(max-width: 760px)')}${img}</picture>`:img;
-}
 function assemble(profile,avatar,settings){
-  const {specs,specsTitle,section,links,base,featured,hero,heroTitle,bio,bioTitle,contact,card,history,activity}=createPanels(profile,portrait(avatar),sky,settings);
-  const repo=base+"?tab=repositories";
-  const files={},blocks=[];
-  for(const phone of [false,true]){
-    const s=phone?'-phone':'';
-    files['circuit'+s]=hero(phone,0,true);
-    files['circuit'+s+'-still']=hero(phone,0,false);
-    files['driver'+s]=bio(phone);
-    files['history'+s]=history(phone);
-    files['specs'+s]=specs(phone);
-    if(featured.length)files['featured'+s]=section(phone);
-    files['behind'+s]=section(phone,true);
-    for(const c of links)files[c.id+s]=contact(c,phone);
+  const {links,base,featured,hero,heroTitle,bio,bioTitle,contact,specs,specsTitle,section,card,activity:a,history}=createPanels(profile,portrait(avatar),sky,settings);
+  const rows=[],files={};
+  function tile(id,alt,render,options={}){
+    const {href,width='100%',motion=false}=options;
+    for(const phone of [false,true]){
+      const key='assets/'+id+(phone?'-phone':'');
+      files[key+'.svg']=render(phone,motion);
+      if(motion)files[key+'-still.svg']=render(phone,false);
+    }
+    const source=(suffix,media)=>`<source media="${media}" srcset="./assets/${id}${suffix}.svg">`;
+    const small='(max-width: 760px)',reduce='(prefers-reduced-motion: reduce)';
+    const versions=motion?source('-phone-still',small+' and '+reduce)+source('-still',reduce):'';
+    const pic=`<picture>${versions}${source('-phone',small)}<img src="./assets/${id}.svg" alt="${xml(alt)}" width="${width}"></picture>`;
+    return anchor(href,pic);
   }
-  blocks.push(anchor(repo,picture('circuit',heroTitle,'100%')));
-  const labels=links.map(c=>anchor(c.href,picture(c.id,(c.name==='X'?'X '+c.handle:c.name)+(c.href?'':' (preview)'),'25%')));
-  blocks.push(picture('driver',bioTitle,'100%')+'<br>'+labels.join(''));
-  blocks.push(picture('specs',specsTitle,'100%'));
-  if(featured.length)blocks.push(picture('featured','Featured builds','100%'));
-  const cards=featured.map((p,i)=>{
-    const id='project-'+(i+1);
-    files[id]=card(p,i);
-    return anchor(base+'/'+encodeURIComponent(p.name),picture(id,display(p)+' · '+p.language+' · '+description(p),418,false));
+  rows.push([tile('circuit',heroTitle,(phone,live)=>hero(phone,0,live),{motion:true,href:base+'?tab=repositories'})]);
+  rows.push([tile('driver',bioTitle,bio)]);
+  rows.push(links.map(c=>tile(c.id,(c.name==='X'?'X '+c.handle:c.name)+(c.href?'':' (preview)'),phone=>contact(c,phone),{width:'25%',href:c.href})));
+  rows.push([tile('specs',specsTitle,specs)]);
+  if(featured.length)rows.push([tile('featured','Featured builds',phone=>section(phone))]);
+  const projects=featured.map((repo,i)=>{
+    const href=base+'/'+encodeURIComponent(repo.name);
+    return tile('project-'+(i+1),display(repo)+' · '+repo.language+' · '+description(repo),
+      (phone,live)=>card(repo,i,phone,live),{href,motion:true,width:'420'});
   });
-  for(let i=0;i<cards.length;i+=2)blocks.push(cards.slice(i,i+2).join(' '));
-  const a=activity;
-  const details=`${count(a.total,'contribution')} over ${count(a.active,'active day')} in the last 365 days through ${profile.through}. Current streak ${count(a.streak,'day')}. Longest streak ${count(a.longest,'day')}.`;
-  blocks.push(anchor(base+'?tab=overview',picture('history',details,'100%')));
-  blocks.push(anchor(base+'/'+profile.login+'/blob/main/scripts/README.md#how-the-circuit-works',picture('behind','Behind the circuit · How it works','100%')));
-  const md=blocks.map(b=>`<p align="center">${b}</p>`).join('\n\n')+'\n';
+  for(let i=0;i<projects.length;i+=2)rows.push(projects.slice(i,i+2));
+  const facts=`${count(a.total,'contribution')} over ${count(a.active,'active day')} in the last 365 days through ${profile.through}. Current streak ${count(a.streak,'day')}. Longest streak ${count(a.longest,'day')}.`;
+  rows.push([tile('history',facts,history,{href:base+'?tab=overview'})]);
+  rows.push([tile('behind','Behind the circuit · How it works',phone=>section(phone,true),{href:base+'/'+profile.login+'/blob/main/scripts/README.md#how-the-circuit-works'})]);
+  const md='<p align="center">'+rows.map(row=>row.join('')).join('<br>')+'</p>\n';
   const outputs={'README.md':md};
-  for(const [id,svg] of Object.entries(files))outputs['assets/'+id+'.svg']=svg.replace(/[ \t]+$/gm,'');
+  for(const [file,svg] of Object.entries(files))outputs[file]=svg.replace(/[ \t]+$/gm,'');
   return outputs;
 }
 function saved() {
@@ -73,7 +66,7 @@ async function build(live=false){
     fs.writeFileSync(path.join(root,name),content);
   }
   for(const name of fs.readdirSync(path.join(root,'assets'))){
-    if(/^(project-[1-4]|x|linkedin|activity(-small)?|builds(-small)?|driver-small)\.svg$/.test(name)&&!outputs['assets/'+name]){
+    if(/^(project-[1-4](-phone)?(-still)?|featured(-phone)?|x|linkedin|activity(-small)?|builds(-small)?|driver-small)\.svg$/.test(name)&&!outputs['assets/'+name]){
       fs.unlinkSync(path.join(root,'assets',name));
     }
   }

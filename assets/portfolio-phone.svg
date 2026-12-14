@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="105" height="70" viewBox="0 0 105 70" role="img" aria-label="Portfolio (preview)">
-    <defs><clipPath id="edge"><rect x="-16" y="-16" width="137" height="86" rx="16"/></clipPath><radialGradient id="mist"><stop stop-color="#accdf0" stop-opacity=".47"/><stop offset=".43" stop-color="#92b9e3" stop-opacity=".175"/><stop offset="1" stop-color="#7c9dc3" stop-opacity="0"/></radialGradient>
+    <defs><clipPath id="edge"><rect width="105" height="70"/></clipPath><radialGradient id="mist"><stop stop-color="#accdf0" stop-opacity=".47"/><stop offset=".43" stop-color="#92b9e3" stop-opacity=".175"/><stop offset="1" stop-color="#7c9dc3" stop-opacity="0"/></radialGradient>
   </defs>
     <g clip-path="url(#edge)" font-family="'Segoe UI',Arial,sans-serif"><rect width="105" height="70" fill="#000"/>
     <path d="M0 .5H105" stroke="#202934"/>
