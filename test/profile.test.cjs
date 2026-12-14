@@ -237,11 +237,24 @@ test('Email hover shows the address without adding a second contact row',()=>{
     assert.equal((md.match(/width="25%"/g)||[]).length,4);
   }
   const rows=md.split('<br>');
-  const contacts=rows[rows.findIndex(row=>row.includes('assets/driver.svg'))+1];
+  assert.ok(rows[0].includes('assets/driver.svg'));
+  assert.ok(rows[2].includes('assets/circuit.svg'));
+  const contacts=rows[1];
   assert.equal((contacts.match(/width="25%"/g)||[]).length,4);
   assert.deepEqual([...contacts.matchAll(/<img src="\.\/assets\/(.+?)\.svg"/g)].map(m=>m[1]),
     ['resume','email','portfolio','x']);
   assert.doesNotMatch(md,/mail\.google\.com|<code>|<details>/);
+});
+test('X handles retain side padding on phone and desktop',()=>{
+  for(const handle of ['syntax_free','abcdefghijklmno']){
+    const files=assemble({...profile,socials:['https://x.com/'+handle]},avatar);
+    for(const phone of [false,true]){
+      const svg=files[phone?'assets/x-phone.svg':'assets/x.svg'];
+      assert.ok(svg.includes('>@'+handle+'</text>'));
+      const width=Number(svg.match(/textLength="([\d.]+)"/)[1]);
+      assert.ok(width>0&&width<=(phone?81:114));
+    }
+  }
 });
 test('Featured Builds pairs independent links and keeps both still and animated artwork',()=>{
   const projects=Array.from({length:4},(_,i)=>({...profile.repositories[0],name:'Example-'+i}));

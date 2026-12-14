@@ -4,5 +4,5 @@
     <g clip-path="url(#edge)" font-family="'Segoe UI',Arial,sans-serif"><rect width="105" height="70" fill="#000"/>
     <path d="M0 .5H81" stroke="#202934"/>
     <path d="M2 2h4.8L18 18h-4.8ZM2 18l6.6-7.5M11.4 9.5 18 2" transform="translate(43.5 13) scale(.9)" fill="none" stroke="#b6cee7" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round"/>
-    <text x="52.5" y="52" fill="#edf1f6" font-size="12.25" font-family="Consolas,'Liberation Mono',monospace" text-anchor="middle">@syntax_free</text>
+    <text x="52.5" y="52" fill="#edf1f6" font-size="11.25" font-family="Consolas,'Liberation Mono',monospace" text-anchor="middle" textLength="81" lengthAdjust="spacingAndGlyphs">@syntax_free</text>
     </g></svg>

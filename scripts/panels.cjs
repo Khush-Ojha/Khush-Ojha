@@ -42,7 +42,7 @@ const def=`<radialGradient id="mist"><stop stop-color="#accdf0" stop-opacity=".4
   <linearGradient id="night" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#090e17"/><stop offset="1" stop-color="#03060b"/></linearGradient>
   <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#03060b" stop-opacity="0"/><stop offset="1" stop-color="#03060b"/></linearGradient>`;
 function svg(w,h,title,contents,seed,mode='full'){
-  const shape=mode==='scene'?`<rect width="${w}" height="${h+15}" rx="15"/>`:
+  const shape=mode==='top'?`<rect width="${w}" height="${h+15}" rx="15"/>`:
     mode==='bottom'?`<rect y="-15" width="${w}" height="${h+15}" rx="15"/>`:
     `<rect width="${w}" height="${h}"/>`;
   const bg=mode==='scene'?'':`<rect width="${w}" height="${h}" fill="#000"/>`;
@@ -169,15 +169,19 @@ function contact(c,phone){
   const i=c.index,w=phone?105:210,h=phone?70:55;
   const name=c.name==='X'?c.handle:c.name;
   const title=(c.name==='X'?'X '+c.handle:c.name)+(c.href?'':' (preview)');
-  const size=phone?Math.min(14.5,147/name.length):Math.min(15,260/name.length);
-  const labelWidth=name.length*size*.57;
+  const handle=c.name==='X'&&!!c.href;
+  // Keep the handle inside the tile even when a browser substitutes a wider font.
+  const size=handle?Math.min(phone?11.25:14,(phone?81:114)/(.6*name.length)):
+    phone?Math.min(14.5,147/name.length):Math.min(15,260/name.length);
+  const labelWidth=handle?+(name.length*size*.6).toFixed(2):name.length*size*.57;
+  const textAttrs=[phone?'text-anchor="middle"':'',handle?`textLength="${labelWidth}" lengthAdjust="spacingAndGlyphs"`:''].filter(Boolean).join(' ');
   const start=Math.round((w-labelWidth-26-(c.href?20:0))/2);
   const pos=phone?'translate(43.5 13) scale(.9)':`translate(${start} 19) scale(.86)`;
   const pad=phone?24:28;
   return svg(w,h,title,`
     <path d="M${i===0?pad:0} .5H${i===3?w-pad:w}" stroke="#202934"/>
     <path d="${icons[i]}" transform="${pos}" fill="none" stroke="${ice}" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round"/>
-    ${detail(phone?w/2:start+26,phone?52:32.5,name,size,ink,phone?'text-anchor="middle"':'')}
+    ${detail(phone?w/2:start+26,phone?52:32.5,name,size,ink,textAttrs)}
     ${c.href&&!phone?arrow(start+26+labelWidth+10,32):''}`,0,i===0?'left':i===3?'right':'middle');
 }
 

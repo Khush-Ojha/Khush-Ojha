@@ -33,9 +33,9 @@ function assemble(profile,avatar,settings){
     const pic=`<picture>${versions}${source('-phone',small)}<img src="./assets/${id}.svg" alt="${xml(alt)}" width="${width}"></picture>`;
     return anchor(href,pic);
   }
-  rows.push([tile('circuit',heroTitle,(phone,live)=>hero(phone,0,live),{href:base+'?tab=repositories'})]);
   rows.push([tile('driver',bioTitle,bio)]);
   rows.push(links.map(c=>tile(c.id,(c.name==='X'?'X '+c.handle:c.name)+(c.href?'':' (preview)'),phone=>contact(c,phone),{width:'25%',href:c.href,motion:false})));
+  rows.push([tile('circuit',heroTitle,(phone,live)=>hero(phone,0,live),{href:base+'?tab=repositories'})]);
   if(pit)rows.push([tile('pit',pit.title,pit.draw,{href:pit.href})]);
   rows.push([tile('specs',specsTitle,specs)]);
   if(highlights.length){

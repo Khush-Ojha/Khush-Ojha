@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="532" viewBox="0 0 1000 532" role="img" aria-label="Top languages in my public projects by code size. Go 53.1%, Python 31.3%, TypeScript 13.4%, HTML 1.4%, JavaScript 0.7%.">
-    <defs><clipPath id="edge"><rect width="1000" height="547" rx="15"/></clipPath><radialGradient id="mist"><stop stop-color="#accdf0" stop-opacity=".47"/><stop offset=".43" stop-color="#92b9e3" stop-opacity=".175"/><stop offset="1" stop-color="#7c9dc3" stop-opacity="0"/></radialGradient>
+    <defs><clipPath id="edge"><rect width="1000" height="532"/></clipPath><radialGradient id="mist"><stop stop-color="#accdf0" stop-opacity=".47"/><stop offset=".43" stop-color="#92b9e3" stop-opacity=".175"/><stop offset="1" stop-color="#7c9dc3" stop-opacity="0"/></radialGradient>
   <linearGradient id="night" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#090e17"/><stop offset="1" stop-color="#03060b"/></linearGradient>
   <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#03060b" stop-opacity="0"/><stop offset="1" stop-color="#03060b"/></linearGradient></defs>
     <g clip-path="url(#edge)" font-family="'Segoe UI',Arial,sans-serif">
