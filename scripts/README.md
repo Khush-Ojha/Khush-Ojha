@@ -16,6 +16,7 @@ The generator rewrites `README.md` and the artwork in `assets/`. Edit the source
 | `profile.md` | Editable role, introduction and skill groups |
 | `contacts.md` | Résumé, email and portfolio destinations |
 | `illustrations.cjs` | Moving brake rotor, wing airflow, suspension and steering wheel on the project cards |
+| `motion.cjs` | Orbital glint, section highlights and their timing within a lap |
 | `circuit.cjs`, `lights.cjs`, `space.cjs`, `car.cjs` | Moon circuit, layered starfield, dividers and car drawings |
 | `moon.cjs` | Moon rotation speed in seconds per turn. The animated view uses `art/moon-spin.jpg` and the reduced-motion view uses `art/moon.png`. |
 | `stats.cjs` | Repository selection, language totals and streaks |
@@ -50,4 +51,6 @@ The camera drifts over 40 seconds while each car takes 20 seconds per lap. Persp
 
 [The moon](moon.cjs) cycles through 640 views in 80 seconds. The phone atlas uses 64-pixel frames and the desktop atlas uses 112-pixel frames. Phone labels stay below the circuit. Three layers of [stars](space.cjs) drift at different speeds to give the background depth.
 
-Featured Builds groups four independently linked project images in pairs. Each pair wraps onto separate lines on narrow screens. The README uses `picture` sources for desktop and phone artwork, including still versions of the circuit and project illustrations for readers who prefer reduced motion.
+Featured Builds groups four independently linked project images in pairs. Each pair wraps onto separate lines on narrow screens. The README uses `picture` sources for desktop and phone artwork, including still versions of every animated section for readers who prefer reduced motion.
+
+[Section highlights](motion.cjs) follow a 20-second lap from the lunar horizon to the checkered flag. Each SVG starts independently as it loads, so the timing can vary between sections. The contact row stays still.

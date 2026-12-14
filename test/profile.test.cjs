@@ -267,7 +267,18 @@ test('saved data reproduces all linked images, including phone variants',()=>{
   const images=[...md.matchAll(/(?:src|srcset)="\.\/(assets\/[^"]+)"/g)].map(m=>m[1]);
   assert.deepEqual(images.sort(),Object.keys(files).filter(f=>f.startsWith('assets/')).sort());
   assert.doesNotMatch(md,/href="(?!(?:https:\/\/|mailto:))/);
-  assert.doesNotMatch(md,/history(?:-phone)?-still\.svg|last 30 days/);
+  assert.doesNotMatch(md,/last 30 days/);
+  const {illuminate,lap}=require('../scripts/motion.cjs');
+  for(const key of images.filter(name=>name.endsWith('-still.svg'))){
+    const [,id,phone]=key.match(/^assets\/(.+?)(-phone)?-still\.svg$/);
+    const still=files[key],live=files[key.replace('-still.svg','.svg')];
+    assert.doesNotMatch(still,/<animate/);
+    assert.ok(live.includes('id="moonlight"')&&live.includes('dur="'+lap+'s"'),key);
+    assert.ok(illuminate(id,!!phone,still,0)===illuminate(id,!!phone,still,lap),key);
+  }
+  for(const id of ['driver','specs','history','behind']){
+    for(const suffix of ['','-phone'])assert.ok(files['assets/'+id+suffix+'-still.svg']);
+  }
   assert.match(files['assets/circuit.svg'],/<animateTransform\b/);
   for(const [file,svg] of Object.entries(files)){
     const actual=fs.readFileSync(path.resolve(__dirname,'..',file),'utf8').replace(/\r\n/g,'\n');

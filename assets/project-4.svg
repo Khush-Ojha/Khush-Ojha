@@ -1,5 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="420" height="166" viewBox="0 0 420 166" role="img" aria-label="Go Key-Value Store · Go · Expires keys and replays an append-only log on restart.">
-    <defs><clipPath id="edge"><rect width="420" height="166"/></clipPath><radialGradient id="mist"><stop stop-color="#accdf0" stop-opacity=".47"/><stop offset=".43" stop-color="#92b9e3" stop-opacity=".175"/><stop offset="1" stop-color="#7c9dc3" stop-opacity="0"/></radialGradient>
+    <defs>
+  <radialGradient id="moonlight"><stop stop-color="#f6fcff" stop-opacity="1"/><stop offset=".07" stop-color="#dbeeff" stop-opacity=".85"/><stop offset=".25" stop-color="#b0d6ff" stop-opacity=".34"/><stop offset=".56" stop-color="#88b5ec" stop-opacity=".12"/><stop offset="1" stop-color="#6999cc" stop-opacity="0"/></radialGradient>
+  <linearGradient id="silver"><stop stop-color="#9bc4fa" stop-opacity="0"/><stop offset=".6" stop-color="#aed4ff" stop-opacity=".4"/><stop offset="1" stop-color="#f2faff" stop-opacity=".98"/></linearGradient>
+</defs><defs><clipPath id="edge"><rect width="420" height="166"/></clipPath><radialGradient id="mist"><stop stop-color="#accdf0" stop-opacity=".47"/><stop offset=".43" stop-color="#92b9e3" stop-opacity=".175"/><stop offset="1" stop-color="#7c9dc3" stop-opacity="0"/></radialGradient>
   </defs>
     <g clip-path="url(#edge)" font-family="'Segoe UI',Arial,sans-serif"><rect width="420" height="166" fill="#000"/><g fill="#deeeff"><circle cx="355" cy="18" r="0.55" opacity="0.12"/><circle cx="388" cy="130" r="0.55" opacity="0.34"/><circle cx="360" cy="32" r="0.43" opacity="0.32"/><circle cx="315" cy="151" r="0.55" opacity="0.13"/><circle cx="417" cy="27" r="0.40" opacity="0.10"/></g><g fill="#deeeff"><circle cx="409" cy="90" r="0.74" opacity="0.31"/><circle cx="376" cy="80" r="0.81" opacity="0.25"/><circle cx="382" cy="40" r="0.71" opacity="0.21"/></g><g fill="#deeeff"></g>
     <defs>
@@ -12,7 +15,7 @@
     <path d="M.5 13V153" stroke="#1c2833"/>
     <g clip-path="url(#frame)" mask="url(#plate)">
       <g transform="translate(349 83)">
-        <circle r="90" fill="url(#mist)" opacity=".17"/>
+        <g opacity="0"><animate attributeName="opacity" dur="20s" values="0;0;0.546;0.78;0.4836;0;0" keyTimes="0;0.6075;0.64075;0.655;0.67162;0.7025;1" calcMode="linear" repeatCount="indefinite"/><circle r="84" fill="url(#moonlight)" opacity=".32"/></g><circle r="90" fill="url(#mist)" opacity=".17"/>
         <g opacity=".35" stroke="#65819a" fill="none" stroke-width=".8">
         <path d="M-121 0h242M0 -64V64" stroke-dasharray="12 4 2 4"/>
         <path d="M-101 -45v-7h7m188 0h7v7m0 90v7h-7m-188 0h-7v-7"/>
@@ -50,4 +53,6 @@
     <text x="25" y="62" fill="#edf1f6" font-size="24" font-weight="700" letter-spacing="-.65">Go Key-Value Store</text>
     <text x="26" y="93" fill="#c1c9d3" font-size="15.5" >Expires keys and replays</text><text x="26" y="114" fill="#c1c9d3" font-size="15.5" >an append-only log on restart.</text>
     <circle cx="389" cy="23" r="11" fill="#000"/>
-    <path d="M384 28l9 -9m-8 0h8v8" fill="none" stroke="#b6cee7" stroke-linecap="round" stroke-width="1.4"/></g></svg>
+    <path d="M384 28l9 -9m-8 0h8v8" fill="none" stroke="#b6cee7" stroke-linecap="round" stroke-width="1.4"/><defs><clipPath id="buildLight"><rect x="23" y="-11.5" width="374" height="24"/></clipPath></defs>
+    <g clip-path="url(#buildLight)"><g opacity="0"><animate attributeName="opacity" dur="20s" values="0;0;0.68;0.68;0;0" keyTimes="0;0.623;0.63345;0.67036;0.6845;1" calcMode="linear" repeatCount="indefinite"/><g transform="translate(26 0.5)"><animateTransform attributeName="transform" type="translate" dur="20s" values="26 0.5;26 0.5;73.84 0.5;342.48 0.5;394 0.5;394 0.5" keyTimes="0;0.623;0.6353;0.6722;0.6845;1" calcMode="linear" repeatCount="indefinite"/><g transform="scale(1 1)"><path d="M-108 0 L0 -.82V.82Z" fill="url(#silver)"/>
+      <ellipse rx="38" ry="3" fill="url(#moonlight)" opacity=".52"/><ellipse rx="11.700000000000001" ry="9" fill="url(#moonlight)"/><circle r="1.36" fill="#f7fbff"/></g></g></g></g><g opacity="0"><animate attributeName="opacity" dur="20s" values="0;0;0.609;0.87;0.5394;0;0" keyTimes="0;0.649;0.6672;0.675;0.6841;0.701;1" calcMode="linear" repeatCount="indefinite"/><g transform="translate(389 23)"><circle r="13" fill="url(#moonlight)" opacity=".47"/><path d="M-5 5l9 -9m-8 0h8v8" stroke="white" stroke-width="1.4" fill="none"/></g></g></g></svg>

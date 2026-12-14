@@ -4,6 +4,7 @@ const path=require('node:path');
 const {xml}=require('./stats.cjs');
 const {collect,avatarType}=require('./github.cjs');
 const {createPanels,description,display}=require('./panels.cjs');
+const {illuminate}=require('./motion.cjs');
 const root=path.join(__dirname,'..');
 const read=p=>fs.readFileSync(path.join(root,p));
 const sky=read('scripts/art/space.png').toString('base64');
@@ -19,10 +20,11 @@ function assemble(profile,avatar,settings){
   const {links,base,featured,hero,heroTitle,bio,bioTitle,contact,specs,specsTitle,section,card,activity:a,history}=createPanels(profile,portrait(avatar),sky,settings);
   const rows=[],files={};
   function tile(id,alt,render,options={}){
-    const {href,width='100%',motion=false}=options;
+    const {href,width='100%',motion=true}=options;
     for(const phone of [false,true]){
       const key='assets/'+id+(phone?'-phone':'');
-      files[key+'.svg']=render(phone,motion);
+      const svg=render(phone,motion);
+      files[key+'.svg']=motion?illuminate(id,phone,svg):svg;
       if(motion)files[key+'-still.svg']=render(phone,false);
     }
     const source=(suffix,media)=>`<source media="${media}" srcset="./assets/${id}${suffix}.svg">`;
@@ -31,15 +33,15 @@ function assemble(profile,avatar,settings){
     const pic=`<picture>${versions}${source('-phone',small)}<img src="./assets/${id}.svg" alt="${xml(alt)}" width="${width}"></picture>`;
     return anchor(href,pic);
   }
-  rows.push([tile('circuit',heroTitle,(phone,live)=>hero(phone,0,live),{motion:true,href:base+'?tab=repositories'})]);
+  rows.push([tile('circuit',heroTitle,(phone,live)=>hero(phone,0,live),{href:base+'?tab=repositories'})]);
   rows.push([tile('driver',bioTitle,bio)]);
-  rows.push(links.map(c=>tile(c.id,(c.name==='X'?'X '+c.handle:c.name)+(c.href?'':' (preview)'),phone=>contact(c,phone),{width:'25%',href:c.href})));
+  rows.push(links.map(c=>tile(c.id,(c.name==='X'?'X '+c.handle:c.name)+(c.href?'':' (preview)'),phone=>contact(c,phone),{width:'25%',href:c.href,motion:false})));
   rows.push([tile('specs',specsTitle,specs)]);
   if(featured.length)rows.push([tile('featured','Featured builds',phone=>section(phone))]);
   const projects=featured.map((repo,i)=>{
     const href=base+'/'+encodeURIComponent(repo.name);
     return tile('project-'+(i+1),display(repo)+' · '+repo.language+' · '+description(repo),
-      (phone,live)=>card(repo,i,phone,live),{href,motion:true,width:'420'});
+      (phone,live)=>card(repo,i,phone,live),{href,width:'420'});
   });
   for(let i=0;i<projects.length;i+=2)rows.push(projects.slice(i,i+2));
   const facts=`${count(a.total,'contribution')} over ${count(a.active,'active day')} in the last 365 days through ${profile.through}. Current streak ${count(a.streak,'day')}. Longest streak ${count(a.longest,'day')}.`;
@@ -66,7 +68,7 @@ async function build(live=false){
     fs.writeFileSync(path.join(root,name),content);
   }
   for(const name of fs.readdirSync(path.join(root,'assets'))){
-    if(/^(project-[1-4](-phone)?(-still)?|featured(-phone)?|x|linkedin|activity(-small)?|builds(-small)?|driver-small)\.svg$/.test(name)&&!outputs['assets/'+name]){
+    if(/^((project-[1-4]|featured)(-phone)?(-still)?|x|linkedin|activity(-small)?|builds(-small)?|driver-small)\.svg$/.test(name)&&!outputs['assets/'+name]){
       fs.unlinkSync(path.join(root,'assets',name));
     }
   }
