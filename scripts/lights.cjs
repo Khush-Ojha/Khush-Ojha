@@ -17,13 +17,17 @@ function animator(time,live){
   }
   return sample;
 }
-function shootingStar(sample,x,y,dx,dy,T,origin,len){
-  // Hold for one translation keyframe while the meteor is invisible at the loop seam.
-  const u=t=>Math.max(0,Math.min(1,((t/T+origin)%1-1/80)*T/len));
+// Short, separated passes in the empty margins of the sky. Translation
+// and light use identical samples to prevent a jump at the loop boundary.
+function shootingStar(sample,x,y,dx,dy,start,len){
+  const u=t=>Math.max(0,Math.min(1,(t-start)/len));
   const angle=n(Math.atan2(dy,dx)*360/tau);
-  const body=`<g transform="rotate(${angle})"><path d="M-76 0 0 -.68V.68Z" fill="url(#beam)"/><circle r="5.2" fill="url(#spark)"/><circle r=".94" fill="#f5f8ff"/></g>`;
-  return sample('opacity',t=>n(u(t)>=1?0:.89*Math.sin(Math.PI*u(t))**1.7),
-    sample('translate',t=>n(x+dx*u(t))+' '+n(y+dy*u(t)),body,80,T),240,T);
+  const body=`<g transform="rotate(${angle})">
+    <path d="M-84 0L0 -.64V.64Z" fill="url(#beam)"/>
+    <path d="M-53 0L0 -1.7V1.7Z" fill="url(#beam)" opacity=".22"/>
+    <circle r="8.2" fill="url(#spark)"/><circle r="1.06" fill="#f3faff"/></g>`;
+  return sample('opacity',t=>n(.83*Math.sin(Math.PI*u(t))**1.35),
+    sample('translate',t=>n(x+dx*u(t))+' '+n(y+dy*u(t)),body,320,period),320,period);
 }
 const stars=[
   [147,121,.61],[823,294,.64],[597,486,.53],[95,253,.35],[167,323,.38],
@@ -37,8 +41,9 @@ function distantLight(sample){
     return sample('opacity',z=>n(a*(.5+.5*Math.sin(z/period*tau+i*8.19))**3),
        `<circle cx="${x}" cy="${y}" r="${size}" fill="url(#spark)"/>`,48,period);
   }).join('')+
-    shootingStar(sample,705,149,202,-92,20,.05,2.08)+
-    shootingStar(sample,161,402,151,70,20,.5,1.6);
+    shootingStar(sample,879,62,-190,83,4.65,1.58)+
+    shootingStar(sample,272,148,-162,88,21.2,1.32)+
+    shootingStar(sample,902,398,-149,68,34.7,1.22);
 }
 
 const lights=(t,live)=>distantLight(animator(((t%period)+period)%period,live));

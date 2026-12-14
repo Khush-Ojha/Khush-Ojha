@@ -90,7 +90,7 @@ function hero(phone=false,t=0,animate=true,part='all',ranked=languages) {
     <rect y="${phone?196:h-91}" width="${w}" height="${phone?53:92}" fill="url(#fadeOut)"/>
     ${dust(w,phone?246:h,719,animate)}`}
     ${part==='sky'?'':`<g transform="translate(0 ${phone?0:-29}) scale(${w/1000})">${lights}</g>
-    <g transform="translate(${x} ${y}) scale(${k})">${orbit.scene(grid,phone,t,animate)}</g>`}
+    <g transform="translate(${x} ${y}) scale(${k})">${orbit.scene(grid,phone,t,animate,latest?.language)}</g>`}
     ${part==='motion'?'':tag(phone?24:34,phone?26:36,'PUBLIC CODE BY LANGUAGE')}
     ${bottom}`,0,'scene');
 }

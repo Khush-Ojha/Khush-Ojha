@@ -131,11 +131,12 @@ function pose(t,i,languages,phone=false,project=camera(t)){
   const from=scale*(15+17*Math.abs(ux*Math.cos(angle*tau/360)+uy*Math.sin(angle*tau/360))**3);
   const to=distance-Math.min((width*.5+6)/Math.abs(ux),14/Math.abs(uy));
   const thread=`M${n(from*ux)} ${n(from*uy)}L${n(Math.max(to,from)*ux)} ${n(Math.max(to,from)*uy)}`;
-  const sample=Math.floor(atTime*density);
-  const delta=speed[wrap(sample+32,N)]-speed[wrap(sample-32,N)];
-  const braking=smooth(-delta/19);
-  const thrust=.28+.49*speed[wrap(sample,N)]/168+.4*smooth(delta/12);
-  return {...p,braking,thrust,angle,scale,front,clearance,radial,ly,lx,width,phase,atTime,thread};
+  // The timing model is speed-capped on this course. Cue the lights on the
+  // approach to each outer apex without changing positions or lap timing.
+  const bend=wrap(atTime,sector);
+  const braking=smooth((bend-15.7)/2.1)*(1-smooth((bend-18.65)/1.35));
+  const thrust=.48+.66*smooth(Math.min(bend,sector-bend)/6);
+  return {...p,time:t,braking,thrust,angle,scale,front,clearance,radial,ly,lx,width,phase,atTime,thread};
 }
 const cycle=(steps,cb)=>Array.from({length:steps+1},(_,i)=>cb(i*period/steps));
 function anim(attr,data,mode='linear',type=''){
@@ -149,22 +150,65 @@ function group(type,p,states,f,children){
 function alpha(p,states,f,children,mode='linear'){
   return `<g opacity="${f(p)}">${anim('opacity',states&&states.map(f),mode)}${children}</g>`;
 }
-const defs=`<linearGradient id="wake"><stop stop-color="#abc7ed" stop-opacity="0"/><stop offset="1" stop-color="#daeaff" stop-opacity=".72"/></linearGradient><radialGradient id="rimLight">
+const defs=`<linearGradient id="slip" gradientUnits="userSpaceOnUse" x1="-60" x2="0" y1="0" y2="0">
+    <stop stop-color="#8fc4ef" stop-opacity="0"/><stop offset=".6" stop-color="#abd6fa" stop-opacity=".36"/><stop offset="1" stop-color="#daf1ff" stop-opacity=".86"/>
+  </linearGradient>
+  <radialGradient id="iceHalo"><stop stop-color="#c1efff"/><stop offset=".26" stop-color="#74c8ff" stop-opacity=".62"/><stop offset=".6" stop-color="#6abaff" stop-opacity=".18"/><stop offset="1" stop-color="#499fff" stop-opacity="0"/></radialGradient>
+  <radialGradient id="rimLight">
   <stop stop-color="#cde5ff" stop-opacity=".4"/><stop offset=".55" stop-color="#b7d9ff" stop-opacity=".15"/><stop offset="1" stop-color="#91b6e0" stop-opacity="0"/>
   </radialGradient>
   <radialGradient id="light"><stop stop-color="#fff"/><stop offset=".24" stop-color="#e2f2ff" stop-opacity=".55"/><stop offset="1" stop-color="#c0e3ff" stop-opacity="0"/></radialGradient>
   <linearGradient id="fiber" x2=".62" y2="1" x1=".2" y1="0">
     <stop stop-color="#f4f8ff"/><stop offset=".25" stop-color="#a4b0bf"/><stop offset=".52" stop-color="white"/><stop offset=".72" stop-color="#adbcd2"/><stop offset="1" stop-color="#f3f6ff"/>
   </linearGradient>`;
-function rail(id,front){
+// A single pass on first load. Both layers reference the original animated
+// rails, so the light follows the same path even at the lunar crossing.
+function ignition(id){
+  return [ [94,3,.08], [70,4,.09], [48,5,.10], [32,4,.18], [19,3,.36], [9,2,.94], [2,5,.20], [1,9,.10] ].map(([size,width,opacity])=>`
+    <use xlink:href="#${id}" stroke="#bbecff" stroke-linecap="round" stroke-width="${width}" fill="none" stroke-dasharray="${size} 1800" opacity="0">
+      <animate attributeName="stroke-dashoffset" from="${size}" to="${size-1580}" dur="2.65s" fill="freeze"/>
+      <animate attributeName="opacity" values="0;${opacity};${opacity};0" keyTimes="0;.065;.91;1" dur="2.65s" fill="freeze"/>
+    </use>`).join('');
+}
+function rail(id,front,live){
   const use=(width,stroke,opacity,dash='')=>`<use xlink:href="#${id}" fill="none" stroke="${stroke}" opacity="${opacity}" stroke-width="${width}" ${dash}/>`;
   return `<g stroke-linecap="round" stroke-linejoin="round">
+    ${live?'<animate attributeName="opacity" values=".46;.78;1" dur="2.65s" fill="freeze"/>':''}
     ${use(7.8,'#05070c',front?.47:.3)}${use(6.2,'#afc5e5',.048)}
     ${use(3.3,'#d7ebff',.13)}${use(1.64,'url(#fiber)',front?.92:.68)}
     ${use(.6,'white',front?.97:.75)}
   </g>`;
 }
-function machine(i,info,phone,p,frames){
+// Each split is a pair of ticks outside the rail. Project their centers and
+// tangents with the same camera samples as the path, then light on a crossing.
+function splits(cars,project,cameras,t,phone){
+  return [0,sector,2*sector].map((index,i)=>{
+    const locate=c=>{
+      const p=c(nodes[index]),q=c(segments[index][1]);
+      const angle=Math.atan2(q.y-p.y,q.x-p.x)*360/tau;
+      return {...p,angle:angle<-90?angle+360:angle};
+    };
+    const here=locate(project),frames=cameras&&cameras.map(locate);
+    const glow=time=>{
+      let strength=0;
+      for(const {p} of cars){
+        const at=indexAt(p.phase+(time-t)/lap);
+        const distance=wrap(at-index+count/2,count)-count/2;
+        strength=Math.max(strength,smooth(1-Math.abs(distance-.6)/2.1));
+      }
+      return n(.24+.76*strength);
+    };
+    const ticks=`<g transform="scale(${phone?1.32:1})">
+      <path d="M-1.5 -10v5M-1.5 5v5M1.5 -8v3M1.5 5v3" stroke="#aacde8" stroke-width="1.15" opacity=".66"/>
+      <g opacity="${glow(t)}">${anim('opacity',cameras&&cycle(320,glow))}
+        <circle cy="8" r="10" fill="url(#iceHalo)"/><circle cy="-8" r="10" fill="url(#iceHalo)"/>
+        <path d="M-1.5 -10v5M-1.5 5v5" stroke="#e0f8ff" stroke-width="1.5"/>
+      </g>
+    </g>`;
+    return `<g id="sector${i+1}">${group('translate',here,frames,point,group('rotate',here,frames,u=>n(u.angle),ticks))}</g>`;
+  }).join('');
+}
+function machine(i,info,phone,p,frames,active){
   if(frames){
     let prev=frames[0].angle;
     for(const frame of frames){
@@ -176,20 +220,30 @@ function machine(i,info,phone,p,frames){
   <text y="5" font-weight="bold" fill="#f0f4f9">${xml(labelFor(info.name))}<tspan dx="7" fill="#d1e1f7" font-weight="normal">${xml(info.pct)}</tspan></text></g>`;
   const leader=`<path d="${p.thread}" stroke="#abbccc" stroke-width=".87" opacity=".7">${anim('d',frames&&frames.map(f=>f.thread))}</path>`;
   const label=phone?'':alpha(p,frames,u=>n(u.clearance),leader+group('translate',p,frames,u=>n(u.lx-u.x)+' '+n(u.ly-u.y),type));
-  const brake=alpha(p,frames,u=>n(.17+.76*u.braking),`<circle cx="-29" r="15" fill="url(#light)"/>`);
-  // Keep each wake anchored to its rear wing, following the pace of the car.
+  // Trace a short segment of the preceding racing line in rear-wing space.
+  const wakePath=u=>{
+    const past=camera(u.time)(surface(indexAt(u.phase-.031)));
+    const a=u.angle*tau/360;
+    const lateral=(-(past.x-u.x)*Math.sin(a)+(past.y-u.y)*Math.cos(a))/u.scale;
+    return 'M0 0Q-32 0 -60 '+n(17*Math.tanh(lateral/22));
+  };
+  const filament=`<path id="wake${i}" d="${wakePath(p)}" stroke="url(#slip)" fill="none" stroke-width="1.45">${anim('d',frames&&frames.map(wakePath))}</path>`;
   const trace=group('scale',p,frames,u=>n(u.thrust)+' 1',
-    `<path fill="url(#wake)" d="M-57 -5.4L0 -8V-6ZM-57 5.4L0 8V6Z"/>
-      <path fill="url(#wake)" opacity=".32" d="M-42 -5L0 -10V-2ZM-42 5L0 10V2Z"/>`);
-  const body=`<g transform="translate(-28 0)">${trace}</g><ellipse rx="36" ry="16" fill="#020307" opacity=".65"/>${car(i)}${brake}
-    <circle cx="-30" r="8" fill="url(#light)"/><circle cx="-30" r="1.6" fill="#fff"/>`;
+    `<defs>${filament}</defs><use xlink:href="#wake${i}" y="-7.6"/><use xlink:href="#wake${i}" y="7.6"/>`);
+  const brake=alpha(p,frames,u=>n(u.braking),`<ellipse cx="-29" rx="22" ry="18" fill="url(#iceHalo)"/>
+    <path d="M-29 -10v5M-29 5v5" stroke="white" stroke-width="2.1" stroke-linecap="round"/>
+    <circle cx="-30" r="7" fill="url(#light)"/>`);
+  const aura=active?`<g id="activeLanguage"><ellipse rx="68" ry="41" fill="url(#iceHalo)" opacity=".68"/>
+    <ellipse cx="-18" rx="40" ry="24" fill="url(#iceHalo)" opacity=".54"/></g>`:'';
+  const body=`${aura}<g transform="translate(-28 0)">${trace}</g><ellipse rx="36" ry="16" fill="#020307" opacity=".65"/>${car(i)}${brake}
+    <circle cx="-30" r="7" fill="url(#light)"/><circle cx="-30" r="1.5" fill="#fff"/>`;
   return {
     body:group('translate',p,frames,point,group('rotate',p,frames,u=>n(u.angle),
       group('scale',p,frames,u=>+u.scale.toFixed(4),body))),
     label:phone?'':group('translate',p,frames,point,label)
   };
 }
-function scene(ranked,phone,t=0,live=false){
+function scene(ranked,phone,t=0,live=false,activeLanguage){
   const languages=ranked.slice(0,start.length);
   const project=camera(t),d=drift(t);
   const cameras=live?cycle(78,camera):null, drifts=live?cycle(78,drift):null;
@@ -201,7 +255,7 @@ function scene(ranked,phone,t=0,live=false){
   const cars=languages.map((info,i)=>{
     const p=pose(t,i,languages,phone,project);
     const frames=states&&states.map(s=>pose(s.z,i,languages,phone,s.project));
-    const artwork=machine(i,info,phone,p,frames);
+    const artwork=machine(i,info,phone,p,frames,info.name===activeLanguage);
     return {p,frames,markup:`<g id="car${i}">${artwork.body}</g>`,label:artwork.label};
   });
   const layer=front=>cars.map(({p,frames},i)=>alpha(p,frames,u=>front?u.front:1-u.front,`<use xlink:href="#car${i}"/>`,'discrete')).join('');
@@ -213,10 +267,10 @@ function scene(ranked,phone,t=0,live=false){
     </mask></defs>
     <circle cx="-21" cy="-15" r="87" fill="url(#rimLight)" opacity=".57"/>
     <circle cx="-27" cy="-19" r="52" fill="url(#rimLight)" opacity=".52"/>
-    ${rail('far',false)}${layer(false)}${sphere}
+    ${rail('far',false,live)}${live?ignition('far'):''}${splits(cars,project,cameras,t,phone)}${layer(false)}${sphere}
     <path d="M-48 8A49 49 0 0 1 8 -48" fill="none" stroke="#e1f1ff" stroke-width=".95" opacity=".54"/>
     <circle cx="-35" cy="-34" r="6.5" fill="url(#light)" opacity=".38"/>
-    <g mask="url(#crossing)">${rail('near',true)}</g>${layer(true)}${cars.map(c=>c.label).join('')}`;
+    <g mask="url(#crossing)">${rail('near',true,live)}${live?ignition('near'):''}</g>${layer(true)}${cars.map(c=>c.label).join('')}`;
   return group('translate',d,drifts,point,group('scale',d,drifts,p=>+p.k.toFixed(5),content));
 }
 module.exports={scene,pose,drift,lap,period,radius,camera,course,nodes,segments,near,labelFor,capacity:start.length};
