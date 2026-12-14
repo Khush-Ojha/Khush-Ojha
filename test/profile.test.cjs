@@ -304,7 +304,7 @@ test('the skills grid wraps additional entries and escapes custom labels',()=>{
 test('saved data reproduces all linked images, including phone variants',()=>{
   const files=assemble(profile,avatar);
   const md=files['README.md'];
-  const images=[...md.matchAll(/(?:src|srcset)="\.\/(assets\/[^"]+)"/g)].map(m=>m[1]);
+  const images=[...md.matchAll(/(?:src|srcset)="\.\/(assets\/[^"?]+)(?:\?v=[a-f0-9]{12})?"/g)].map(m=>m[1]);
   assert.deepEqual(images.sort(),Object.keys(files).filter(f=>f.startsWith('assets/')).sort());
   assert.doesNotMatch(md,/href="(?!(?:https:\/\/|mailto:))/);
   assert.doesNotMatch(md,/last 30 days/);
@@ -336,6 +336,20 @@ test('saved data reproduces all linked images, including phone variants',()=>{
       }
     }
   }
+});
+test('each driver URL identifies its exact artwork, including phone and still variants',()=>{
+  const {createHash}=require('node:crypto');
+  const versions=settings=>{
+    const files=assemble(profile,avatar,settings);
+    const urls=[...files['README.md'].matchAll(/\.\/(assets\/driver[\w-]*\.svg)\?v=([a-f0-9]{12})/g)];
+    assert.equal(new Set(urls.map(m=>m[1])).size,4);
+    return urls.map(([,file,hash])=>{
+      assert.equal(hash,createHash('sha256').update(files[file]).digest('hex').slice(0,12));
+      return hash;
+    });
+  };
+  const before=versions(),after=versions({role:'Updated role',intro:'New intro',skills:[]});
+  assert.ok(before.every((hash,i)=>hash!==after[i]));
 });
 test('editable skills, annual race history and pin changes',()=>{
   const {parseProfile}=require('../scripts/profile.cjs');

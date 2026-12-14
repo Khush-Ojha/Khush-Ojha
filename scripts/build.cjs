@@ -1,6 +1,7 @@
 'use strict';
 const fs=require('node:fs');
 const path=require('node:path');
+const {createHash}=require('node:crypto');
 const {xml}=require('./stats.cjs');
 const {collect,avatarType}=require('./github.cjs');
 const {createPanels,description,display}=require('./panels.cjs');
@@ -28,7 +29,15 @@ function assemble(profile,avatar,settings){
       files[key+'.svg']=motion?illuminate(id,phone,svg):svg;
       if(motion)files[key+'-still.svg']=render(phone,false);
     }
-    const source=(suffix,media)=>`<source media="${media}" srcset="./assets/${id}${suffix}.svg">`;
+    // The title is drawn in the SVG. Invalidate the cached graphic whenever
+    // its content changes, without forcing a reload on activity-only refreshes.
+    function url(suffix){
+      const file=`assets/${id}${suffix}.svg`;
+      if(id!=='driver')return './'+file;
+      const version=createHash('sha256').update(files[file].replace(/[ \t]+$/gm,'')).digest('hex').slice(0,12);
+      return './'+file+'?v='+version;
+    }
+    const source=(suffix,media)=>`<source media="${media}" srcset="${url(suffix)}">`;
     // Intrinsic card sizes let a pair fit beside GitHub's sidebar without
     // shrinking the phone cards to half width or duplicating any links.
     const sizes=project?[['-phone',1023],['-compact',1159],['-medium',1279]]:[['-phone',760]];
@@ -45,7 +54,7 @@ function assemble(profile,avatar,settings){
       const small=`(max-width: ${max}px)`;
       return (motion?source(suffix+'-still',small+' and '+reduce):'')+source(suffix,small);
     }).join('')+(motion?source('-still',reduce):'');
-    const pic=`<picture>${versions}<img src="./assets/${id}.svg" alt="${xml(alt)}"${project?'':` width="${width}"`}></picture>`;
+    const pic=`<picture>${versions}<img src="${url('')}" alt="${xml(alt)}"${project?'':` width="${width}"`}></picture>`;
     return anchor(href,pic);
   }
   rows.push([tile('driver',bioTitle,bio)]);
