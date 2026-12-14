@@ -2,11 +2,11 @@
 
 ## Role
 
-Backend & Full-Stack Developer
+Go Backend Developer
 
 ## Introduction
 
-I build backend systems and web apps with Go and TypeScript.
+I build network services in Go. I’m learning full-stack TypeScript.
 
 ## Engine specifications
 

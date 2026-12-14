@@ -35,3 +35,33 @@ test('one-shot rail illumination and three external gates on both sizes',()=>{
     for(const [,id] of svg.matchAll(/(?:xlink:href="#|url\(#)([\w-]+)/g))assert.ok(ids.includes(id),id);
   }
 });
+test('the Pit Wall key follows the repository language and disappears with missing activity',()=>{
+  const {profile,avatar}=saved();
+  for(const language of ['Go','Other']){
+    for(const pushedAt of [null,profile.through]){
+      const data={...profile,repositories:[{name:'API',pushedAt,language,languages:{Go:1}}]};
+      const panels=createPanels(data,portrait(avatar),sky);
+      for(const phone of [false,true]){
+        const svg=panels.hero(phone,0,false);
+        const visible=language==='Go'&&!!pushedAt;
+        assert.equal(svg.includes('Pit Wall · Go'),visible);
+        assert.equal(svg.includes('id="activeLanguage"'),visible);
+      }
+    }
+  }
+});
+test('compacted motion tracks stay within a tenth of a pixel of the original car path',()=>{
+  const svg=scene(grid,false,0,true,'Go');
+  for(let i=0;i<grid.length;i++){
+    const tag=svg.split(`id="car${i}"`)[1].match(/<animateTransform [^>]+>/)[0];
+    const coords=tag.match(/values="([^"]+)"/)[1].split(';').map(pair=>pair.split(' ').map(Number));
+    const times=tag.match(/keyTimes="([^"]+)"/)?.[1].split(';').map(Number)??coords.map((_,j)=>j/(coords.length-1));
+    for(let j=0;j<880;j++){
+      const t=j/880,p=pose(t*period,i,grid),a=times.findLastIndex(s=>s<=t);
+      const f=(t-times[a])/(times[a+1]-times[a]);
+      for(const [k,v] of [p.x,p.y].entries()){
+        assert.ok(Math.abs(coords[a][k]*(1-f)+coords[a+1][k]*f-v)<.1);
+      }
+    }
+  }
+});

@@ -7,7 +7,7 @@ const defs=`<defs>
   <linearGradient id="silver"><stop stop-color="#9bc4fa" stop-opacity="0"/><stop offset=".6" stop-color="#aed4ff" stop-opacity=".4"/><stop offset="1" stop-color="#f2faff" stop-opacity=".98"/></linearGradient>
 </defs>`;
 const header={
-  driver:[1.25,3.95],specs:[4.55,6.95],highlights:[6.95,8.12],featured:[7.65,9.92],history:[13.7,16.4]
+  driver:[1.25,3.95],featured:[4.55,6.25],highlights:[9.15,10.32],specs:[11.3,13.1],history:[13.7,16.4]
 };
 const sum=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
 const flare=(r,stretch=1)=>`<ellipse rx="${r*stretch}" ry="${r}" fill="url(#moonlight)"/><circle r="1.36" fill="#f7fbff"/>`;
@@ -97,12 +97,12 @@ function illuminate(id,phone,svg,time){
   if(id.startsWith('highlight-')){
     const n=Number(id.slice(10)),y=phone?18:20;
     const flash='<ellipse cx="'+(x+8)+'" cy="'+y+'" rx="21" ry="13" fill="url(#moonlight)"/>';
-    accents+=blink(7.72+n*.36,flash,.55,.52);
+    accents+=blink(9.96+n*.36,flash,.55,.52);
   }
   if(id==='specs'){
     const icons=[...svg.matchAll(/<path transform="translate\(([\d.]+) ([\d.]+)\) scale\(\.75\)" d="([^"]+)"/g)];
     icons.forEach(([,sx,sy,d],i)=>{
-      const t=5.84+1.95*(i+.5)/icons.length;
+      const t=12.05+1.58*(i+.5)/icons.length;
       accents+=blink(t,`<g transform="translate(${sx} ${sy}) scale(.75)">
         <circle cx="12" cy="12" r="24" fill="url(#moonlight)" opacity=".48"/>
         <path d="${d}" stroke="#8ddaff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`,.86,.51);
@@ -110,7 +110,7 @@ function illuminate(id,phone,svg,time){
   }
   if(id.startsWith('project-')){
     const i=Number(id.slice(8))-1;
-    const t=9.85+i*.87;
+    const t=6.05+i*.77;
     // Keep the accent outside the copy and inside the existing artwork.
     const glow=blink(t+.64,'<circle r="84" fill="url(#moonlight)" opacity=".32"/>',.78,.95);
     svg=svg.replace('<circle r="90" fill="url(#mist)"',glow+'<circle r="90" fill="url(#mist)"');

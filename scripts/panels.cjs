@@ -58,12 +58,14 @@ function checker(x,y){
 }
 function heading(x,y,w,name,tail=''){
   const right=w-x;
-  return ticks(x,y)+tag(x+30,y,name)+ruler(x+50+name.length*8.7,y-4.5,right-(tail?112:0))+
-    (tail?detail(right-22,y,tail,12,ice,'text-anchor="end"')+arrow(right-10,y):'');
+  const small=w===420;
+  const title=small?say(x+30,y,name,14,ice,`font-family="${mono}" font-weight="bold" letter-spacing="1.15"`):tag(x+30,y,name);
+  return ticks(x,y)+title+ruler(x+50+name.length*(small?9.8:8.7),y-4.5,right-(tail?94:0))+
+    (tail?detail(right,y,tail,small?14:12,ice,'text-anchor="end"'):'');
 }
 const describe=rows=>'Top languages in my public projects by code size. '+rows.map(l=>l.name+' '+l.pct).join(', ')+'.';
-const active=languages.find(l=>l.name===latest?.language);
-const heroTitle=describe(languages)+(active?' The highlighted '+active.name+' car marks the latest push.':'')+' Browse repositories.';
+const active=Number.isFinite(Date.parse(latest?.pushedAt))&&languages.find(l=>l.name===latest.language);
+const heroTitle=describe(languages)+(active?' The glowing car shows '+active.name+', the primary language of the Pit Wall project.':'')+' Browse repositories.';
 const orbit=require('./circuit.cjs');
 function dimensions(phone){
   return phone?{w:420,h:303,x:210,y:135,k:.53}:{w:1000,h:532,x:510,y:283,k:1};
@@ -72,11 +74,16 @@ function hero(phone=false,t=0,animate=true,part='all',ranked=languages) {
   const grid=ranked.slice(0,orbit.capacity);
   const {w,h,x,y,k}=dimensions(phone);
   const lights=starLight(t,animate);
+  const featuredLanguage=grid.find(l=>l.name===active?.name);
+  const key=featuredLanguage?`<g transform="translate(${w-(phone?24:34)} ${phone?26:36})">
+    <circle cx="-3" cy="-4" r="10" fill="url(#spark)"/><circle cx="-3" cy="-4" r="2.5" fill="#b2e5ff"/>
+    ${detail(-16,0,'Pit Wall · '+orbit.labelFor(featuredLanguage.name),phone?13.5:14,ice,'text-anchor="end"')}</g>`:'';
   const bottom=phone?grid.map((l,i)=>{
-    const xx=20+(i+.5)*(w-40)/grid.length;
+    const slot=(w-12)/grid.length,xx=6+(i+.5)*slot;
     const name=orbit.labelFor(l.name);
-    return detail(xx,h-36,name,Math.min(13.5,112/name.length),ink,'text-anchor="middle"')+
-      detail(xx,h-18,l.pct,14.5,ice,'text-anchor="middle"');
+    const fit=name.length*9>slot-7?` textLength="${slot-7}" lengthAdjust="spacingAndGlyphs"`:'';
+    return say(xx,h-39,name,16,l===featuredLanguage?'#a9ddff':ink,'text-anchor="middle" font-weight="600"'+fit)+
+      detail(xx,h-17,l.pct,16.5,ice,'text-anchor="middle"');
   }).join(''):'';
   return svg(w,h,describe(grid),`
     <defs>
@@ -91,8 +98,8 @@ function hero(phone=false,t=0,animate=true,part='all',ranked=languages) {
     <rect y="${phone?196:h-91}" width="${w}" height="${phone?53:92}" fill="url(#fadeOut)"/>
     ${dust(w,phone?246:h,719,animate)}`}
     ${part==='sky'?'':`<g transform="translate(0 ${phone?0:-29}) scale(${w/1000})">${lights}</g>
-    <g transform="translate(${x} ${y}) scale(${k})">${orbit.scene(grid,phone,t,animate,latest?.language)}</g>`}
-    ${part==='motion'?'':tag(phone?24:34,phone?26:36,'PUBLIC CODE BY LANGUAGE')}
+    <g transform="translate(${x} ${y}) scale(${k})">${orbit.scene(grid,phone,t,animate,featuredLanguage?.name)}</g>`}
+    ${part==='motion'?'':(phone?detail(24,26,'CODE BY LANGUAGE',14,ice,'font-weight="bold" letter-spacing="1"'):tag(34,36,'PUBLIC CODE BY LANGUAGE'))+key}
     ${bottom}`,0,'scene');
 }
 function lines(str,width,max=3){
@@ -172,9 +179,9 @@ function contact(c,phone){
   const title=(c.name==='X'?'X '+c.handle:c.name)+(c.href?'':' (preview)');
   const handle=c.name==='X'&&!!c.href;
   // Keep the handle inside the tile even when a browser substitutes a wider font.
-  const size=handle?Math.min(phone?11.25:14,(phone?81:114)/(.6*name.length)):
-    phone?Math.min(14.5,147/name.length):Math.min(15,260/name.length);
-  const labelWidth=handle?+(name.length*size*.6).toFixed(2):name.length*size*.57;
+  const size=handle?Math.min(phone?14.5:14,(phone?95:114)/((phone?.54:.6)*name.length)):
+    phone?Math.min(16,147/name.length):Math.min(15,260/name.length);
+  const labelWidth=handle?+(name.length*size*(phone?.54:.6)).toFixed(2):name.length*size*.57;
   const textAttrs=[phone?'text-anchor="middle"':'',handle?`textLength="${labelWidth}" lengthAdjust="spacingAndGlyphs"`:''].filter(Boolean).join(' ');
   const start=Math.round((w-labelWidth-26-(c.href?20:0))/2);
   const pos=phone?'translate(43.5 13) scale(.9)':`translate(${start} 19) scale(.86)`;
@@ -182,7 +189,7 @@ function contact(c,phone){
   return svg(w,h,title,`
     <path d="M${i===0?pad:0} .5H${i===3?w-pad:w}" stroke="#202934"/>
     <path d="${icons[i]}" transform="${pos}" fill="none" stroke="${ice}" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round"/>
-    ${detail(phone?w/2:start+26,phone?52:32.5,name,size,ink,textAttrs)}
+    ${phone?say(w/2,53,name,size,ink,textAttrs+' font-weight="500"'):detail(start+26,32.5,name,size,ink,textAttrs)}
     ${c.href&&!phone?arrow(start+26+labelWidth+10,32):''}`,0,i===0?'left':i===3?'right':'middle');
 }
 

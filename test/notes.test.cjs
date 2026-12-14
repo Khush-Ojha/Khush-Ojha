@@ -24,6 +24,11 @@ test('notes are separate from the cards and history, with accessible contact tex
   const md=assemble({...profile,pinned:[dns.name],repositories:[{...dns,languages:{Go:25},language:'Go'}]},avatar)['README.md'];
   assert.match(md,/project-1\.svg[^]*?<\/p>\s*<details>[^]*?<\/details>\s*<p align="center">[^]*?history\.svg/);
   assert.equal((md.match(/<details>/g)||[]).length,1);
+  assert.match(md,/<h4>DNS-Resolver · <a href=/);
+  assert.match(md,/assets\/featured\.svg[^]*?assets\/project-1\.svg[^]*?assets\/highlights\.svg[^]*?<details>[^]*?assets\/specs\.svg[^]*?assets\/history\.svg/);
+  assert.doesNotMatch(md,/\?tab=overview/);
+  assert.match(md,/main\.go#L69-L125/);
+  assert.doesNotMatch(md,/Cached DNS replies using each record/);
   const email=md.match(/href="mailto:([^"]+)"/);
   if(email)assert.ok(md.includes('alt="Email '+decodeURIComponent(email[1])+'"'));
   assert.doesNotMatch(md,/alt=""/);

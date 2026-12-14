@@ -253,7 +253,8 @@ test('X handles retain side padding on phone and desktop',()=>{
       const svg=files[phone?'assets/x-phone.svg':'assets/x.svg'];
       assert.ok(svg.includes('>@'+handle+'</text>'));
       const width=Number(svg.match(/textLength="([\d.]+)"/)[1]);
-      assert.ok(width>0&&width<=(phone?81:114));
+      assert.ok(width>0&&width<=(phone?95:114));
+      if(phone&&handle==='syntax_free')assert.match(svg,/font-size="14.5"/);
     }
   }
 });
@@ -264,14 +265,16 @@ test('Featured Builds pairs independent links and keeps both still and animated 
   assert.equal(grid.length,2);
   projects.forEach((repo,i)=>{
     const row=grid[Math.floor(i/2)],id='project-'+(i+1);
-    assert.equal((row.match(/width="420"/g)||[]).length,2);
+    assert.equal((row.match(/<img src="\.\/assets\/project-[1-4]\.svg" alt="[^"]+">/g)||[]).length,2);
     assert.ok(row.includes('/'+repo.name+'"><picture>'));
-    for(const suffix of ['','-phone']){
+    for(const suffix of ['','-phone','-compact','-medium']){
       const path='assets/'+id+suffix;
       assert.ok(row.includes(path+'.svg')&&row.includes(path+'-still.svg'));
       assert.match(files[path+'.svg'],/<animate/);
       assert.doesNotMatch(files[path+'-still.svg'],/<animate/);
       if(!suffix)assert.match(files[path+'.svg'],/width="420" height="166"/);
+      if(suffix==='-compact')assert.match(files[path+'.svg'],/width="312" height="123.31"/);
+      if(suffix==='-medium')assert.match(files[path+'.svg'],/width="366" height="144.66"/);
     }
   });
 });
@@ -307,7 +310,8 @@ test('saved data reproduces all linked images, including phone variants',()=>{
   assert.doesNotMatch(md,/last 30 days/);
   const {illuminate,lap}=require('../scripts/motion.cjs');
   for(const key of images.filter(name=>name.endsWith('-still.svg'))){
-    const [,id,phone]=key.match(/^assets\/(.+?)(-phone)?-still\.svg$/);
+    const [,id,layout]=key.match(/^assets\/(.+?)(-phone|-compact|-medium)?-still\.svg$/);
+    const phone=layout==='-phone';
     const still=files[key],live=files[key.replace('-still.svg','.svg')];
     assert.doesNotMatch(still,/<animate/);
     assert.ok(live.includes('id="moonlight"')&&live.includes('dur="'+lap+'s"'),key);

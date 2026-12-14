@@ -21,7 +21,7 @@ function assemble(profile,avatar,settings){
   const {links,base,featured,hero,heroTitle,bio,bioTitle,contact,specs,specsTitle,section,card,activity:a,history,pit,highlights,highlightsHeader}=createPanels(profile,portrait(avatar),sky,settings);
   const rows=[],files={};
   function tile(id,alt,render,options={}){
-    const {href,width='100%',motion=true}=options;
+    const {href,width='100%',motion=true,project=false}=options;
     for(const phone of [false,true]){
       const key='assets/'+id+(phone?'-phone':'');
       const svg=render(phone,motion);
@@ -29,9 +29,23 @@ function assemble(profile,avatar,settings){
       if(motion)files[key+'-still.svg']=render(phone,false);
     }
     const source=(suffix,media)=>`<source media="${media}" srcset="./assets/${id}${suffix}.svg">`;
-    const small='(max-width: 760px)',reduce='(prefers-reduced-motion: reduce)';
-    const versions=motion?source('-phone-still',small+' and '+reduce)+source('-still',reduce):'';
-    const pic=`<picture>${versions}${source('-phone',small)}<img src="./assets/${id}.svg" alt="${xml(alt)}" width="${width}"></picture>`;
+    // Intrinsic card sizes let a pair fit beside GitHub's sidebar without
+    // shrinking the phone cards to half width or duplicating any links.
+    const sizes=project?[['-phone',1023],['-compact',1159],['-medium',1279]]:[['-phone',760]];
+    if(project){
+      for(const [suffix,w] of [['-compact',312],['-medium',366]]){
+        for(const state of ['','-still']){
+          const key='assets/'+id;
+          files[key+suffix+state+'.svg']=files[key+state+'.svg'].replace(/width="(\d+)" height="(\d+)"/,(_,width,height)=>`width="${w}" height="${(height*w/width).toFixed(2)}"`);
+        }
+      }
+    }
+    const reduce='(prefers-reduced-motion: reduce)';
+    const versions=sizes.map(([suffix,max])=>{
+      const small=`(max-width: ${max}px)`;
+      return (motion?source(suffix+'-still',small+' and '+reduce):'')+source(suffix,small);
+    }).join('')+(motion?source('-still',reduce):'');
+    const pic=`<picture>${versions}<img src="./assets/${id}.svg" alt="${xml(alt)}"${project?'':` width="${width}"`}></picture>`;
     return anchor(href,pic);
   }
   rows.push([tile('driver',bioTitle,bio)]);
@@ -40,22 +54,22 @@ function assemble(profile,avatar,settings){
     return tile(c.id,label+(c.href?'':' (not linked yet)'),phone=>contact(c,phone),{width:'25%',href:c.href,motion:false});
   }));
   rows.push([tile('circuit',heroTitle,(phone,live)=>hero(phone,0,live),{href:base+'?tab=repositories'})]);
-  if(pit)rows.push([tile('pit',pit.title,pit.draw,{href:pit.href})]);
-  rows.push([tile('specs',specsTitle,specs)]);
-  if(highlights.length){
-    rows.push([tile('highlights','Engineering highlights',highlightsHeader)]);
-    highlights.forEach(({href,title,draw},i)=>rows.push([tile('highlight-'+(i+1),title,draw,{href})]));
-  }
+  if(pit)rows.push([tile('pit',pit.title,pit.draw,{href:pit.href,motion:pit.pulse})]);
   if(featured.length)rows.push([tile('featured','Featured builds',phone=>section(phone))]);
   const projects=featured.map((repo,i)=>{
     const href=base+'/'+encodeURIComponent(repo.name);
     return tile('project-'+(i+1),[display(repo),repo.language,description(repo)].filter(Boolean).join(' · '),
-      (phone,live)=>card(repo,i,phone,live),{href,width:'420'});
+      (phone,live)=>card(repo,i,phone,live),{href,project:true});
   });
   for(let i=0;i<projects.length;i+=2)rows.push(projects.slice(i,i+2));
+  if(highlights.length){
+    rows.push([tile('highlights','Engineering highlights',highlightsHeader)]);
+    highlights.forEach(({href,title,draw},i)=>rows.push([tile('highlight-'+(i+1),title,draw,{href})]));
+  }
   const split=rows.length,notes=engineeringNotes(profile,featured);
+  rows.push([tile('specs',specsTitle,specs)]);
   const facts=`${count(a.total,'contribution')} over ${count(a.active,'active day')} in the last 365 days through ${profile.through}.`;
-  rows.push([tile('history','Race History. '+facts,history,{href:base+'?tab=overview'})]);
+  rows.push([tile('history','Race History. '+facts,history)]);
   rows.push([tile('behind','Behind the circuit · I built this profile with animated SVGs. GitHub Actions refreshes the data every six hours.',phone=>section(phone,true),{href:base+'/'+profile.login+'/blob/main/scripts/README.md#how-the-circuit-works'})]);
   const block=group=>'<p align="center">'+group.map(row=>row.join('')).join('<br>')+'</p>\n';
   const md=notes?block(rows.slice(0,split))+'\n'+notes+'\n\n'+block(rows.slice(split)):block(rows);
@@ -79,7 +93,7 @@ async function build(live=false){
     fs.writeFileSync(path.join(root,name),content);
   }
   for(const name of fs.readdirSync(path.join(root,'assets'))){
-    if(/^((project-[1-4]|featured|pit|highlights|highlight-[1-3])(-phone)?(-still)?|x|linkedin|activity(-small)?|builds(-small)?|driver-small)\.svg$/.test(name)&&!outputs['assets/'+name]){
+    if(/^((project-[1-4]|featured|pit|highlights|highlight-[1-3])(-phone|-compact|-medium)?(-still)?|x|linkedin|activity(-small)?|builds(-small)?|driver-small)\.svg$/.test(name)&&!outputs['assets/'+name]){
       fs.unlinkSync(path.join(root,'assets',name));
     }
   }

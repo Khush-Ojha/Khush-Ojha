@@ -118,7 +118,10 @@ function pose(t,i,languages,phone=false,project=camera(t)){
   const name=labelFor(languages[i].name);
   const label=name+' '+languages[i].pct;
   const width=label.length*8.5;
-  const clearance=smooth((radial-radius-21)/34);
+  // Only fade at the crossing. The west exit needs a little more room
+  // because its label can otherwise meet the car on the outer bend.
+  const west=smooth(2-Math.abs(atTime-51));
+  const clearance=smooth((radial-radius-(front?6:-8+16*west))/20);
   let [,dx,dy]=target(atTime);
   const room=s=>Math.hypot(Math.max(0,Math.abs(dx)*s-width/2),Math.max(0,Math.abs(dy)*s-8));
   if(room(1)<31*scale+6){
@@ -139,10 +142,40 @@ function pose(t,i,languages,phone=false,project=camera(t)){
   return {...p,time:t,braking,thrust,angle,scale,front,clearance,radial,ly,lx,width,phase,atTime,thread};
 }
 const cycle=(steps,cb)=>Array.from({length:steps+1},(_,i)=>cb(i*period/steps));
+// SMIL interpolates between keys. Keep the worst sample on each interval
+// until every component is within tolerance of its original trajectory.
+function compact(data,tolerance){
+  const points=data.map(v=>String(v).match(/-?(?:\d*\.)?\d+/g).map(Number));
+  const last=data.length-1,keys=[0];
+  function split(a,b){
+    let error=tolerance,at=-1;
+    for(let i=a+1;i<b;i++){
+      const f=(i-a)/(b-a);
+      for(let j=0;j<points[i].length;j++){
+        const diff=Math.abs(points[i][j]-(points[a][j]+f*(points[b][j]-points[a][j])));
+        if(diff>error){error=diff;at=i}
+      }
+    }
+    if(at<0)keys.push(b);
+    else {split(a,at);split(at,b)}
+  }
+  split(0,last);
+  return {values:keys.map(i=>data[i]).join(';'),times:keys.map(i=>+(i/last).toFixed(6)).join(';')};
+}
 function anim(attr,data,mode='linear',type=''){
   if(!data)return '';
   const node=type?'animateTransform':'animate';
-  return `<${node} attributeName="${attr}"${type?' type="'+type+'"':''} values="${data.join(';')}" dur="${period}s" calcMode="${mode}" repeatCount="indefinite"/>`;
+  let values=data.join(';'),timing='';
+  // Preserve the original rails, camera and discrete layer switches exactly.
+  if(mode==='linear'&&data.length>300){
+    const tolerance=attr==='opacity'?.012:type==='scale'?.0009:type==='rotate'?.12:.085;
+    const result=compact(data,tolerance);
+    if(result.values.length+result.times.length+12<values.length){
+      values=result.values;
+      timing=` keyTimes="${result.times}"`;
+    }
+  }
+  return `<${node} attributeName="${attr}"${type?' type="'+type+'"':''} values="${values}"${timing} dur="${period}s" calcMode="${mode}" repeatCount="indefinite"/>`;
 }
 function group(type,p,states,f,children){
   return `<g transform="${type}(${f(p)})">${anim('transform',states&&states.map(f),'linear',type)}${children}</g>`;
@@ -217,7 +250,7 @@ function machine(i,info,phone,p,frames,active){
     }
   }
   const type=`<g stroke="#010309" stroke-width="4.8" stroke-linejoin="round" paint-order="stroke" font-size="14" font-family="Consolas,'Liberation Mono',monospace" text-anchor="middle">
-  <text y="5" font-weight="bold" fill="#f0f4f9">${xml(labelFor(info.name))}<tspan dx="7" fill="#d1e1f7" font-weight="normal">${xml(info.pct)}</tspan></text></g>`;
+  <text y="5" font-weight="bold" fill="${active?'#a9ddff':'#f0f4f9'}">${xml(labelFor(info.name))}<tspan dx="7" fill="#d1e1f7" font-weight="normal">${xml(info.pct)}</tspan></text></g>`;
   const leader=`<path d="${p.thread}" stroke="#abbccc" stroke-width=".87" opacity=".7">${anim('d',frames&&frames.map(f=>f.thread))}</path>`;
   const label=phone?'':alpha(p,frames,u=>n(u.clearance),leader+group('translate',p,frames,u=>n(u.lx-u.x)+' '+n(u.ly-u.y),type));
   // Trace a short segment of the preceding racing line in rear-wing space.

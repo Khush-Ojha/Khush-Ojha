@@ -3,7 +3,7 @@ const {includesProject,xml}=require('./stats.cjs');
 // Link to the exact revisions that demonstrate each decision.
 const notes=[
   ['DNS-Resolver','When a cached answer expires','4ec55ce5ef533d0367ef6d4e6bc3d88d303185c8/main.go#L24-L44',
-    'I check the expiry time on every lookup. A stale entry counts as a miss, so the resolver can query again without waiting for a cleanup task. The cache lasts for one process.'],
+    'I use the first IPv4 answer’s TTL to set its expiry. The cache exists only in memory. The CLI resolves one domain and exits, so a second run starts with an empty cache.'],
   ['Load-Balancer','When a server drops out','7ed1893770a2b18a73bcc4556dca15ea51652193/main.go#L51-L124',
     'The proxy marks a failed server down and returns HTTP 503 for that request. Later requests skip it until a TCP check succeeds. A read/write lock lets requests read the health flag while keeping updates exclusive.'],
   ['Mini-ORM','What TypeScript can’t check at runtime','ef86532d789bc37e9445d1debbe56e18b857c872/src/validation.ts#L3-L25',
@@ -15,8 +15,8 @@ function engineeringNotes(profile,featured){
   if(profile.login.toLowerCase()!=='khush-ojha')return '';
   const entries=featured.filter(r=>includesProject(r,profile.login)).map(r=>notes.find(n=>n[0]===r.name)).filter(Boolean);
   if(!entries.length)return '';
-  return '<details>\n<summary><strong>Engineering notes</strong> · Design decisions and trade-offs</summary>\n\n'+
-    entries.map(([name,label,source,body])=>`<p><strong>${name} · <a href="https://github.com/${profile.login}/${name}/blob/${source}">${xml(label)}</a></strong><br>\n${xml(body)}</p>`).join('\n\n')+
+  return '<details>\n<summary><strong>Engineering notes</strong> · Trade-offs</summary>\n\n'+
+    entries.map(([name,label,source,body])=>`<h4>${name} · <a href="https://github.com/${profile.login}/${name}/blob/${source}">${xml(label)}</a></h4>\n<p>${xml(body)}</p>`).join('\n\n')+
     '\n\n</details>';
 }
 module.exports={engineeringNotes};

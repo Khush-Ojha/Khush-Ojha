@@ -2,8 +2,8 @@
 const {includesProject}=require('./stats.cjs');
 // Pin line numbers to the revision that demonstrates each claim.
 const examples=[
-  {repo:'DNS-Resolver',label:'Networking',text:'Cached DNS replies using each record’s TTL.',symbol:'getFromCache()',
-    source:'4ec55ce5ef533d0367ef6d4e6bc3d88d303185c8/main.go#L24-L44'},
+  {repo:'DNS-Resolver',label:'Networking',text:'Followed DNS referrals and CNAME aliases.',symbol:'resolve()',
+    source:'4ec55ce5ef533d0367ef6d4e6bc3d88d303185c8/main.go#L69-L125'},
   {repo:'Load-Balancer',label:'Concurrency',text:'Protected server state with a read/write lock.',symbol:'SetAlive()',
     source:'7ed1893770a2b18a73bcc4556dca15ea51652193/main.go#L23-L44'},
   {repo:'Mini-ORM',label:'Type safety',text:'Mapped schema fields to TypeScript types.',symbol:'InferSchema<T>',
@@ -18,7 +18,11 @@ function panels(profile,latest,{base,display,svg,heading,say,tag,detail,arrow,in
   if(latest&&Number.isFinite(Date.parse(latest.pushedAt))){
     const name=display(latest),lang=latest.language||'';
     const date=new Date(latest.pushedAt).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric',timeZone:'UTC'});
-    const title=['Pit Wall','Latest push',name,lang,date].filter(Boolean).join(' · ');
+    const age=Math.floor((Date.parse(profile.through)-Date.parse(latest.pushedAt.slice(0,10)))/86400000);
+    const pulse=age>=0&&age<=14;
+    const spotlight=!(age>=0&&age<=60);
+    const caption=spotlight?'Project spotlight':pulse?'Latest project push':'Recent work';
+    const title=['Pit Wall',caption,name,lang,spotlight?'':date].filter(Boolean).join(' · ');
     function draw(phone){
       const w=phone?420:840,x=phone?24:28,r=w-x,h=phone?75:53;
       const y=phone?23:26;
@@ -26,17 +30,18 @@ function panels(profile,latest,{base,display,svg,heading,say,tag,detail,arrow,in
         <circle r="2.15" fill="${blue}" stroke="none"/>
         <path d="M-4 -4Q-7.7 0 -4 4M4 -4Q7.7 0 4 4" opacity=".76"/>
         <path d="M-7 -7Q-13.2 0 -7 7M7 -7Q13.2 0 7 7" opacity=".42"/></g>`;
-      const label=beacon+tag(x+30,y+4,'PIT WALL')+
-        `<path d="M${x+118} ${y-8}v16" stroke="#364552"/>`+say(x+136,y+5,'Latest push',14,soft);
+      const badge=pulse?beacon:`<path transform="translate(${x+10} ${y})" d="M0 -7L7 0L0 7L-7 0Z" stroke="${blue}" fill="none"/><circle cx="${x+10}" cy="${y}" r="2" fill="${blue}"/>`;
+      const label=badge+tag(x+30,y+4,'PIT WALL')+
+        `<path d="M${x+115} ${y-8}v16" stroke="#364552"/>`+say(x+127,y+5,caption,phone?14:15,soft);
       const repo=shorten(name,phone?21:26);
       const rowY=phone?55:31;
-      const project=say(phone?x:x+238,rowY,repo,Math.min(17,(phone?225:267)/(repo.length*.84)),ink,'font-weight="600"');
-      const language=detail(phone?r-24:r-155,rowY,shorten(lang,phone?14:15),13.5,blue,end);
-      const stamp=detail(phone?r:r-27,phone?y+4:rowY,date,13,muted,end);
-      const divider=phone?'':`<path d="M${r-138} 18v16" stroke="#364552"/>`;
+      const project=say(phone?x:x+294,rowY,repo,Math.min(17,(phone?214:210)/(repo.length*.74)),ink,'font-weight="600"');
+      const language=detail(phone||spotlight?r-26:r-155,rowY,shorten(lang,phone?14:15),phone?15:14,blue,end);
+      const stamp=spotlight?'':detail(phone?r:r-27,phone?y+4:rowY,date,13,muted,end);
+      const divider=phone||spotlight?'':`<path d="M${r-138} 18v16" stroke="#364552"/>`;
       return svg(w,h,title,rule(x,.5,r)+label+project+language+stamp+divider+arrow(r-10,rowY-1)+rule(x,h-1.5,r),0);
     }
-    pit={title,href:base+'/'+encodeURIComponent(latest.name),draw};
+    pit={title,href:base+'/'+encodeURIComponent(latest.name),draw,pulse};
   }
   const eligible=new Set(profile.repositories.filter(r=>includesProject(r,profile.login)).map(r=>r.name));
   const visible=examples.filter(entry=>profile.login.toLowerCase()==='khush-ojha'&&eligible.has(entry.repo));

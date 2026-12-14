@@ -34,7 +34,7 @@ The generator rewrites `README.md` and the artwork in `assets/`. Edit the source
 - Race History counts contributions and active days over 365 UTC days through the refresh date. The scan only highlights dates with contributions.
 - The portrait and X link come from GitHub. Clear the introduction in [profile.md](profile.md) to use the GitHub bio. Alternative roles use native type. Each skills line uses `- Group | First skill, Second skill`. Edit the lines as your stack changes.
 - The four contact images stay in place. Blank destinations stay unlinked.
-- Pit Wall follows the latest eligible push and shows the repository's primary language and UTC date. The pulse is decorative. The row disappears if there is no push date.
+- Pit Wall follows the last eligible project push. It pulses for ages 0–14 UTC days, shows Recent work for days 15–60, and switches to an undated Project spotlight after 60 days. The strip disappears if no project has a push date. If the project's primary language is in the top five, a small key identifies its glowing car. This uses the repository's primary language regardless of which files changed.
 - Engineering Highlights links to fixed lines in specific commits. Edit the examples in `pit.cjs` to change the work shown. An example disappears from the profile if its repository leaves the eligible public set.
 - Engineering notes follow the order of Featured Builds and only appear for eligible featured projects with a matching entry in `notes.cjs`. The whole disclosure disappears when there are no matches. Check the linked lines and update the pinned commit when revising an explanation.
 
@@ -57,7 +57,9 @@ The camera drifts over 40 seconds while each car takes 20 seconds per lap. Persp
 
 [The moon](moon.cjs) cycles through 640 views in 80 seconds. The phone atlas uses 56-pixel frames and the desktop atlas uses 96-pixel frames. Phone labels stay below the circuit. Three layers of [stars](space.cjs) drift at different speeds to give the background depth.
 
-Featured Builds groups four independently linked project images in pairs. Each pair wraps onto separate lines on narrow screens. The README uses `picture` sources for desktop and phone artwork, including still versions of every animated section for readers who prefer reduced motion.
+Featured Builds groups four independently linked project images in pairs. At viewport widths of 1024, 1160 and 1280 pixels the cards use intrinsic widths of 312, 366 and 420 pixels respectively. Below 1024 pixels the taller phone cards wrap into a single column. Pairs can also wrap if the available space is narrower than their combined width. Each animated panel has a still version for readers who prefer reduced motion.
+
+The renderer samples the cars over a 40-second loop. For long animation sequences it drops redundant intermediate keys only when linear interpolation stays within the tolerances in `circuit.cjs`. The track, camera, moon and front/back layer changes retain their original samples.
 
 Each card position has its own racing illustration. Changing the pinned projects updates the text and links while keeping the four illustrations in place.
 
