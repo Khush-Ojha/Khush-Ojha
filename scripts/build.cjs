@@ -44,9 +44,9 @@ function assemble(profile,avatar,settings){
       (phone,live)=>card(repo,i,phone,live),{href,width:'420'});
   });
   for(let i=0;i<projects.length;i+=2)rows.push(projects.slice(i,i+2));
-  const facts=`${count(a.total,'contribution')} over ${count(a.active,'active day')} in the last 365 days through ${profile.through}. Current streak ${count(a.streak,'day')}. Longest streak ${count(a.longest,'day')}.`;
+  const facts=`${count(a.total,'contribution')} over ${count(a.active,'active day')} in the last 365 days through ${profile.through}.`;
   rows.push([tile('history',facts,history,{href:base+'?tab=overview'})]);
-  rows.push([tile('behind','Behind the circuit · How it works',phone=>section(phone,true),{href:base+'/'+profile.login+'/blob/main/scripts/README.md#how-the-circuit-works'})]);
+  rows.push([tile('behind','Behind the circuit · I built this profile with animated SVGs. GitHub Actions refreshes the data every six hours.',phone=>section(phone,true),{href:base+'/'+profile.login+'/blob/main/scripts/README.md#how-the-circuit-works'})]);
   const md='<p align="center">'+rows.map(row=>row.join('')).join('<br>')+'</p>\n';
   const outputs={'README.md':md};
   for(const [file,svg] of Object.entries(files))outputs[file]=svg.replace(/[ \t]+$/gm,'');

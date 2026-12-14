@@ -95,7 +95,7 @@ test('refresh loads every page, skips the profile and only authenticates the API
   assert.ok(!output['assets/project-3.svg']);
   assert.match(output['README.md'],/Racer\/beta/);
   assert.ok(output['README.md'].includes('2 contributions over 1 active day in the last 365 days'));
-  assert.ok(output['README.md'].includes('Current streak 1 day. Longest streak 1 day.'));
+  assert.doesNotMatch(output['README.md'],/current streak|longest streak/i);
 });
 
 test('incomplete data prevents a refresh',async()=>{
@@ -261,6 +261,29 @@ test('Featured Builds pairs independent links and keeps both still and animated 
     }
   });
 });
+test('the four racing illustrations stay in place when pins change',()=>{
+  const {illustration}=require('../scripts/illustrations.cjs');
+  const order=['Mini-ORM','Other','DNS-Resolver','Load-Balancer'];
+  const data={...profile,pinned:order,repositories:order.map(name=>({...profile.repositories[0],name}))};
+  const files=assemble(data,avatar);
+  for(const [i,name] of order.entries()){
+    for(const suffix of ['','-phone']){
+      const key='assets/project-'+(i+1)+suffix;
+      const live=files[key+'.svg'],still=files[key+'-still.svg'];
+      assert.ok(live.includes(illustration(i,true)),name);
+      assert.ok(still.includes(illustration(i,false)),name);
+      assert.doesNotMatch(still,/<animate/);
+    }
+  }
+});
+test('the skills grid wraps additional entries and escapes custom labels',()=>{
+  const make=items=>createPanels(profile,portrait(avatar),sky,{skills:[{name:'Custom',items}]}).specs(true);
+  const rows=make(['C++','Rust','Test & Build','More tooling','Python','Go','TypeScript']);
+  const height=svg=>Number(svg.match(/height="(\d+)"/)[1]);
+  assert.ok(height(rows)>height(make(['C++'])));
+  assert.ok(rows.includes('Test &amp; Build'));
+  assert.equal((rows.match(/scale\(\.75\)/g)||[]).length,7);
+});
 test('saved data reproduces all linked images, including phone variants',()=>{
   const files=assemble(profile,avatar);
   const md=files['README.md'];
@@ -288,6 +311,11 @@ test('saved data reproduces all linked images, including phone variants',()=>{
       const markup=svg.replace(/data:image\/[^;"]+;base64,[^"]+/g,'');
       assert.ok(!/<script\b|href="https?:/i.test(markup),file+' must be self-contained');
       assert.ok(!/\b(NaN|Infinity)\b/.test(markup),file+' contains invalid coordinates');
+      for(const [,values,times] of markup.matchAll(/values="([^"]+)" keyTimes="([^"]+)"/g)){
+        const keys=times.split(';').map(Number);
+        assert.equal(keys.length,values.split(';').length,file);
+        assert.ok(keys[0]===0&&keys.at(-1)===1&&keys.every((k,i)=>!i||k>keys[i-1]),file);
+      }
     }
   }
 });

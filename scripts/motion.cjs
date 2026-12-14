@@ -86,10 +86,10 @@ function illuminate(id,phone,svg,time){
   if(id==='specs'){
     const icons=[...svg.matchAll(/<path transform="translate\(([\d.]+) ([\d.]+)\) scale\(\.75\)" d="([^"]+)"/g)];
     icons.forEach(([,sx,sy,d],i)=>{
-      const t=6.53+.94*(i+.5)/icons.length;
+      const t=5.84+1.95*(i+.5)/icons.length;
       accents+=blink(t,`<g transform="translate(${sx} ${sy}) scale(.75)">
         <circle cx="12" cy="12" r="24" fill="url(#moonlight)" opacity=".48"/>
-        <path d="${d}" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`,.86,.51);
+        <path d="${d}" stroke="#8ddaff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`,.86,.51);
     });
   }
   if(id.startsWith('project-')){
@@ -102,9 +102,19 @@ function illuminate(id,phone,svg,time){
     accents+=sweep('buildLight',edge,420-edge,.5,t,t+1.23,.68);
     accents+=blink(t+1.04,`<g transform="translate(${420-edge-5} 23)"><circle r="13" fill="url(#moonlight)" opacity=".47"/><path d="M-5 5l9 -9m-8 0h8v8" stroke="white" stroke-width="1.4" fill="none"/></g>`,.87,.52);
   }
+  if(id==='history'){
+    // A narrow band crosses the calendar once without lighting up empty days.
+    const cells=[...svg.matchAll(/<rect x="([\d.]+)" y="([\d.]+)" width="([\d.]+)" height="([\d.]+)" rx="([\d.]+)" fill="[^"]+"><title>[^<]+ · ([1-9]\d*)<\/title>/g)];
+    const scan=animate('translate',[[14.1,x-18,0],[17.2,w-x+18,0]],
+      `<rect x="-48" y="68" width="48" height="${phone?52:80}" fill="url(#silver)"/>`);
+    const mask=cells.map(([,cx,cy,width,height,r])=>`<rect x="${cx}" y="${cy}" width="${width}" height="${height}" rx="${r}"/>`).join('');
+    accents+=`<defs><clipPath id="activity">${mask}</clipPath></defs>
+      <g clip-path="url(#activity)">${fade(14.1,17.2,.63,scan)}</g>`;
+    accents+=sweep('scan',x,w-x,phone?124:151,14.1,17.2,.65);
+  }
   if(id==='behind'){
-    accents+=sweep('finish',w-x-179,x+16,17,16.45,18.87,.93);
-    accents+=blink(18.81,`<ellipse cx="${x+12}" cy="17" rx="33" ry="18" fill="url(#moonlight)"/>`,.77,.87);
+    accents+=sweep('finish',w-x-26,x+208,26.5,16.9,18.87,.93);
+    accents+=blink(18.93,`<ellipse cx="${x+12}" cy="26" rx="33" ry="18" fill="url(#moonlight)"/>`,.77,.87);
   }
   if(!accents)return svg;
   return svg.replace('<defs>',defs+'<defs>').replace('</g></svg>',accents+'</g></svg>');

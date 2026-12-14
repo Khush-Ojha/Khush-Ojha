@@ -6,7 +6,7 @@ Backend & Full-Stack Developer
 
 ## Introduction
 
-I build network services in Go and type-safe tools in TypeScript.
+I build backend systems and web apps with Go and TypeScript.
 
 ## Engine specifications
 

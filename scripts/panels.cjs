@@ -1,18 +1,19 @@
 'use strict';
 const {summary,xml}=require('./stats.cjs');
 const {illustration}=require('./illustrations.cjs');
+const {grid}=require('./skills.cjs');
 const {readLinks}=require('./contacts.cjs');
 const {lights:starLight}=require('./lights.cjs');
 const {ruler,ticks,dust}=require('./space.cjs');
 const copy=new Map([
   ['A program that translates a human-readable domain name (like google.com) into an IP address',
-    'Follows DNS referrals and aliases by parsing UDP replies in Go.'],
+    'Follows referrals and aliases to resolve names over UDP.'],
   ['Type-safe ORM with automatic static inference',
-    'Infers TypeScript types from a schema and rejects invalid records at runtime.'],
+    'Infers types from a schema and validates records at runtime.'],
   ['A Persistent, Thread-Safe In-Memory Key-Value Store',
-    'Expires keys and replays an append-only log on restart.'],
+    'Restores keys on restart by replaying an append-only log.'],
   ['Go-LoadBalancer: A High-Performance HTTP Load Balancer',
-    'Routes HTTP requests across healthy servers using round robin.']
+    'Skips failed servers and resumes routing when they recover.']
 ]);
 const names=new Map([['DNS-Resolver','DNS Resolver'],['Mini-ORM','Mini ORM'],['Go-Key-Value','Go Key-Value Store'],['Load-Balancer','Load Balancer']]);
 const display=repo=>names.get(repo.name)||repo.name;
@@ -30,7 +31,7 @@ const intro=settings.intro||profile.bio;
 // A change to GitHub pins restores their exact order.
 if(profile.pinned.join('/')==='DNS-Resolver/Mini-ORM/Go-Key-Value/Load-Balancer/Server-Go'&&featured[3]?.name==='Load-Balancer')
   featured.splice(1,0,featured.pop());
-const availability='Open to internships & full-time roles';
+const availability='Open to internships & full-time opportunities';
 const base='https://github.com/'+profile.login;
 const many=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
 const say=(x,y,s,size=16,color=ink,extra='')=>`<text x="${x}" y="${y}" fill="${color}" font-size="${size}" ${extra}>${xml(s)}</text>`;
@@ -142,7 +143,7 @@ function driverLines(text,phone){
 function bio(phone){
   const w=phone?420:840,x=phone?24:28;
   const body=driverLines(intro,phone);
-  const y=phone?129:114;
+  const y=phone?130:111;
   const status=y+body.length*23+10,h=status+(phone?23:26);
   const title=role===defaultRole?
     `<g transform="translate(${x+4} ${phone?47:54}) skewX(-10) translate(${-x} ${phone?-47:-54})">${roleMark(x,phone).replaceAll('stroke-width="3.5"','stroke-width="4.25"')}</g>`:lines(role,phone?19:35,2).map((row,i)=>
@@ -153,8 +154,8 @@ function bio(phone){
     ${title}
     ${body.map((s,i)=>say(x,y+i*23,s,phone?17:18,soft)).join('')}
     <circle cx="${x+4}" cy="${status-4.5}" r="10" fill="url(#mist)" opacity=".8"/>
-    <circle cx="${x+4}" cy="${status-4.5}" r="3.1" fill="#d9ebfb"/>
-    ${detail(x+18,status,availability,phone?14.2:14.5,ice)}
+    <circle cx="${x+4}" cy="${status-4.5}" r="3.1" fill="#8ddaff"/>
+    ${detail(x+18,status,availability,phone?13:14,ice)}
     ${avatarMark(phone?352:717,phone?82:99,phone?29:49)}
   `,0,'top');
 }
@@ -183,11 +184,21 @@ function contact(c,phone){
 function projectLines(text){
   const width=34;
   if(text.length<=width)return [text];
-  const candidates=[...text.matchAll(/ /g)].map(({index})=>[text.slice(0,index),text.slice(index+1)])
-    .filter(pair=>pair.every(part=>part.length<=width));
-  const score=([a,b])=>Math.abs(a.length-b.length)+(/ (a|and|by|in|an|the|using|to|from|across)$/.test(a)?16:0);
-  candidates.sort((a,b)=>score(a)-score(b));
-  return candidates[0]||lines(text,width,3);
+  // Balance line lengths while keeping a short preposition with its object.
+  const words=text.split(/\s+/);
+  let best=Infinity,rows;
+  function wrap(start,prev,score){
+    if(prev.length===3||score>=best)return;
+    for(let i=start+1;i<=words.length;i++){
+      const line=words.slice(start,i).join(' ');
+      if(line.length>width)break;
+      const cost=score+(width-line.length)**2+(/ (a|and|by|in|an|the|using|to|from|across|at|on|over|when)$/.test(line)?100:0);
+      if(i<words.length)wrap(i,[...prev,line],cost);
+      else if(cost<best){rows=[...prev,line];best=cost}
+    }
+  }
+  wrap(0,[],0);
+  return rows||lines(text,width,3);
 }
 function card(repo,i,phone,live){
   const lang=repo.language||'Project',text=description(repo);
@@ -218,79 +229,48 @@ function card(repo,i,phone,live){
         <g transform="scale(${scale}) translate(${-anchor[0]} ${-anchor[1]})" opacity="${phone?.78:.92}">${illustration(i,live)}</g>
       </g>
     </g>
-    ${detail(left,phone?28:30,caption,12.5,ice,'font-weight="bold" letter-spacing="1.25"')}
+    ${detail(left,phone?28:30,caption,12.5,'#99d5f5','font-weight="bold" letter-spacing="1.25"')}
     ${say(left-1,phone?61:62,name,name.length>18?19:24,ink,'font-weight="700" letter-spacing="-.65"')}
     ${rows.map((row,j)=>say(left,(phone?91:93)+j*21,row,15.5,soft)).join('')}
     <circle cx="${w-x-5}" cy="23" r="11" fill="#000"/>
     ${arrow(w-x-10,28)}`,i+8);
 }
 const specsTitle='Engine specifications. '+settings.skills.map(g=>g.name+' — '+g.items.join(', ')).join('. ');
-const glyphs={
-  Languages:'M7 5L1 12L7 19M17 5L23 12L17 19M14 3L10 21',
-  Networking:'M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M12 3C6 7 6 17 12 21C18 17 18 7 12 3M3 12H21M5 7.5H19M5 16.5H19',
-  Tooling:'M2 6H22V20H2ZM2 10H22M6 14L9 16L6 18M12 18H17M5 8h.2M8 8h.2',
-  Testing:'M12 2L21 5V11Q21 17 12 22Q3 17 3 11V5ZM8 12L11 15L16 9'
-};
 function specs(phone){
-  const w=phone?420:840,x=phone?24:28,cols=phone?1:2;
-  let y=44,body='';
-  for(let j=0;j<settings.skills.length;j+=cols){
-    const group=settings.skills.slice(j,j+cols);
-    let depth=1;
-    group.forEach(({name,items},i)=>{
-      const left=x+i*400;
-      const stacked=name.length>11;
-      const limit=stacked?35:30,rows=[];
-      for(const item of items){
-        const joined=rows.length?rows.at(-1)+' · '+item:'';
-        if(joined&&joined.length<=limit)rows[rows.length-1]=joined;
-        else rows.push(...lines(item,limit));
-      }
-      depth=Math.max(depth,rows.length+Number(stacked));
-      const icon=glyphs[name]||'M3 12L12 3L21 12L12 21Z';
-      body+=`<path d="M${left} ${y}h${phone?372:382}" stroke="#222c37"/>
-        <path transform="translate(${left+1} ${y+14}) scale(.75)" d="${icon}" fill="none" stroke="${ice}" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>`+
-        detail(left+30,y+27,name.toUpperCase(),12,muted,'letter-spacing=".8"')+
-        rows.map((row,k)=>say(left+(stacked?30:132),y+28+(k+Number(stacked))*20,row,16,ink)).join('');
-    });
-    y+=46+(depth-1)*20;
-  }
-  return svg(w,y+6,specsTitle,heading(x,28,w,'ENGINE SPECIFICATIONS')+body,44);
+  const w=phone?420:840,x=phone?24:28;
+  const {height,body}=grid(settings.skills,phone,{say,detail,ink,muted});
+  return svg(w,height,specsTitle,heading(x,28,w,'ENGINE SPECIFICATIONS')+body,44);
 }
 
 function section(phone,footer=false) {
   const w=phone?420:840,x=phone?24:28;
   if(!footer)return svg(w,54,'Featured builds',heading(x,34,w,'FEATURED BUILDS'),32);
-  return svg(w,43,'Behind the circuit',
-    `<path d="M${x} 17H${w-x-179}" stroke="#23303b"/>`+
-    checker(x,22)+detail(w-x-23,21,'Behind the circuit',13,ice,'text-anchor="end"')+
-    arrow(w-x-10,21),64,'bottom');
+  const text=phone?['I built this profile with animated SVGs.','GitHub Actions refreshes the data.']:
+    ['I built this profile with animated SVGs. GitHub Actions refreshes the data every six hours.'];
+  return svg(w,phone?105:83,'Behind the circuit · '+text.join(' '),
+    checker(x,31)+tag(x+31,31,'BEHIND THE CIRCUIT')+
+    ruler(x+208,26.5,w-x-26)+arrow(w-x-10,31)+
+    text.map((s,i)=>say(x,58+21*i,s,15,soft)).join(''),64,'bottom');
 }
 function history(phone){
-  const {days,total,active,longest,streak}=activity;
-  const w=phone?420:840,h=phone?176:239,x=phone?24:28;
+  const {days,total,active}=activity;
+  const w=phone?420:840,h=phone?143:182,x=phone?24:28;
   const start=new Date(days[0].date).getUTCDay();
-  const cols=Math.ceil((start+days.length)/7),dx=(w-2*x)/cols,side=dx*.77;
-  const colors=['#14191f','#34414e','#60798e','#99b7d0','#e3f1ff'];
+  const cols=Math.ceil((start+days.length)/7),dx=(w-2*x)/cols,side=dx*.74,dy=phone?dx:11.2;
+  const colors=['#10151a','#2b4353','#497691','#76b8dc','#d2efff'];
   let months='',prev=-8;
   const heat=days.map(({count,date},i)=>{
-    const col=Math.floor((i+start)/7),left=x+col*dx,y=76+((start+i)%7)*dx;
+    const col=Math.floor((i+start)/7),left=x+col*dx,y=70+((start+i)%7)*dy;
     if(date.endsWith('-01')&&col-prev>=(phone?7:4)&&col<cols-(phone?4:2)){
       const month=new Date(date).toLocaleDateString('en-US',{month:'short',timeZone:'UTC'});
-      months+=detail(left.toFixed(1),65,month,phone?12:11.5,'#a0b0c3');
+      months+=detail(left.toFixed(1),58,month,phone?12:11.5,'#a0b0c3');
       prev=col;
     }
     const color=colors[count===0?0:count===1?1:count<4?2:count<7?3:4];
-    return `<rect x="${left.toFixed(2)}" y="${y.toFixed(2)}" width="${side.toFixed(2)}" height="${side.toFixed(2)}" rx="${phone?.9:2}" fill="${color}"><title>${date} · ${count}</title></rect>`;
+    return `<rect x="${left.toFixed(2)}" y="${y.toFixed(2)}" width="${side.toFixed(2)}" height="${(dy*.74).toFixed(2)}" rx="${phone?.9:2}" fill="${color}"><title>${date} · ${count}</title></rect>`;
   }).join('');
-  const stats=phone?[[total,'contributions'],[active,'active days']]:
-    [[total,'contributions'],[active,'active days'],[streak+'d','current streak'],[longest+'d','longest streak']];
-  const facts=stats.map(pair=>pair.join(' ')).join(' · ');
-  const text=stats.map(([value,name],i)=>{
-    const width=(w-2*x)/stats.length,left=x+width*i;
-    return detail(left,h-27,value,phone?17:19,ink,'font-weight="bold"')+
-      detail(left+String(value).length*(phone?10.3:11.5)+8,h-27,name,13,soft);
-  }).join('');
+  const facts=total+' contributions over '+active+' active days';
+  const text=detail(x,h-11,facts,phone?13:13.5,soft);
   return svg(w,h,facts,heading(x,32,w,'RACE HISTORY','365 DAYS')+months+heat+text,71);
 }
 return {specs,specsTitle,section,links,profile,base,featured,languages,dimensions,hero,heroTitle,bio,bioTitle,contact,card,history,activity};
