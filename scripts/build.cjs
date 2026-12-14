@@ -17,7 +17,7 @@ function anchor(url,content){
   return `<a href="${xml(url)}"${title}>${content}</a>`;
 }
 function assemble(profile,avatar,settings){
-  const {links,base,featured,hero,heroTitle,bio,bioTitle,contact,specs,specsTitle,section,card,activity:a,history}=createPanels(profile,portrait(avatar),sky,settings);
+  const {links,base,featured,hero,heroTitle,bio,bioTitle,contact,specs,specsTitle,section,card,activity:a,history,pit,highlights,highlightsHeader}=createPanels(profile,portrait(avatar),sky,settings);
   const rows=[],files={};
   function tile(id,alt,render,options={}){
     const {href,width='100%',motion=true}=options;
@@ -36,7 +36,12 @@ function assemble(profile,avatar,settings){
   rows.push([tile('circuit',heroTitle,(phone,live)=>hero(phone,0,live),{href:base+'?tab=repositories'})]);
   rows.push([tile('driver',bioTitle,bio)]);
   rows.push(links.map(c=>tile(c.id,(c.name==='X'?'X '+c.handle:c.name)+(c.href?'':' (preview)'),phone=>contact(c,phone),{width:'25%',href:c.href,motion:false})));
+  if(pit)rows.push([tile('pit',pit.title,pit.draw,{href:pit.href})]);
   rows.push([tile('specs',specsTitle,specs)]);
+  if(highlights.length){
+    rows.push([tile('highlights','Engineering highlights',highlightsHeader)]);
+    highlights.forEach(({href,title,draw},i)=>rows.push([tile('highlight-'+(i+1),title,draw,{href})]));
+  }
   if(featured.length)rows.push([tile('featured','Featured builds',phone=>section(phone))]);
   const projects=featured.map((repo,i)=>{
     const href=base+'/'+encodeURIComponent(repo.name);
@@ -68,7 +73,7 @@ async function build(live=false){
     fs.writeFileSync(path.join(root,name),content);
   }
   for(const name of fs.readdirSync(path.join(root,'assets'))){
-    if(/^((project-[1-4]|featured)(-phone)?(-still)?|x|linkedin|activity(-small)?|builds(-small)?|driver-small)\.svg$/.test(name)&&!outputs['assets/'+name]){
+    if(/^((project-[1-4]|featured|pit|highlights|highlight-[1-3])(-phone)?(-still)?|x|linkedin|activity(-small)?|builds(-small)?|driver-small)\.svg$/.test(name)&&!outputs['assets/'+name]){
       fs.unlinkSync(path.join(root,'assets',name));
     }
   }

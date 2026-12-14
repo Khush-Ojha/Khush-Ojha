@@ -7,7 +7,7 @@ const defs=`<defs>
   <linearGradient id="silver"><stop stop-color="#9bc4fa" stop-opacity="0"/><stop offset=".6" stop-color="#aed4ff" stop-opacity=".4"/><stop offset="1" stop-color="#f2faff" stop-opacity=".98"/></linearGradient>
 </defs>`;
 const header={
-  driver:[1.25,3.95],specs:[4.55,6.95],featured:[7.65,9.92],history:[13.7,16.4]
+  driver:[1.25,3.95],specs:[4.55,6.95],highlights:[6.95,8.12],featured:[7.65,9.92],history:[13.7,16.4]
 };
 const sum=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
 const flare=(r,stretch=1)=>`<ellipse rx="${r*stretch}" ry="${r}" fill="url(#moonlight)"/><circle r="1.36" fill="#f7fbff"/>`;
@@ -82,6 +82,22 @@ function illuminate(id,phone,svg,time){
     const anchor=/<circle cx="-84" cy="12.88" r="13" fill="url\(#mist\)"\/>\s*<circle cx="-84" cy="12.88" r="2.1" fill="#f1f6ff"\/>/;
     if(!anchor.test(svg))throw Error('Missing avatar orbit');
     svg=svg.replace(anchor,satellite);
+  }
+  if(id==='pit'){
+    const y=phone?23:26;
+    const inner='<path d="M-4 -4Q-7.7 0 -4 4M4 -4Q7.7 0 4 4"/>';
+    const outer='<path d="M-7 -7Q-13.2 0 -7 7M7 -7Q13.2 0 7 7"/>';
+    const radio=sum(4,i=>{
+      const t=4.05+i*5;
+      return blink(t,'<circle r="17" fill="url(#moonlight)" stroke="none"/>',.6,.72)+
+        blink(t+.13,inner,.85,.43)+blink(t+.32,outer,.96,.43);
+    });
+    accents+='<g transform="translate('+(x+10)+' '+y+')" stroke="#d7f4ff" stroke-width="1.5" fill="none" stroke-linecap="round">'+radio+'</g>';
+  }
+  if(id.startsWith('highlight-')){
+    const n=Number(id.slice(10)),y=phone?18:20;
+    const flash='<ellipse cx="'+(x+8)+'" cy="'+y+'" rx="21" ry="13" fill="url(#moonlight)"/>';
+    accents+=blink(7.72+n*.36,flash,.55,.52);
   }
   if(id==='specs'){
     const icons=[...svg.matchAll(/<path transform="translate\(([\d.]+) ([\d.]+)\) scale\(\.75\)" d="([^"]+)"/g)];

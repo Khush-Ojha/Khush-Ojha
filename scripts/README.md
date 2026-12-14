@@ -17,6 +17,7 @@ The generator rewrites `README.md` and the artwork in `assets/`. Edit the source
 | `contacts.md` | Résumé, email and portfolio destinations |
 | `illustrations.cjs` | Moving brake rotor, wing airflow, suspension and steering wheel on the project cards |
 | `skills.cjs` | Individual technology icons and wrapping for new skills |
+| `pit.cjs` | Latest push strip and the three source links in Engineering Highlights |
 | `motion.cjs` | Orbital glint, section highlights and their timing within a lap |
 | `circuit.cjs`, `lights.cjs`, `space.cjs`, `car.cjs` | Moon circuit, layered starfield, dividers and car drawings |
 | `moon.cjs` | Moon rotation speed in seconds per turn. The animated view uses `art/moon-spin.jpg` and the reduced-motion view uses `art/moon.png`. |
@@ -32,6 +33,8 @@ The generator rewrites `README.md` and the artwork in `assets/`. Edit the source
 - Race History counts contributions and active days over 365 UTC days through the refresh date. The scan only highlights dates with contributions.
 - The portrait and X link come from GitHub. Clear the introduction in [profile.md](profile.md) to use the GitHub bio. Alternative roles use native type. Each skills line uses `- Group | First skill, Second skill`. Edit the lines as your stack changes.
 - The four contact images stay in place. Blank destinations stay unlinked.
+- Pit Wall follows the latest eligible push and shows the repository's primary language and UTC date. The pulse is decorative. The row disappears if there is no push date.
+- Engineering Highlights links to fixed lines in specific commits. Edit the examples in `pit.cjs` to change the work shown. An example disappears from the profile if its repository leaves the eligible public set.
 
 ## How the circuit works
 

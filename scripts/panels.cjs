@@ -21,7 +21,7 @@ function description(repo){
   return copy.get(repo.description)||repo.description||'Open the repository on GitHub.';
 }
 function createPanels(profile,face,sky,settings=require('./profile.cjs').settings){
-const {languages,featured,activity}=summary(profile);
+const {languages,featured,activity,latest}=summary(profile);
 const links=readLinks(profile);
 const sans="'Segoe UI',Arial,sans-serif", mono="Consolas,'Liberation Mono',monospace";
 const ink='#edf1f6',ice='#b6cee7',soft='#c1c9d3',muted='#98a9bf';
@@ -273,6 +273,9 @@ function history(phone){
   const text=detail(x,h-11,facts,phone?13:13.5,soft);
   return svg(w,h,facts,heading(x,32,w,'RACE HISTORY','365 DAYS')+months+heat+text,71);
 }
-return {specs,specsTitle,section,links,profile,base,featured,languages,dimensions,hero,heroTitle,bio,bioTitle,contact,card,history,activity};
+const additions=require('./pit.cjs').panels(profile,latest,{
+  base,display,svg,heading,say,tag,detail,arrow,ink,soft,ice,muted
+});
+return {...additions,specs,specsTitle,section,links,profile,base,featured,languages,dimensions,hero,heroTitle,bio,bioTitle,contact,card,history,activity};
 }
 module.exports={createPanels,description,display};
