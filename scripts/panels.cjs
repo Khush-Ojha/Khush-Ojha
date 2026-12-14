@@ -62,7 +62,8 @@ function heading(x,y,w,name,tail=''){
     (tail?detail(right-22,y,tail,12,ice,'text-anchor="end"')+arrow(right-10,y):'');
 }
 const describe=rows=>'Top languages in my public projects by code size. '+rows.map(l=>l.name+' '+l.pct).join(', ')+'.';
-const heroTitle=describe(languages);
+const active=languages.find(l=>l.name===latest?.language);
+const heroTitle=describe(languages)+(active?' The highlighted '+active.name+' car marks the latest push.':'')+' Browse repositories.';
 const orbit=require('./circuit.cjs');
 function dimensions(phone){
   return phone?{w:420,h:303,x:210,y:135,k:.53}:{w:1000,h:532,x:510,y:283,k:1};
@@ -152,10 +153,10 @@ function bio(phone){
     ${dust(w,h,26)}
     ${heading(x,phone?30:33,w,'DRIVER PROFILE')}
     ${title}
-    ${body.map((s,i)=>say(x,y+i*23,s,phone?17:18,soft)).join('')}
+    ${body.map((s,i)=>say(x,y+i*23,s,18,soft)).join('')}
     <circle cx="${x+4}" cy="${status-4.5}" r="10" fill="url(#mist)" opacity=".8"/>
     <circle cx="${x+4}" cy="${status-4.5}" r="3.1" fill="#8ddaff"/>
-    ${detail(x+18,status,availability,phone?13:14,ice)}
+    ${detail(x+18,status,phone?'Open to internships & full-time roles':availability,phone?15:14,ice)}
     ${avatarMark(phone?352:717,phone?82:99,phone?29:49)}
   `,0,'top');
 }
@@ -185,8 +186,8 @@ function contact(c,phone){
     ${c.href&&!phone?arrow(start+26+labelWidth+10,32):''}`,0,i===0?'left':i===3?'right':'middle');
 }
 
-function projectLines(text){
-  const width=34;
+function projectLines(text,phone){
+  const width=phone?29:32;
   if(text.length<=width)return [text];
   // Balance line lengths while keeping a short preposition with its object.
   const words=text.split(/\s+/);
@@ -206,7 +207,7 @@ function projectLines(text){
 }
 function card(repo,i,phone,live){
   const lang=repo.language||'Project',text=description(repo);
-  const rows=projectLines(text),label=display(repo);
+  const rows=projectLines(text,phone),label=display(repo);
   const name=label.length>25?label.slice(0,24)+'…':label;
   // Equal heights keep each desktop pair aligned even when a description needs three lines.
   const w=420,x=phone?24:26,h=phone?151+Math.max(0,rows.length-2)*20:166;
@@ -235,7 +236,7 @@ function card(repo,i,phone,live){
     </g>
     ${detail(left,phone?28:30,caption,12.5,'#99d5f5','font-weight="bold" letter-spacing="1.25"')}
     ${say(left-1,phone?61:62,name,name.length>18?19:24,ink,'font-weight="700" letter-spacing="-.65"')}
-    ${rows.map((row,j)=>say(left,(phone?91:93)+j*21,row,15.5,soft)).join('')}
+    ${rows.map((row,j)=>say(left,(phone?91:93)+j*(phone?23:21),row,phone?17:15.5,soft)).join('')}
     <circle cx="${w-x-5}" cy="23" r="11" fill="#000"/>
     ${arrow(w-x-10,28)}`,i+8);
 }
@@ -249,12 +250,12 @@ function specs(phone){
 function section(phone,footer=false) {
   const w=phone?420:840,x=phone?24:28;
   if(!footer)return svg(w,54,'Featured builds',heading(x,34,w,'FEATURED BUILDS'),32);
-  const text=phone?['I built this profile with animated SVGs.','GitHub Actions refreshes the data.']:
-    ['I built this profile with animated SVGs. GitHub Actions refreshes the data every six hours.'];
+  const text=phone?['I built this profile with animated SVGs.','GitHub Actions refreshes it every six hours.']:
+    ['I built this profile with animated SVGs. GitHub Actions refreshes it every six hours.'];
   return svg(w,phone?105:83,'Behind the circuit · '+text.join(' '),
     checker(x,31)+tag(x+31,31,'BEHIND THE CIRCUIT')+
     ruler(x+208,26.5,w-x-26)+arrow(w-x-10,31)+
-    text.map((s,i)=>say(x,58+21*i,s,15,soft)).join(''),64,'bottom');
+    text.map((s,i)=>say(x,58+21*i,s,phone?16:15,soft)).join(''),64,'bottom');
 }
 function history(phone){
   const {days,total,active}=activity;

@@ -47,7 +47,7 @@
     </g>
     <text x="26" y="30" fill="#99d5f5" font-size="12.5" font-family="Consolas,'Liberation Mono',monospace" font-weight="bold" letter-spacing="1.25">P03   /   TYPESCRIPT</text>
     <text x="25" y="62" fill="#edf1f6" font-size="24" font-weight="700" letter-spacing="-.65">Mini ORM</text>
-    <text x="26" y="93" fill="#c1c9d3" font-size="15.5" >Infers types from a schema</text><text x="26" y="114" fill="#c1c9d3" font-size="15.5" >and validates records at runtime.</text>
+    <text x="26" y="93" fill="#c1c9d3" font-size="15.5" >Infers types from a schema and</text><text x="26" y="114" fill="#c1c9d3" font-size="15.5" >validates records at runtime.</text>
     <circle cx="389" cy="23" r="11" fill="#000"/>
     <path d="M384 28l9 -9m-8 0h8v8" fill="none" stroke="#b6cee7" stroke-linecap="round" stroke-width="1.4"/><defs><clipPath id="buildLight"><rect x="23" y="-11.5" width="374" height="24"/></clipPath></defs>
     <g clip-path="url(#buildLight)"><g opacity="0"><animate attributeName="opacity" dur="20s" values="0;0;0.68;0.68;0;0" keyTimes="0;0.5795;0.58996;0.62686;0.641;1" calcMode="linear" repeatCount="indefinite"/><g transform="translate(26 0.5)"><animateTransform attributeName="transform" type="translate" dur="20s" values="26 0.5;26 0.5;73.84 0.5;342.48 0.5;394 0.5;394 0.5" keyTimes="0;0.5795;0.5918;0.6287;0.641;1" calcMode="linear" repeatCount="indefinite"/><g transform="scale(1 1)"><path d="M-108 0 L0 -.82V.82Z" fill="url(#silver)"/>

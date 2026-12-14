@@ -18,6 +18,7 @@ The generator rewrites `README.md` and the artwork in `assets/`. Edit the source
 | `illustrations.cjs` | Moving brake rotor, wing airflow, suspension and steering wheel on the project cards |
 | `skills.cjs` | Individual technology icons and wrapping for new skills |
 | `pit.cjs` | Latest push strip and the three source links in Engineering Highlights |
+| `notes.cjs` | Expandable engineering notes, project names and commit-specific source links |
 | `motion.cjs` | Orbital glint, section highlights and their timing within a lap |
 | `circuit.cjs`, `lights.cjs`, `space.cjs`, `car.cjs` | Moon circuit, layered starfield, dividers and car drawings |
 | `moon.cjs` | Moon rotation speed in seconds per turn. The animated view uses `art/moon-spin.jpg` and the reduced-motion view uses `art/moon.png`. |
@@ -35,6 +36,7 @@ The generator rewrites `README.md` and the artwork in `assets/`. Edit the source
 - The four contact images stay in place. Blank destinations stay unlinked.
 - Pit Wall follows the latest eligible push and shows the repository's primary language and UTC date. The pulse is decorative. The row disappears if there is no push date.
 - Engineering Highlights links to fixed lines in specific commits. Edit the examples in `pit.cjs` to change the work shown. An example disappears from the profile if its repository leaves the eligible public set.
+- Engineering notes follow the order of Featured Builds and only appear for eligible featured projects with a matching entry in `notes.cjs`. The whole disclosure disappears when there are no matches. Check the linked lines and update the pinned commit when revising an explanation.
 
 ## How the circuit works
 
@@ -53,7 +55,7 @@ flowchart LR
 
 The camera drifts over 40 seconds while each car takes 20 seconds per lap. Perspective projection turns the 3D points into SVG paths. The far rail and cars draw first, then the moon, then the front crossing. One continuous base rail keeps the joins smooth as the camera turns.
 
-[The moon](moon.cjs) cycles through 640 views in 80 seconds. The phone atlas uses 64-pixel frames and the desktop atlas uses 112-pixel frames. Phone labels stay below the circuit. Three layers of [stars](space.cjs) drift at different speeds to give the background depth.
+[The moon](moon.cjs) cycles through 640 views in 80 seconds. The phone atlas uses 56-pixel frames and the desktop atlas uses 96-pixel frames. Phone labels stay below the circuit. Three layers of [stars](space.cjs) drift at different speeds to give the background depth.
 
 Featured Builds groups four independently linked project images in pairs. Each pair wraps onto separate lines on narrow screens. The README uses `picture` sources for desktop and phone artwork, including still versions of every animated section for readers who prefer reduced motion.
 

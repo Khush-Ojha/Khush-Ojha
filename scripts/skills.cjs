@@ -17,28 +17,29 @@ const icons=new Map([
 function icon(name){
   return icons.get(name.toLowerCase())||'M8 5l-7 7 7 7M16 5l7 7-7 7';
 }
-function measure(name){
+function measure(name,size){
   let units=0;
   for(const ch of name)units+=/[iljtfr. ]/.test(ch)?.34:/[MW@]/.test(ch)?.93:/[A-Z]/.test(ch)?.69:/[^ -~]/.test(ch)?1:.55;
-  return Math.ceil(units*15)+25;
+  return Math.ceil(units*size)+25;
 }
 function grid(skills,phone,{say,detail,ink,muted}){
   const width=phone?372:382,cols=phone?1:2;
+  const font=phone?17:15;
   let y=44,body='';
   for(let j=0;j<skills.length;j+=cols){
     let depth=0;
     skills.slice(j,j+cols).forEach(({name,items},i)=>{
       const x=(phone?24:28)+i*400;
       body+=`<path d="M${x} ${y+.5}h${width}" stroke="#202b35"/>`+
-        detail(x,y+19,name.toUpperCase(),11.5,muted,'letter-spacing="1.2"');
+        detail(x,y+19,name.toUpperCase(),phone?13:12,muted,'letter-spacing="1.2"');
       let cursor=0,row=0;
       for(const item of items){
-        const size=measure(item);
+        const size=measure(item,font);
         if(cursor&&cursor+size>width){row++;cursor=0}
         const left=x+cursor,top=y+29+row*25;
         const scale=Math.min(1,width/size);
         body+=`<path transform="translate(${left} ${top}) scale(.75)" d="${icon(item)}" fill="none" stroke="#afc9df" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"/>`+
-          say(left+24,top+14,item,15*scale,ink,'font-weight="500"');
+          say(left+24,top+14,item,font*scale,ink,'font-weight="500"');
         cursor+=size+18;
       }
       depth=Math.max(depth,row);

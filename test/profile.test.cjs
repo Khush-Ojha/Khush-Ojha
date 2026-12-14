@@ -243,7 +243,8 @@ test('Email hover shows the address without adding a second contact row',()=>{
   assert.equal((contacts.match(/width="25%"/g)||[]).length,4);
   assert.deepEqual([...contacts.matchAll(/<img src="\.\/assets\/(.+?)\.svg"/g)].map(m=>m[1]),
     ['resume','email','portfolio','x']);
-  assert.doesNotMatch(md,/mail\.google\.com|<code>|<details>/);
+  assert.doesNotMatch(md,/mail\.google\.com|<code>/);
+  assert.doesNotMatch(contacts,/<details>/);
 });
 test('X handles retain side padding on phone and desktop',()=>{
   for(const handle of ['syntax_free','abcdefghijklmno']){

@@ -5,6 +5,7 @@ const {xml}=require('./stats.cjs');
 const {collect,avatarType}=require('./github.cjs');
 const {createPanels,description,display}=require('./panels.cjs');
 const {illuminate}=require('./motion.cjs');
+const {engineeringNotes}=require('./notes.cjs');
 const root=path.join(__dirname,'..');
 const read=p=>fs.readFileSync(path.join(root,p));
 const sky=read('scripts/art/space.png').toString('base64');
@@ -34,7 +35,10 @@ function assemble(profile,avatar,settings){
     return anchor(href,pic);
   }
   rows.push([tile('driver',bioTitle,bio)]);
-  rows.push(links.map(c=>tile(c.id,(c.name==='X'?'X '+c.handle:c.name)+(c.href?'':' (preview)'),phone=>contact(c,phone),{width:'25%',href:c.href,motion:false})));
+  rows.push(links.map(c=>{
+    const label=c.name==='X'?'X '+c.handle:c.name==='Email'&&c.href?'Email '+decodeURIComponent(new URL(c.href).pathname):c.name;
+    return tile(c.id,label+(c.href?'':' (not linked yet)'),phone=>contact(c,phone),{width:'25%',href:c.href,motion:false});
+  }));
   rows.push([tile('circuit',heroTitle,(phone,live)=>hero(phone,0,live),{href:base+'?tab=repositories'})]);
   if(pit)rows.push([tile('pit',pit.title,pit.draw,{href:pit.href})]);
   rows.push([tile('specs',specsTitle,specs)]);
@@ -45,14 +49,16 @@ function assemble(profile,avatar,settings){
   if(featured.length)rows.push([tile('featured','Featured builds',phone=>section(phone))]);
   const projects=featured.map((repo,i)=>{
     const href=base+'/'+encodeURIComponent(repo.name);
-    return tile('project-'+(i+1),display(repo)+' · '+repo.language+' · '+description(repo),
+    return tile('project-'+(i+1),[display(repo),repo.language,description(repo)].filter(Boolean).join(' · '),
       (phone,live)=>card(repo,i,phone,live),{href,width:'420'});
   });
   for(let i=0;i<projects.length;i+=2)rows.push(projects.slice(i,i+2));
+  const split=rows.length,notes=engineeringNotes(profile,featured);
   const facts=`${count(a.total,'contribution')} over ${count(a.active,'active day')} in the last 365 days through ${profile.through}.`;
-  rows.push([tile('history',facts,history,{href:base+'?tab=overview'})]);
+  rows.push([tile('history','Race History. '+facts,history,{href:base+'?tab=overview'})]);
   rows.push([tile('behind','Behind the circuit · I built this profile with animated SVGs. GitHub Actions refreshes the data every six hours.',phone=>section(phone,true),{href:base+'/'+profile.login+'/blob/main/scripts/README.md#how-the-circuit-works'})]);
-  const md='<p align="center">'+rows.map(row=>row.join('')).join('<br>')+'</p>\n';
+  const block=group=>'<p align="center">'+group.map(row=>row.join('')).join('<br>')+'</p>\n';
+  const md=notes?block(rows.slice(0,split))+'\n'+notes+'\n\n'+block(rows.slice(split)):block(rows);
   const outputs={'README.md':md};
   for(const [file,svg] of Object.entries(files))outputs[file]=svg.replace(/[ \t]+$/gm,'');
   return outputs;

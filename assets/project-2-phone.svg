@@ -1,20 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="420" height="151" viewBox="0 0 420 151" role="img" aria-label="Load Balancer · Go · Skips failed servers and resumes routing when they recover.">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="420" height="171" viewBox="0 0 420 171" role="img" aria-label="Load Balancer · Go · Skips failed servers and resumes routing when they recover.">
     <defs>
   <radialGradient id="moonlight"><stop stop-color="#f6fcff" stop-opacity="1"/><stop offset=".07" stop-color="#dbeeff" stop-opacity=".85"/><stop offset=".25" stop-color="#b0d6ff" stop-opacity=".34"/><stop offset=".56" stop-color="#88b5ec" stop-opacity=".12"/><stop offset="1" stop-color="#6999cc" stop-opacity="0"/></radialGradient>
   <linearGradient id="silver"><stop stop-color="#9bc4fa" stop-opacity="0"/><stop offset=".6" stop-color="#aed4ff" stop-opacity=".4"/><stop offset="1" stop-color="#f2faff" stop-opacity=".98"/></linearGradient>
-</defs><defs><clipPath id="edge"><rect width="420" height="151"/></clipPath><radialGradient id="mist"><stop stop-color="#accdf0" stop-opacity=".47"/><stop offset=".43" stop-color="#92b9e3" stop-opacity=".175"/><stop offset="1" stop-color="#7c9dc3" stop-opacity="0"/></radialGradient>
+</defs><defs><clipPath id="edge"><rect width="420" height="171"/></clipPath><radialGradient id="mist"><stop stop-color="#accdf0" stop-opacity=".47"/><stop offset=".43" stop-color="#92b9e3" stop-opacity=".175"/><stop offset="1" stop-color="#7c9dc3" stop-opacity="0"/></radialGradient>
   </defs>
-    <g clip-path="url(#edge)" font-family="'Segoe UI',Arial,sans-serif"><rect width="420" height="151" fill="#000"/><g fill="#deeeff"><circle cx="369" cy="132" r="0.46" opacity="0.21"/><circle cx="262" cy="109" r="0.52" opacity="0.21"/><circle cx="289" cy="94" r="0.47" opacity="0.10"/><circle cx="350" cy="85" r="0.61" opacity="0.18"/><circle cx="45" cy="142" r="0.55" opacity="0.32"/><circle cx="236" cy="116" r="0.43" opacity="0.35"/><circle cx="60" cy="125" r="0.46" opacity="0.14"/></g><g fill="#deeeff"><circle cx="363" cy="31" r="0.59" opacity="0.32"/></g><g fill="#deeeff"><circle cx="293" cy="67" r="0.79" opacity="0.17"/><circle cx="358" cy="64" r="0.81" opacity="0.15"/></g>
+    <g clip-path="url(#edge)" font-family="'Segoe UI',Arial,sans-serif"><rect width="420" height="171" fill="#000"/><g fill="#deeeff"><circle cx="369" cy="150" r="0.46" opacity="0.21"/><circle cx="262" cy="124" r="0.52" opacity="0.21"/><circle cx="289" cy="106" r="0.47" opacity="0.10"/><circle cx="350" cy="96" r="0.61" opacity="0.18"/><circle cx="45" cy="161" r="0.55" opacity="0.32"/><circle cx="236" cy="132" r="0.43" opacity="0.35"/><circle cx="60" cy="142" r="0.46" opacity="0.14"/><circle cx="363" cy="34" r="0.40" opacity="0.32"/></g><g fill="#deeeff"><circle cx="293" cy="76" r="0.60" opacity="0.17"/><circle cx="358" cy="72" r="0.62" opacity="0.15"/></g><g fill="#deeeff"><circle cx="354" cy="137" r="0.79" opacity="0.24"/></g>
     <defs>
       <linearGradient id="cut"><stop offset=".65" stop-color="#000"/><stop offset=".81" stop-color="#fff"/></linearGradient>
-      <mask id="plate" maskUnits="userSpaceOnUse" x="0" y="0" width="420" height="151">
-      <rect width="420" height="151" fill="url(#cut)"/></mask>
-      <clipPath id="frame"><rect y="6" width="420" height="139"/></clipPath>
+      <mask id="plate" maskUnits="userSpaceOnUse" x="0" y="0" width="420" height="171">
+      <rect width="420" height="171" fill="url(#cut)"/></mask>
+      <clipPath id="frame"><rect y="6" width="420" height="159"/></clipPath>
     </defs>
     <path d="M24 .5H396" stroke="#1c2833"/>
 
     <g clip-path="url(#frame)" mask="url(#plate)">
-      <g transform="translate(349 75.5)">
+      <g transform="translate(349 85.5)">
         <g opacity="0"><animate attributeName="opacity" dur="20s" values="0;0;0.546;0.78;0.4836;0;0" keyTimes="0;0.5205;0.55375;0.568;0.58462;0.6155;1" calcMode="linear" repeatCount="indefinite"/><circle r="84" fill="url(#moonlight)" opacity=".32"/></g><circle r="90" fill="url(#mist)" opacity=".17"/>
         <g opacity=".35" stroke="#65819a" fill="none" stroke-width=".8">
         <path d="M-121 0h242M0 -64V64" stroke-dasharray="12 4 2 4"/>
@@ -46,7 +46,7 @@
     </g>
     <text x="24" y="28" fill="#99d5f5" font-size="12.5" font-family="Consolas,'Liberation Mono',monospace" font-weight="bold" letter-spacing="1.25">P02   /   GO</text>
     <text x="23" y="61" fill="#edf1f6" font-size="24" font-weight="700" letter-spacing="-.65">Load Balancer</text>
-    <text x="24" y="91" fill="#c1c9d3" font-size="15.5" >Skips failed servers and resumes</text><text x="24" y="112" fill="#c1c9d3" font-size="15.5" >routing when they recover.</text>
+    <text x="24" y="91" fill="#c1c9d3" font-size="17" >Skips failed servers</text><text x="24" y="114" fill="#c1c9d3" font-size="17" >and resumes routing</text><text x="24" y="137" fill="#c1c9d3" font-size="17" >when they recover.</text>
     <circle cx="391" cy="23" r="11" fill="#000"/>
     <path d="M386 28l9 -9m-8 0h8v8" fill="none" stroke="#b6cee7" stroke-linecap="round" stroke-width="1.4"/><defs><clipPath id="buildLight"><rect x="21" y="-11.5" width="378" height="24"/></clipPath></defs>
     <g clip-path="url(#buildLight)"><g opacity="0"><animate attributeName="opacity" dur="20s" values="0;0;0.68;0.68;0;0" keyTimes="0;0.536;0.54645;0.58335;0.5975;1" calcMode="linear" repeatCount="indefinite"/><g transform="translate(24 0.5)"><animateTransform attributeName="transform" type="translate" dur="20s" values="24 0.5;24 0.5;72.36 0.5;343.92 0.5;396 0.5;396 0.5" keyTimes="0;0.536;0.5483;0.5852;0.5975;1" calcMode="linear" repeatCount="indefinite"/><g transform="scale(1 1)"><path d="M-108 0 L0 -.82V.82Z" fill="url(#silver)"/>
