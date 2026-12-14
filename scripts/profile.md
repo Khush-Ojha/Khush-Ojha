@@ -6,7 +6,7 @@ Go Backend Developer
 
 ## Introduction
 
-I build network services in Go. I’m learning full-stack TypeScript.
+Curious about what happens beneath the abstractions.
 
 ## Engine specifications
 
