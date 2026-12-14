@@ -10,6 +10,6 @@
 
 <p align="center"><a href="https://github.com/Khush-Ojha/Mini-ORM"><img src="./assets/project-3.svg" alt="Mini ORM · TypeScript · Infers TypeScript types from a schema and rejects invalid records at runtime." width="418"></a> <a href="https://github.com/Khush-Ojha/Go-Key-Value"><img src="./assets/project-4.svg" alt="Go Key-Value Store · Go · Expires keys and replays an append-only log on restart." width="418"></a></p>
 
-<p align="center"><a href="https://github.com/Khush-Ojha?tab=overview"><picture><source media="(max-width: 760px)" srcset="./assets/history-phone.svg"><img src="./assets/history.svg" alt="104 contributions over 25 active days in the last 365 days through 2026-12-14. Current streak 2 days. Longest streak 6 days." width="100%"></picture></a></p>
+<p align="center"><a href="https://github.com/Khush-Ojha?tab=overview"><picture><source media="(max-width: 760px)" srcset="./assets/history-phone.svg"><img src="./assets/history.svg" alt="105 contributions over 25 active days in the last 365 days through 2026-12-14. Current streak 2 days. Longest streak 6 days." width="100%"></picture></a></p>
 
 <p align="center"><a href="https://github.com/Khush-Ojha/Khush-Ojha/blob/main/scripts/README.md#how-the-circuit-works"><picture><source media="(max-width: 760px)" srcset="./assets/behind-phone.svg"><img src="./assets/behind.svg" alt="Behind the circuit · How it works" width="100%"></picture></a></p>
