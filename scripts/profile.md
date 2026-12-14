@@ -2,7 +2,7 @@
 
 ## Role
 
-Go Backend Developer
+Backend & Full-Stack Developer
 
 ## Introduction
 
