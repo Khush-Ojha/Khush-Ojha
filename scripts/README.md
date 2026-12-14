@@ -13,6 +13,7 @@ The generator rewrites `README.md` and the artwork in `assets/`. Edit the source
 | --- | --- |
 | `build.cjs` | Section order, accessibility text, links and phone images |
 | `panels.cjs`, `driver-lettering.cjs` | Profile layout, role lettering, cards and activity graph |
+| `profile.md` | Editable role, introduction and skill groups |
 | `contacts.md` | Résumé, email and portfolio destinations |
 | `illustrations.cjs` | Motorsport illustrations on the project cards |
 | `circuit.cjs`, `lights.cjs`, `car.cjs` | Moon circuit, moving stars and car drawings |
@@ -25,6 +26,26 @@ The generator rewrites `README.md` and the artwork in `assets/`. Edit the source
 [Refresh profile](../.github/workflows/refresh-profile.yml) runs on a six-hour schedule, on changes to the workflow, scripts or tests on main, and on manual dispatch. It uses the workflow token to run `node scripts/build.cjs --refresh`. The workflow tests the result and pushes only changed generated files. A failed fetch or test leaves the last published version intact.
 
 - The circuit shows the five largest languages by bytes. Percentages use all languages in original, public, unarchived repositories, excluding the profile repo.
-- Project cards follow the first four eligible pins. Recently pushed projects fill empty slots. The latest push uses the same eligibility rules. The public repo count includes all public repos.
-- The graphs cover 30 and 365 UTC days through the refresh date. Streaks count consecutive days with contributions. The current streak ends on the refresh date.
-- Bio, portrait and X link come from the public profile. The job title and drawings are part of the design.
+- Project cards follow the first four eligible pins. For the original five pins only, the display moves Load Balancer to second. Changing the pin list or order restores GitHub order. Recently pushed projects fill empty slots. The latest push uses the same eligibility rules. The public repo count includes all public repos.
+- Race History covers 365 UTC days through the refresh date. Streaks count consecutive days with contributions. The current streak ends on the refresh date.
+- The portrait and X link come from GitHub. Clear the introduction in [profile.md](profile.md) to use the GitHub bio. Alternative roles use native type. Each skills line uses `- Group | First skill, Second skill`. Edit the lines as your stack changes.
+- The four contact images stay in place. Blank destinations stay unlinked.
+
+## How the circuit works
+
+```mermaid
+flowchart LR
+  A[Public GitHub data] --> B[Language bytes and pins]
+  B --> C[Five cars and four builds]
+  C --> D[Desktop and phone SVGs]
+  D --> E[README pictures]
+  A --> F[Daily contributions]
+  F --> G[365-day contribution grid]
+  G --> E
+```
+
+[The circuit](circuit.cjs) uses three matching 120° sectors. Cubic curves join the samples into one closed lap. The renderer estimates curvature to slow each car before bends, then samples travel time to place the cars. The rear light brightens during deceleration.
+
+The camera drifts over 40 seconds while each car takes 20 seconds per lap. Perspective projection turns the 3D points into SVG paths. The far rail and cars draw first, then the moon, then the front crossing. One continuous base rail keeps the joins smooth as the camera turns.
+
+[The moon](moon.cjs) cycles through 640 views in 80 seconds. The phone atlas uses 64-pixel frames and the desktop atlas uses 112-pixel frames. Phone labels stay below the circuit. The README uses `picture` sources for both sizes and for still versions of the circuit when reduced motion is preferred.

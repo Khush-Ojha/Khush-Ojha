@@ -1,14 +1,15 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path');
 const load=name=>fs.readFileSync(path.join(__dirname,'art',name),'base64');
-const still=load('moon.png'),atlas=load('moon-spin.jpg');
+const still=load('moon.png'),desktop=load('moon-spin.jpg'),mobile=load('moon-phone.jpg');
 // 640 views of a rotating surface under a stationary sun. Step by exactly
 // one cell at a time so the edges of neighboring views never slide past.
 const columns=32,rows=20,frames=columns*rows,rotation=80;
 function position(index,size){
   return [-size*(index%columns),-size*Math.floor(index/columns)].join(' ');
 }
-function moon(radius,live){
+function moon(radius,live,phone=false){
+  const atlas=phone?mobile:desktop;
   const size=2*radius;
   const base=`<circle r="${radius-.6}" fill="#04070c"/>`;
   if(!live)return base+`

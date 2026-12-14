@@ -29,15 +29,15 @@ test('pins stay in order and language shares use all eligible bytes',()=>{
     [['Go','30.0%'],['C','20.0%'],['D','20.0%'],['E','15.0%'],['F','10.0%']]);
 });
 
-test('365-day and 30-day windows include the final UTC day and leap day',()=>{
+test('365-day window includes the final UTC day and leap day',()=>{
   const a=calendar(today,{
     '2023-03-02':100,'2023-03-03':2,'2024-01-31':1,'2024-02-01':2,'2024-02-02':3,
     '2024-02-29':4,'2024-03-01':5,'2024-03-02':100
   });
   assert.equal(a.days.length,365);
   assert.equal(a.days[0].date,'2023-03-03');
-  assert.equal(a.recent[0].date,'2024-02-01');
-  assert.deepEqual([a.total,a.active,a.last30,a.streak,a.longest],[17,6,14,2,3]);
+  assert.equal(a.days.at(-2).date,'2024-02-29');
+  assert.deepEqual([a.total,a.active,a.streak,a.longest],[17,6,2,3]);
   assert.equal(calendar(today,{}).longest,0);
   assert.throws(()=>calendar(today,{[today]:-1}),/Invalid/);
 });
@@ -89,7 +89,7 @@ test('refresh loads every page, skips the profile and only authenticates the API
   assert.deepEqual(result.profile.contributions,{[today]:2});
   assert.deepEqual(result.profile.socials,['https://x.com/driver']);
   assert.deepEqual(result.avatar,avatar);
-  const output=assemble(result.profile,result.avatar);
+  const output=assemble(result.profile,result.avatar,{intro:'',role:'',skills:[]});
   assert.match(output['assets/driver.svg'],/Build &amp; learn/);
   assert.match(output['assets/project-1.svg'],/A &lt; B &amp; C/);
   assert.ok(!output['assets/project-3.svg']);
@@ -198,7 +198,12 @@ test('large input cannot add extra vehicles or change the frame',()=>{
       return k*drift(tick).k*(Math.max(...values)-Math.min(...values));
     };
     assert.ok(span('x')<.47*w);
-    assert.ok(span('y')<.49*h);
+    // The cropped frame keeps the original track size and ample label clearance.
+    assert.ok(span('y')<272);
+    for(const p of points){
+      const y=dimensions(false).y+drift(tick).y+k*drift(tick).k*p.y;
+      assert.ok(y>118&&h-y>128);
+    }
   }
 });
 test('moon rotation covers the sphere once, stays between the rails and respects reduced motion',()=>{
@@ -215,7 +220,7 @@ test('moon rotation covers the sphere once, stays between the rails and respects
   for(const phone of [false,true]){
     const live=hero(phone,0,true);
     const still=hero(phone,0,false);
-    const index=live.indexOf(sprite);
+    const index=live.indexOf(moon(radius,true,phone));
     assert.ok(index>0&&live.indexOf('href="#far"')<index&&live.indexOf('href="#near"')>index);
     assert.ok(still.includes(moon(radius,false)));
     assert.doesNotMatch(still,/<animate|id="moonEdge"/);
@@ -241,6 +246,7 @@ test('saved data reproduces all linked images, including phone variants',()=>{
   const images=[...md.matchAll(/(?:src|srcset)="\.\/(assets\/[^"]+)"/g)].map(m=>m[1]);
   assert.deepEqual(images.sort(),Object.keys(files).filter(f=>f.startsWith('assets/')).sort());
   assert.doesNotMatch(md,/href="(?!(?:https:\/\/|mailto:))/);
+  assert.doesNotMatch(md,/history(?:-phone)?-still\.svg|last 30 days/);
   assert.match(files['assets/circuit.svg'],/<animateTransform\b/);
   for(const [file,svg] of Object.entries(files)){
     const actual=fs.readFileSync(path.resolve(__dirname,'..',file),'utf8').replace(/\r\n/g,'\n');
@@ -252,4 +258,38 @@ test('saved data reproduces all linked images, including phone variants',()=>{
       assert.ok(!/\b(NaN|Infinity)\b/.test(markup),file+' contains invalid coordinates');
     }
   }
+});
+test('editable skills, annual race history and pin changes',()=>{
+  const {parseProfile}=require('../scripts/profile.cjs');
+  const data=parseProfile('## Role\nDeveloper\n## Engine specifications\n- Tools | Git, Docker');
+  assert.deepEqual(data.skills,[{name:'Tools',items:['Git','Docker']}]);
+  assert.equal(data.intro,'');
+  assert.throws(()=>parseProfile('## Engine specifications\n- no separator'));
+  const pinned=profile.pinned.slice().reverse();
+  const panels=createPanels({...profile,pinned},portrait(avatar),sky);
+  assert.deepEqual(panels.featured,summary({...profile,pinned}).featured);
+  for(const phone of [true,false]){
+    const history=panels.history(phone);
+    assert.match(history,/RACE HISTORY/);
+    assert.equal((history.match(/<title>/g)||[]).length,365);
+    assert.doesNotMatch(history,/TELEMETRY|<animate|30 days/);
+    assert.ok(history.includes(panels.activity.total+' contributions'));
+    assert.match(panels.specs(phone),/ENGINE SPECIFICATIONS/);
+  }
+  assert.ok(Buffer.byteLength(panels.hero(true))<Buffer.byteLength(panels.hero(false)));
+});
+test('custom roles and long project names stay readable without changing the project URL',()=>{
+  const project={...profile.repositories[0],name:'Example-'+'x'.repeat(72),description:'Detailed notes '.repeat(17)};
+  const source={...profile,pinned:[project.name],repositories:[project]};
+  const data={role:'Cloud & API Engineer',intro:'Ship <small> changes.',skills:[{name:'Tools',items:['Git','Docker']}]};
+  const output=assemble(source,avatar,data);
+  for(const suffix of ['','-phone']){
+    const driver=output['assets/driver'+suffix+'.svg'];
+    assert.match(driver,/<text[^>]*>Cloud &amp; API/);
+    assert.match(driver,/Ship &lt;small&gt; changes/);
+  }
+  assert.ok(output['README.md'].includes('/'+project.name+'"'));
+  const visible=output['assets/project-1.svg'].match(/<text[^>]*>[^<]+/g);
+  assert.ok(visible.some(row=>row.endsWith('…')));
+  assert.ok(visible.length<=5);
 });

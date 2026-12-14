@@ -20,8 +20,7 @@ function calendar(through,counts) {
     if(day.count){active++;streak++;}else{streak=0;}
     longest=Math.max(longest,streak);
   }
-  const recent=days.slice(-30);
-  return {days,streak,longest,total,active,recent,last30:recent.reduce((sum,c)=>sum+c.count,0)};
+  return {days,streak,longest,total,active};
 }
 function summary(data){
   const projects=data.repositories.filter(r=>includesProject(r,data.login))

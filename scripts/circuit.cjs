@@ -131,7 +131,9 @@ function pose(t,i,languages,phone=false,project=camera(t)){
   const from=scale*(15+17*Math.abs(ux*Math.cos(angle*tau/360)+uy*Math.sin(angle*tau/360))**3);
   const to=distance-Math.min((width*.5+6)/Math.abs(ux),14/Math.abs(uy));
   const thread=`M${n(from*ux)} ${n(from*uy)}L${n(Math.max(to,from)*ux)} ${n(Math.max(to,from)*uy)}`;
-  return {...p,angle,scale,front,clearance,radial,ly,lx,width,phase,atTime,thread};
+  const sample=Math.floor(atTime*density);
+  const braking=cap((speed[wrap(sample-24,N)]-speed[wrap(sample+24,N)])/18);
+  return {...p,braking,angle,scale,front,clearance,radial,ly,lx,width,phase,atTime,thread};
 }
 const cycle=(steps,cb)=>Array.from({length:steps+1},(_,i)=>cb(i*period/steps));
 function anim(attr,data,mode='linear',type=''){
@@ -145,7 +147,7 @@ function group(type,p,states,f,children){
 function alpha(p,states,f,children,mode='linear'){
   return `<g opacity="${f(p)}">${anim('opacity',states&&states.map(f),mode)}${children}</g>`;
 }
-const defs=`<radialGradient id="rimLight">
+const defs=`<linearGradient id="wake"><stop stop-color="#abc7ed" stop-opacity="0"/><stop offset="1" stop-color="#daeaff" stop-opacity=".72"/></linearGradient><radialGradient id="rimLight">
   <stop stop-color="#cde5ff" stop-opacity=".4"/><stop offset=".55" stop-color="#b7d9ff" stop-opacity=".15"/><stop offset="1" stop-color="#91b6e0" stop-opacity="0"/>
   </radialGradient>
   <radialGradient id="light"><stop stop-color="#fff"/><stop offset=".24" stop-color="#e2f2ff" stop-opacity=".55"/><stop offset="1" stop-color="#c0e3ff" stop-opacity="0"/></radialGradient>
@@ -169,10 +171,11 @@ function machine(i,info,phone,p,frames){
     }
   }
   const type=`<g stroke="#010309" stroke-width="4.8" stroke-linejoin="round" paint-order="stroke" font-size="14" font-family="Consolas,'Liberation Mono',monospace" text-anchor="middle">
-  <text y="5" font-weight="bold" fill="#f0f4f9">${xml(labelFor(info.name))}<tspan dx="7" fill="#bccce0" font-weight="normal">${xml(info.pct)}</tspan></text></g>`;
+  <text y="5" font-weight="bold" fill="#f0f4f9">${xml(labelFor(info.name))}<tspan dx="7" fill="#d1e1f7" font-weight="normal">${xml(info.pct)}</tspan></text></g>`;
   const leader=`<path d="${p.thread}" stroke="#abbccc" stroke-width=".87" opacity=".7">${anim('d',frames&&frames.map(f=>f.thread))}</path>`;
   const label=phone?'':alpha(p,frames,u=>n(u.clearance),leader+group('translate',p,frames,u=>n(u.lx-u.x)+' '+n(u.ly-u.y),type));
-  const body=`<ellipse rx="36" ry="16" fill="#020307" opacity=".65"/>${car(i)}
+  const brake=alpha(p,frames,u=>n(.17+.76*u.braking),`<circle cx="-29" r="13" fill="url(#light)"/>`);
+  const body=`<path d="M-61 -6L-25 -8V-6ZM-61 6L-25 8V6Z" fill="url(#wake)"/><ellipse rx="36" ry="16" fill="#020307" opacity=".65"/>${car(i)}${brake}
     <circle cx="-30" r="7" fill="url(#light)"/><circle cx="-30" r="1.6" fill="#fff"/>`;
   return {
     body:group('translate',p,frames,point,group('rotate',p,frames,u=>n(u.angle),
@@ -196,7 +199,7 @@ function scene(ranked,phone,t=0,live=false){
     return {p,frames,markup:`<g id="car${i}">${artwork.body}</g>`,label:artwork.label};
   });
   const layer=front=>cars.map(({p,frames},i)=>alpha(p,frames,u=>front?u.front:1-u.front,`<use xlink:href="#car${i}"/>`,'discrete')).join('');
-  const sphere=moon(radius,live);
+  const sphere=moon(radius,live,phone);
   const content=`<defs>${defs}${paths}${cars.map(c=>c.markup).join('')}
     <radialGradient id="depth"><stop offset=".49" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
     <mask id="crossing" maskUnits="userSpaceOnUse" x="-145" y="-145" width="290" height="290">
