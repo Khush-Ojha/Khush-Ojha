@@ -30,11 +30,11 @@ function assemble(profile,avatar,settings){
       files[key+'.svg']=motion?illuminate(id,phone,svg):svg;
       if(motion)files[key+'-still.svg']=render(phone,false);
     }
-    // The title is drawn in the SVG. Invalidate the cached graphic whenever
+    // Invalidate the cached graphic whenever
     // its content changes, without forcing a reload on activity-only refreshes.
     function url(suffix){
       const file=`assets/${id}${suffix}.svg`;
-      if(!['driver','resume','email','portfolio','linkedin','x','pit','highlights','collaboration'].includes(id)&&!id.startsWith('highlight-'))return './'+file;
+      if(!['circuit','driver','resume','email','portfolio','linkedin','x','pit','highlights','collaboration'].includes(id)&&!id.startsWith('highlight-'))return './'+file;
       const version=createHash('sha256').update(files[file].replace(/[ \t]+$/gm,'')).digest('hex').slice(0,12);
       return './'+file+'?v='+version;
     }

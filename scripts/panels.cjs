@@ -25,7 +25,7 @@ const {languages,featured,activity,latest:recent}=summary(profile);
 const latest=profile.repositories.find(r=>profile.work?.current?.repo===profile.login+'/'+r.name)||recent;
 const links=readLinks(profile);
 const sans="'Segoe UI',Arial,sans-serif", mono="Consolas,'Liberation Mono',monospace";
-const ink='#edf1f6',ice='#b6cee7',soft='#c1c9d3',muted='#98a9bf';
+const ink='#edf1f6',ice='#b6cee7',soft='#cbd3df',muted='#adbed1';
 const {role:defaultRole,roleMark}=require('./driver-lettering.cjs');
 const role=settings.role||defaultRole;
 const intro=settings.intro||profile.bio;
@@ -60,8 +60,8 @@ function checker(x,y){
 function heading(x,y,w,name,tail=''){
   const right=w-x;
   const small=w===420;
-  const title=small?say(x+30,y,name,14,ice,`font-family="${mono}" font-weight="bold" letter-spacing="1.15"`):tag(x+30,y,name);
-  return ticks(x,y)+title+ruler(x+50+name.length*(small?9.8:8.7),y-4.5,right-(tail?94:0))+
+  const title=small?say(x+30,y,name,15,ice,`font-family="${mono}" font-weight="bold" letter-spacing="1.15"`):tag(x+30,y,name);
+  return ticks(x,y)+title+ruler(x+50+name.length*(small?10.3:8.7),y-4.5,right-(tail?94:0))+
     (tail?detail(right,y,tail,small?14:12,ice,'text-anchor="end"'):'');
 }
 const describe=rows=>'Top languages in my public projects by code size. '+rows.map(l=>l.name+' '+l.pct).join(', ')+'.';
@@ -70,7 +70,7 @@ const focus=profile.work?.current?'In development':'Pit Wall';
 const heroTitle=describe(languages)+(active?' The glowing car shows '+active.name+', the primary language of the '+focus+' project.':'')+' Browse repositories.';
 const orbit=require('./circuit.cjs');
 function dimensions(phone){
-  return phone?{w:420,h:303,x:210,y:135,k:.53}:{w:1000,h:532,x:510,y:283,k:1};
+  return phone?{w:420,h:300,x:222,y:165,k:.47}:{w:1000,h:532,x:510,y:283,k:1};
 }
 function hero(phone=false,t=0,animate=true,part='all',ranked=languages) {
   const grid=ranked.slice(0,orbit.capacity);
@@ -79,14 +79,7 @@ function hero(phone=false,t=0,animate=true,part='all',ranked=languages) {
   const featuredLanguage=grid.find(l=>l.name===active?.name);
   const key=featuredLanguage?`<g transform="translate(${w-(phone?24:34)} ${phone?26:36})">
     <circle cx="-3" cy="-4" r="10" fill="url(#spark)"/><circle cx="-3" cy="-4" r="2.5" fill="#b2e5ff"/>
-    ${detail(-16,0,(profile.work?.current?'Active':'Pit Wall')+' · '+orbit.labelFor(featuredLanguage.name),phone?13.5:14,ice,'text-anchor="end"')}</g>`:'';
-  const bottom=phone?grid.map((l,i)=>{
-    const slot=(w-12)/grid.length,xx=6+(i+.5)*slot;
-    const name=orbit.labelFor(l.name);
-    const fit=name.length*9>slot-7?` textLength="${slot-7}" lengthAdjust="spacingAndGlyphs"`:'';
-    return say(xx,h-39,name,16,l===featuredLanguage?'#a9ddff':ink,'text-anchor="middle" font-weight="600"'+fit)+
-      detail(xx,h-17,l.pct,16.5,ice,'text-anchor="middle"');
-  }).join(''):'';
+    ${detail(-16,0,(profile.work?.current?'Active':'Pit Wall')+' · '+orbit.labelFor(featuredLanguage.name),phone?14.5:14,ice,'text-anchor="end"')}</g>`:'';
   return svg(w,h,describe(grid),`
     <defs>
       <linearGradient id="fadeOut" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000"/></linearGradient>
@@ -94,15 +87,15 @@ function hero(phone=false,t=0,animate=true,part='all',ranked=languages) {
       <linearGradient id="beam"><stop stop-color="#e2eeff" stop-opacity="0"/><stop offset=".72" stop-color="#e2eeff" stop-opacity=".38"/><stop offset="1" stop-color="white" stop-opacity=".96"/></linearGradient>
     </defs>
     ${part==='motion'?'':`<rect width="${w}" height="${h}" fill="#000"/>
-    <g transform="translate(0 ${phone?0:-29}) scale(${w/1000})">
+    <g transform="translate(0 ${phone?38:-29}) scale(${w/1000})">
       <image width="1000" height="590" xlink:href="data:image/png;base64,${sky}"/>
     </g>
-    <rect y="${phone?196:h-91}" width="${w}" height="${phone?53:92}" fill="url(#fadeOut)"/>
-    ${dust(w,phone?246:h,719,animate)}`}
-    ${part==='sky'?'':`<g transform="translate(0 ${phone?0:-29}) scale(${w/1000})">${lights}</g>
+    <rect y="${phone?230:h-91}" width="${w}" height="${phone?55:92}" fill="url(#fadeOut)"/>
+    ${dust(w,h,719,animate)}`}
+    ${part==='sky'?'':`<g transform="translate(0 ${phone?38:-29}) scale(${w/1000})">${lights}</g>
     <g transform="translate(${x} ${y}) scale(${k})">${orbit.scene(grid,phone,t,animate,featuredLanguage?.name)}</g>`}
-    ${part==='motion'?'':(phone?detail(24,26,'CODE BY LANGUAGE',14,ice,'font-weight="bold" letter-spacing="1"'):tag(34,36,'PUBLIC CODE BY LANGUAGE'))+key}
-    ${bottom}`,0,'scene');
+    ${part==='motion'?'':(phone?detail(24,26,'CODE BY LANGUAGE',15,ice,'font-weight="bold" letter-spacing="1"'):tag(34,36,'PUBLIC CODE BY LANGUAGE'))+key}
+    `,0,'scene');
 }
 function lines(str,width,max=3){
   const parts=[''];
@@ -164,7 +157,7 @@ function bio(phone){
     const left=stacked?x:w-x-reserve+22;
     const top=stacked?status+23*(i+1):33;
     const pin=i?'':`<g transform="translate(${left+4} ${top-5})" fill="none" stroke="#9ed2f0" stroke-width="1.25"><path d="M0 6Q-5 1 -5 -2A5 5 0 0 1 5 -2Q5 1 0 6Z"/><circle cy="-2" r="1.7"/></g>`;
-    return pin+detail(left+18,top,line,phone?15:14,ice);
+    return pin+detail(left+18,top,line,phone?16:14,ice);
   }).join('');
   const title=role===defaultRole?
     `<g transform="translate(${x+4} ${phone?47:54}) skewX(-10) translate(${-x} ${phone?-47:-54})">${roleMark(x,phone).replaceAll('stroke-width="3.5"','stroke-width="4.25"')}</g>`:lines(role,phone?19:35,2).map((row,i)=>
@@ -177,7 +170,7 @@ function bio(phone){
     ${body.map((s,i)=>say(x,y+i*23,s,18,soft)).join('')}
     <circle cx="${x+4}" cy="${status-4.5}" r="10" fill="url(#mist)" opacity=".8"/>
     <circle cx="${x+4}" cy="${status-4.5}" r="3.1" fill="#8ddaff"/>
-    ${detail(x+18,status,phone?'Open to internships & full-time roles':availability,phone?15:14,ice)}
+    ${detail(x+18,status,phone?'Open to internships & full-time roles':availability,phone?16:14,ice)}
     ${avatarMark(phone?352:717,phone?82:99,phone?29:49)}
   `,0,'top');
 }
@@ -253,10 +246,10 @@ function card(repo,i,phone,live){
         <path d="M-121 0h242M0 -64V64" stroke-dasharray="12 4 2 4"/>
         <path d="M-101 -45v-7h7m188 0h7v7m0 90v7h-7m-188 0h-7v-7"/>
         </g>
-        <g transform="scale(${scale}) translate(${-anchor[0]} ${-anchor[1]})" opacity="${phone?.78:.92}">${illustration(i,live)}</g>
+        <g transform="scale(${scale}) translate(${-anchor[0]} ${-anchor[1]})" opacity="${phone?.88:.92}">${illustration(i,live)}</g>
       </g>
     </g>
-    ${detail(left,phone?28:30,caption,12.5,'#99d5f5','font-weight="bold" letter-spacing="1.25"')}
+    ${detail(left,phone?28:30,caption,phone?14:13,'#99d5f5','font-weight="bold" letter-spacing="1.25"')}
     ${say(left-1,phone?61:62,name,name.length>18?19:24,ink,'font-weight="700" letter-spacing="-.65"')}
     ${rows.map((row,j)=>say(left,(phone?91:93)+j*(phone?23:21),row,phone?17:15.5,soft)).join('')}
     <circle cx="${w-x-5}" cy="23" r="11" fill="#000"/>
@@ -290,14 +283,14 @@ function history(phone){
     const col=Math.floor((i+start)/7),left=x+col*dx,y=70+((start+i)%7)*dy;
     if(date.endsWith('-01')&&col-prev>=(phone?7:4)&&col<cols-(phone?4:2)){
       const month=new Date(date).toLocaleDateString('en-US',{month:'short',timeZone:'UTC'});
-      months+=detail(left.toFixed(1),58,month,phone?12:11.5,'#a0b0c3');
+      months+=detail(left.toFixed(1),58,month,phone?13.5:12.5,'#b1c3d8');
       prev=col;
     }
     const color=colors[count===0?0:count===1?1:count<4?2:count<7?3:4];
     return `<rect x="${left.toFixed(2)}" y="${y.toFixed(2)}" width="${side.toFixed(2)}" height="${(dy*.74).toFixed(2)}" rx="${phone?.9:2}" fill="${color}"><title>${date} · ${count}</title></rect>`;
   }).join('');
   const facts=total+' contributions over '+active+' active days';
-  const text=detail(x,h-11,facts,phone?13:13.5,soft);
+  const text=detail(x,h-11,facts,phone?14.5:14,soft);
   return svg(w,h,facts,heading(x,32,w,'RACE HISTORY','365 DAYS')+months+heat+text,71);
 }
 const additions=require('./pit.cjs').panels(profile,latest,{featured,

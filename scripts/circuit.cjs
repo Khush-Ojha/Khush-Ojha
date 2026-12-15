@@ -82,7 +82,16 @@ function labelFor(name){
 }
 // Direct labels to open space outside the adjacent bend.
 const guide=[[0,24,-50],[4,91,-21],[6,68,-43],[8,0,-50],[9,-9,-48],[10,-96,2],[11,-21,50],[13,-17,58],[15,3,49],[17,8,51],[18,-40,52],[20,-98,4],[24,-66,-42],[27,-30,-46],[29,-45,-49],[31,98,12],[34,97,12],[37,102,4],[40,81,39],[43,26,51],[46,20,52],[48,2,55],[50,-88,-36],[54,-88,-36],[57,-58,-42],[60,24,-50]];
-function target(i){
+// On phones the two-line label moves around the outside of its bend.
+// Turns between label lanes happen at the three lunar crossings.
+const mobileGuide=[
+  [0,40,-72],[3,130,-55],[6,139,-67],[9,126,-76],
+  [11,-36,82],[14,-56,81],[17,-40,84],[19,-108,68],[20,-119,13],[21,-119,-14],
+  [23,-97,-68],[27,-64,-68],[29,-85,-68],[31,145,10],[34,139,2],
+  [37,119,-9],[39,119,39],[41,61,79],[45,44,80],[48,32,86],
+  [50,-64,-135],[53,-86,-126],[56,-95,-89],[59,0,-72],[60,40,-72]
+];
+function target(i,guide){
   const b=guide.findIndex(v=>v[0]>i);
   const a=guide[b-1],c=guide[b];
   return mix(a,c,smooth((i-a[0])/(c[0]-a[0])));
@@ -117,22 +126,26 @@ function pose(t,i,languages,phone=false,project=camera(t)){
   const front=side?1:0;
   const name=labelFor(languages[i].name);
   const label=name+' '+languages[i].pct;
-  const width=label.length*8.5;
+  const width=phone?Math.max(84,name.length*16):label.length*8.5;
   // Only fade at the crossing. The west exit needs a little more room
   // because its label can otherwise meet the car on the outer bend.
   const west=smooth(2-Math.abs(atTime-51));
   const clearance=smooth((radial-radius-(front?6:-8+16*west))/20);
-  let [,dx,dy]=target(atTime);
-  const room=s=>Math.hypot(Math.max(0,Math.abs(dx)*s-width/2),Math.max(0,Math.abs(dy)*s-8));
+  let [,dx,dy]=target(atTime,phone?mobileGuide:guide);
+  const room=s=>Math.hypot(Math.max(0,Math.abs(dx)*s-width/2),Math.max(0,Math.abs(dy)*s-(phone?32:8)));
   if(room(1)<31*scale+6){
     let low=1,high=2;
     for(let k=0;k<11;k++){const mid=(low+high)/2;if(room(mid)<31*scale+6)low=mid;else high=mid}
     dx*=high;dy*=high;
   }
+  if(phone){
+    dx=Math.max(-360,Math.min(309,p.x+dx))-p.x;
+    dy=Math.max(-224,Math.min(201,p.y+dy))-p.y;
+  }
   const ly=p.y+dy, lx=p.x+dx;
   const distance=Math.hypot(dx,dy), ux=dx/distance,uy=dy/distance;
   const from=scale*(15+17*Math.abs(ux*Math.cos(angle*tau/360)+uy*Math.sin(angle*tau/360))**3);
-  const to=distance-Math.min((width*.5+6)/Math.abs(ux),14/Math.abs(uy));
+  const to=distance-Math.min((width*.5+6)/Math.abs(ux),(phone?37:14)/Math.abs(uy));
   const thread=`M${n(from*ux)} ${n(from*uy)}L${n(Math.max(to,from)*ux)} ${n(Math.max(to,from)*uy)}`;
   // The timing model is speed-capped on this course. Cue the lights on the
   // approach to each outer apex without changing positions or lap timing.
@@ -160,15 +173,20 @@ function compact(data,tolerance){
     else {split(a,at);split(at,b)}
   }
   split(0,last);
-  return {values:keys.map(i=>data[i]).join(';'),times:keys.map(i=>+(i/last).toFixed(6)).join(';')};
+  return {keys,values:keys.map(i=>data[i]).join(';'),times:keys.map(i=>+(i/last).toFixed(6)).join(';')};
 }
-function anim(attr,data,mode='linear',type=''){
+function anim(attr,data,mode='linear',type='',limit){
   if(!data)return '';
   const node=type?'animateTransform':'animate';
   let values=data.join(';'),timing='';
-  // Preserve the original rails, camera and discrete layer switches exactly.
-  if(mode==='linear'&&data.length>300){
-    const tolerance=attr==='opacity'?.012:type==='scale'?.0009:type==='rotate'?.12:.085;
+  // Discrete visibility changes retain their exact switch times. For paths,
+  // bound error on every control point, including the ends of each sector.
+  if(mode==='discrete'){
+    const keys=data.map((_,i)=>i).filter(i=>!i||i===data.length-1||data[i]!==data[i-1]);
+    values=keys.map(i=>data[i]).join(';');
+    timing=` keyTimes="${keys.map(i=>+(i/(data.length-1)).toFixed(8)).join(';')}"`;
+  }else if(limit||data.length>300){
+    const tolerance=limit??(attr==='opacity'?.012:type==='scale'?.0015:type==='rotate'?.18:.085);
     const result=compact(data,tolerance);
     if(result.values.length+result.times.length+12<values.length){
       values=result.values;
@@ -177,8 +195,8 @@ function anim(attr,data,mode='linear',type=''){
   }
   return `<${node} attributeName="${attr}"${type?' type="'+type+'"':''} values="${values}"${timing} dur="${period}s" calcMode="${mode}" repeatCount="indefinite"/>`;
 }
-function group(type,p,states,f,children){
-  return `<g transform="${type}(${f(p)})">${anim('transform',states&&states.map(f),'linear',type)}${children}</g>`;
+function group(type,p,states,f,children,limit){
+  return `<g transform="${type}(${f(p)})">${anim('transform',states&&states.map(f),'linear',type,limit)}${children}</g>`;
 }
 function alpha(p,states,f,children,mode='linear'){
   return `<g opacity="${f(p)}">${anim('opacity',states&&states.map(f),mode)}${children}</g>`;
@@ -206,7 +224,7 @@ function ignition(id){
 function rail(id,front,live){
   const use=(width,stroke,opacity,dash='')=>`<use xlink:href="#${id}" fill="none" stroke="${stroke}" opacity="${opacity}" stroke-width="${width}" ${dash}/>`;
   return `<g stroke-linecap="round" stroke-linejoin="round">
-    ${live?'<animate attributeName="opacity" values=".46;.78;1" dur="2.65s" fill="freeze"/>':''}
+    ${live?'<animate attributeName="opacity" values=".68;.88;1" dur="2.65s" fill="freeze"/>':''}
     ${use(7.8,'#05070c',front?.47:.3)}${use(6.2,'#afc5e5',.048)}
     ${use(3.3,'#d7ebff',.13)}${use(1.64,'url(#fiber)',front?.92:.68)}
     ${use(.6,'white',front?.97:.75)}
@@ -249,10 +267,15 @@ function machine(i,info,phone,p,frames,active){
       prev=frame.angle;
     }
   }
-  const type=`<g stroke="#010309" stroke-width="4.8" stroke-linejoin="round" paint-order="stroke" font-size="14" font-family="Consolas,'Liberation Mono',monospace" text-anchor="middle">
-  <text y="5" font-weight="bold" fill="${active?'#a9ddff':'#f0f4f9'}">${xml(labelFor(info.name))}<tspan dx="7" fill="#d1e1f7" font-weight="normal">${xml(info.pct)}</tspan></text></g>`;
-  const leader=`<path d="${p.thread}" stroke="#abbccc" stroke-width=".87" opacity=".7">${anim('d',frames&&frames.map(f=>f.thread))}</path>`;
-  const label=phone?'':alpha(p,frames,u=>n(u.clearance),leader+group('translate',p,frames,u=>n(u.lx-u.x)+' '+n(u.ly-u.y),type));
+  const name=labelFor(info.name);
+  const fit=name.length>5?' textLength="'+(name.length*16)+'" lengthAdjust="spacingAndGlyphs"':'';
+  const type=phone?`<g stroke="#000" stroke-width="6" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">
+    <text y="-5" font-size="32" font-weight="bold" fill="${active?'#a9ddff':'#f4f8ff'}"${fit}>${xml(name)}</text>
+    <text y="26" font-family="Consolas,'Liberation Mono',monospace" font-size="28" fill="#c0d8f1">${xml(info.pct)}</text>
+  </g>`:`<g stroke="#010309" stroke-width="4.8" stroke-linejoin="round" paint-order="stroke" font-size="14" font-family="Consolas,'Liberation Mono',monospace" text-anchor="middle">
+  <text y="5" font-weight="bold" fill="${active?'#a9ddff':'#f0f4f9'}">${xml(name)}<tspan dx="7" fill="#d1e1f7" font-weight="normal">${xml(info.pct)}</tspan></text></g>`;
+  const leader=`<path d="${p.thread}" stroke="#abbccc" stroke-width="${phone?1.8:.87}" opacity=".7">${anim('d',frames&&frames.map(f=>f.thread),'linear','',phone?.52:.3)}</path>`;
+  const label=alpha(p,frames,u=>n(u.clearance),leader+group('translate',p,frames,u=>n(u.lx-u.x)+' '+n(u.ly-u.y),type,phone?.35:.18));
   // Trace a short segment of the preceding racing line in rear-wing space.
   const wakePath=u=>{
     const past=camera(u.time)(surface(indexAt(u.phase-.031)));
@@ -260,7 +283,7 @@ function machine(i,info,phone,p,frames,active){
     const lateral=(-(past.x-u.x)*Math.sin(a)+(past.y-u.y)*Math.cos(a))/u.scale;
     return 'M0 0Q-32 0 -60 '+n(17*Math.tanh(lateral/22));
   };
-  const filament=`<path id="wake${i}" d="${wakePath(p)}" stroke="url(#slip)" fill="none" stroke-width="1.45">${anim('d',frames&&frames.map(wakePath))}</path>`;
+  const filament=`<path id="wake${i}" d="${wakePath(p)}" stroke="url(#slip)" fill="none" stroke-width="1.45">${anim('d',frames&&frames.map(wakePath),'linear','',.42)}</path>`;
   const trace=group('scale',p,frames,u=>n(u.thrust)+' 1',
     `<defs>${filament}</defs><use xlink:href="#wake${i}" y="-7.6"/><use xlink:href="#wake${i}" y="7.6"/>`);
   const brake=alpha(p,frames,u=>n(u.braking),`<ellipse cx="-29" rx="22" ry="18" fill="url(#iceHalo)"/>
@@ -273,16 +296,20 @@ function machine(i,info,phone,p,frames,active){
   return {
     body:group('translate',p,frames,point,group('rotate',p,frames,u=>n(u.angle),
       group('scale',p,frames,u=>+u.scale.toFixed(4),body))),
-    label:phone?'':group('translate',p,frames,point,label)
+    label:`<g id="label${i}">${group('translate',p,frames,point,label,phone?.32:.16)}</g>`
   };
 }
 function scene(ranked,phone,t=0,live=false,activeLanguage){
   const languages=ranked.slice(0,start.length);
   const project=camera(t),d=drift(t);
   const cameras=live?cycle(78,camera):null, drifts=live?cycle(78,drift):null;
+  // Both rails share identical camera keys so their common arc never separates.
+  const railKeys=live?compact(cameras.map(c=>pathAt(c,false)),phone?.4:.18):null;
   const paths=['far','near'].map((id,i)=>{
     const f=c=>pathAt(c,!!i);
-    return `<path id="${id}" d="${f(project)}">${anim('d',cameras&&cameras.map(f))}</path>`;
+    const frames=live&&(i?railKeys.keys.map(k=>f(cameras[k])).join(';'):railKeys.values);
+    const motion=live?`<animate attributeName="d" values="${frames}" keyTimes="${railKeys.times}" dur="${period}s" calcMode="linear" repeatCount="indefinite"/>`:'';
+    return `<path id="${id}" d="${f(project)}">${motion}</path>`;
   }).join('');
   const states=live?cycle(880,z=>({z,project:camera(z)})):null;
   const cars=languages.map((info,i)=>{

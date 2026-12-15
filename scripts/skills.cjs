@@ -31,7 +31,7 @@ function grid(skills,phone,{say,detail,ink,muted}){
     skills.slice(j,j+cols).forEach(({name,items},i)=>{
       const x=(phone?24:28)+i*400;
       body+=`<path d="M${x} ${y+.5}h${width}" stroke="#202b35"/>`+
-        detail(x,y+19,name.toUpperCase(),phone?13:12,muted,'letter-spacing="1.2"');
+        detail(x,y+19,name.toUpperCase(),phone?14:13,muted,'letter-spacing="1.2"');
       let cursor=0,row=0;
       for(const item of items){
         const size=measure(item,font);
