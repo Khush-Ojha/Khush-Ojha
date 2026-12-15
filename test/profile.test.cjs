@@ -234,15 +234,16 @@ test('Email hover shows the address without adding a second contact row',()=>{
     const {xml}=require('../scripts/stats.cjs');
     const address=decodeURIComponent(new URL(email.href).pathname);
     assert.ok(md.includes('<a href="'+xml(email.href)+'" title="'+xml(address)+'"><picture>'));
-    assert.equal((md.match(/width="25%"/g)||[]).length,4);
+    assert.ok(md.includes('href="https://www.linkedin.com/in/khush-ojha/"'));
   }
   const rows=md.split('<br>');
   assert.ok(rows[0].includes('assets/driver.svg'));
   assert.ok(rows[2].includes('assets/circuit.svg'));
   const contacts=rows[1];
-  assert.equal((contacts.match(/width="25%"/g)||[]).length,4);
-  assert.deepEqual([...contacts.matchAll(/<img src="\.\/assets\/(.+?)\.svg"/g)].map(m=>m[1]),
-    ['resume','email','portfolio','x']);
+  const widths=[...contacts.matchAll(/width="(\d+)%"/g)].map(m=>Number(m[1]));
+  assert.equal(widths.reduce((a,b)=>a+b,0),100);
+  assert.deepEqual([...contacts.matchAll(/<img src="\.\/assets\/([\w-]+)\.svg/g)].map(m=>m[1]),
+    ['resume','email','portfolio','linkedin','x']);
   assert.doesNotMatch(md,/mail\.google\.com|<code>/);
   assert.doesNotMatch(contacts,/<details>/);
 });
@@ -253,8 +254,8 @@ test('X handles retain side padding on phone and desktop',()=>{
       const svg=files[phone?'assets/x-phone.svg':'assets/x.svg'];
       assert.ok(svg.includes('>@'+handle+'</text>'));
       const width=Number(svg.match(/textLength="([\d.]+)"/)[1]);
-      assert.ok(width>0&&width<=(phone?95:114));
-      if(phone&&handle==='syntax_free')assert.match(svg,/font-size="14.5"/);
+      assert.ok(width>0&&width<=(phone?111:148));
+      if(phone&&handle==='syntax_free')assert.match(svg,/font-size="17"/);
     }
   }
 });

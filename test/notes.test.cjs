@@ -27,7 +27,8 @@ test('notes are separate from the cards and history, with accessible contact tex
   assert.match(md,/<h4>DNS-Resolver · <a href=/);
   assert.match(md,/assets\/featured\.svg[^]*?assets\/project-1\.svg[^]*?assets\/highlights\.svg[^]*?<details>[^]*?assets\/specs\.svg[^]*?assets\/history\.svg/);
   assert.doesNotMatch(md,/\?tab=overview/);
-  assert.match(md,/main\.go#L69-L125/);
+  assert.match(md,/main\.go#L24-L44/);
+  assert.match(md,/evidence\/README\.md#dns-cache/);
   assert.doesNotMatch(md,/Cached DNS replies using each record/);
   const email=md.match(/href="mailto:([^"]+)"/);
   if(email)assert.ok(md.includes('alt="Email '+decodeURIComponent(email[1])+'"'));

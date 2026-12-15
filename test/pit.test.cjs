@@ -21,9 +21,9 @@ test('no stale links or empty headings for missing data',()=>{
   const files=render([repo('Other',{pushedAt:null}),repo('Mini-ORM',{isPrivate:true})]);
   assert.doesNotMatch(files['README.md'],/assets\/(pit|highlight)/);
   const one=render([repo('Mini-ORM'),repo('DNS-Resolver',{isArchived:true})]);
-  assert.ok(one['assets/highlight-1.svg'].includes('InferSchema&lt;T&gt;'));
+  assert.ok(one['assets/highlight-1.svg'].includes('3 Jest tests'));
   assert.ok(!one['assets/highlight-2.svg']);
-  assert.match(one['README.md'],/src\/types\.ts#L7-L21/);
+  assert.match(one['README.md'],/evidence\/README\.md#record-validation/);
 });
 test('project age controls the date and pulse at both UTC thresholds',()=>{
   for(const [age,caption] of [[0,'Latest project push'],[14,'Latest project push'],[15,'Recent work'],[60,'Recent work'],[61,'Project spotlight'],[346,'Project spotlight']]){

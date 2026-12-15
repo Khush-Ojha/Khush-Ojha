@@ -8,6 +8,14 @@ Backend & Full-Stack Developer
 
 Curious about what happens beneath the abstractions.
 
+## Location
+
+India
+
+## Work preferences
+
+Open to remote work
+
 ## Engine specifications
 
 - Languages | Go, TypeScript, Python

@@ -5,3 +5,4 @@ Each plain label holds its place in the profile. To connect it, turn it into a M
 - Résumé
 - [Email](mailto:khushojha04@gmail.com)
 - Portfolio
+- [LinkedIn](https://www.linkedin.com/in/khush-ojha/)

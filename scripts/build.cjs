@@ -7,6 +7,7 @@ const {collect,avatarType}=require('./github.cjs');
 const {createPanels,description,display}=require('./panels.cjs');
 const {illuminate}=require('./motion.cjs');
 const {engineeringNotes}=require('./notes.cjs');
+const {fetchWork}=require('./work.cjs');
 const root=path.join(__dirname,'..');
 const read=p=>fs.readFileSync(path.join(root,p));
 const sky=read('scripts/art/space.png').toString('base64');
@@ -19,7 +20,7 @@ function anchor(url,content){
   return `<a href="${xml(url)}"${title}>${content}</a>`;
 }
 function assemble(profile,avatar,settings){
-  const {links,base,featured,hero,heroTitle,bio,bioTitle,contact,specs,specsTitle,section,card,activity:a,history,pit,highlights,highlightsHeader}=createPanels(profile,portrait(avatar),sky,settings);
+  const {links,base,featured,hero,heroTitle,bio,bioTitle,contact,specs,specsTitle,section,card,activity:a,history,pit,collaboration,highlights,highlightsHeader}=createPanels(profile,portrait(avatar),sky,settings);
   const rows=[],files={};
   function tile(id,alt,render,options={}){
     const {href,width='100%',motion=true,project=false}=options;
@@ -33,7 +34,7 @@ function assemble(profile,avatar,settings){
     // its content changes, without forcing a reload on activity-only refreshes.
     function url(suffix){
       const file=`assets/${id}${suffix}.svg`;
-      if(id!=='driver')return './'+file;
+      if(!['driver','resume','email','portfolio','linkedin','x','pit','highlights','collaboration'].includes(id)&&!id.startsWith('highlight-'))return './'+file;
       const version=createHash('sha256').update(files[file].replace(/[ \t]+$/gm,'')).digest('hex').slice(0,12);
       return './'+file+'?v='+version;
     }
@@ -60,7 +61,7 @@ function assemble(profile,avatar,settings){
   rows.push([tile('driver',bioTitle,bio)]);
   rows.push(links.map(c=>{
     const label=c.name==='X'?'X '+c.handle:c.name==='Email'&&c.href?'Email '+decodeURIComponent(new URL(c.href).pathname):c.name;
-    return tile(c.id,label+(c.href?'':' (not linked yet)'),phone=>contact(c,phone),{width:'25%',href:c.href,motion:false});
+    return tile(c.id,label+(c.href?'':' (not linked yet)'),phone=>contact(c,phone),{width:c.width+'%',href:c.href,motion:false});
   }));
   rows.push([tile('circuit',heroTitle,(phone,live)=>hero(phone,0,live),{href:base+'?tab=repositories'})]);
   if(pit)rows.push([tile('pit',pit.title,pit.draw,{href:pit.href,motion:pit.pulse})]);
@@ -72,10 +73,11 @@ function assemble(profile,avatar,settings){
   });
   for(let i=0;i<projects.length;i+=2)rows.push(projects.slice(i,i+2));
   if(highlights.length){
-    rows.push([tile('highlights','Engineering highlights',highlightsHeader)]);
+    rows.push([tile('highlights','Engineering evidence · Tested on pinned revisions',highlightsHeader)]);
     highlights.forEach(({href,title,draw},i)=>rows.push([tile('highlight-'+(i+1),title,draw,{href})]));
   }
   const split=rows.length,notes=engineeringNotes(profile,featured);
+  if(collaboration)rows.push([tile('collaboration',collaboration.title,collaboration.draw,{href:collaboration.href,motion:false})]);
   rows.push([tile('specs',specsTitle,specs)]);
   const facts=`${count(a.total,'contribution')} over ${count(a.active,'active day')} in the last 365 days through ${profile.through}.`;
   rows.push([tile('history','Race History. '+facts,history)]);
@@ -91,6 +93,7 @@ function saved() {
 }
 async function build(live=false){
   const data=live?await collect('Khush-Ojha',process.env.GITHUB_TOKEN):saved();
+  if(live)data.profile.work=await fetchWork(data.profile);
   const outputs=assemble(data.profile,data.avatar);
   if(live) {
     outputs['data/profile.json']=JSON.stringify(data.profile,null,2)+'\n';
@@ -102,7 +105,7 @@ async function build(live=false){
     fs.writeFileSync(path.join(root,name),content);
   }
   for(const name of fs.readdirSync(path.join(root,'assets'))){
-    if(/^((project-[1-4]|featured|pit|highlights|highlight-[1-3])(-phone|-compact|-medium)?(-still)?|x|linkedin|activity(-small)?|builds(-small)?|driver-small)\.svg$/.test(name)&&!outputs['assets/'+name]){
+    if(/^((project-[1-4]|featured|pit|highlights|highlight-[1-4]|collaboration)(-phone|-compact|-medium)?(-still)?|activity(-small)?|builds(-small)?|driver-small)\.svg$/.test(name)&&!outputs['assets/'+name]){
       fs.unlinkSync(path.join(root,'assets',name));
     }
   }

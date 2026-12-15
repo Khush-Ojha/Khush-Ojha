@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="210" height="55" viewBox="0 0 210 55" role="img" aria-label="Email">
-    <defs><clipPath id="edge"><rect width="210" height="55"/></clipPath><radialGradient id="mist"><stop stop-color="#accdf0" stop-opacity=".47"/><stop offset=".43" stop-color="#92b9e3" stop-opacity=".175"/><stop offset="1" stop-color="#7c9dc3" stop-opacity="0"/></radialGradient>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="160" height="65" viewBox="0 0 160 65" role="img" aria-label="Email">
+    <defs><clipPath id="edge"><rect width="160" height="65"/></clipPath><radialGradient id="mist"><stop stop-color="#accdf0" stop-opacity=".47"/><stop offset=".43" stop-color="#92b9e3" stop-opacity=".175"/><stop offset="1" stop-color="#7c9dc3" stop-opacity="0"/></radialGradient>
   </defs>
-    <g clip-path="url(#edge)" font-family="'Segoe UI',Arial,sans-serif"><rect width="210" height="55" fill="#000"/>
-    <path d="M0 .5H210" stroke="#202934"/>
-    <path d="M1 4h18v12H1ZM1 4l9 7 9-7" transform="translate(61 19) scale(.86)" fill="none" stroke="#b6cee7" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round"/>
-    <text x="87" y="32.5" fill="#edf1f6" font-size="15" font-family="Consolas,'Liberation Mono',monospace" >Email</text>
-    <path d="M139.75 32l9 -9m-8 0h8v8" fill="none" stroke="#b6cee7" stroke-linecap="round" stroke-width="1.4"/></g></svg>
+    <g clip-path="url(#edge)" font-family="'Segoe UI',Arial,sans-serif"><rect width="160" height="65" fill="#000"/>
+    <path d="M0 .5H160" stroke="#202934"/>
+    <path d="M1 4h18v12H1ZM1 4l9 7 9-7" transform="translate(28 22)" fill="none" stroke="#b6cee7" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="60" y="38" fill="#edf1f6" font-size="17" font-family="Consolas,'Liberation Mono',monospace" >Email</text>
+    <path d="M120.44999999999999 37l9 -9m-8 0h8v8" fill="none" stroke="#b6cee7" stroke-linecap="round" stroke-width="1.4"/></g></svg>

@@ -1,21 +1,35 @@
 'use strict';
 const {includesProject}=require('./stats.cjs');
-// Pin line numbers to the revision that demonstrates each claim.
+// Frozen results. Update the reproduction notes and rerun the checks first.
 const examples=[
-  {repo:'DNS-Resolver',label:'Networking',text:'Followed DNS referrals and CNAME aliases.',symbol:'resolve()',
-    source:'4ec55ce5ef533d0367ef6d4e6bc3d88d303185c8/main.go#L69-L125'},
-  {repo:'Load-Balancer',label:'Concurrency',text:'Protected server state with a read/write lock.',symbol:'SetAlive()',
-    source:'7ed1893770a2b18a73bcc4556dca15ea51652193/main.go#L23-L44'},
-  {repo:'Mini-ORM',label:'Type safety',text:'Mapped schema fields to TypeScript types.',symbol:'InferSchema<T>',
-    source:'ef86532d789bc37e9445d1debbe56e18b857c872/src/types.ts#L7-L21'}
+  {repo:'DNS-Resolver',label:'DNS Resolver',text:'Checked missing, fresh and expired answers.',symbol:'3 cache states',source:'dns-cache'},
+  {repo:'Load-Balancer',label:'Load Balancer',text:'Two healthy servers split 3,000 selections.',symbol:'1,500 each',source:'backend-selection'},
+  {repo:'Mini-ORM',label:'Mini ORM',text:'Rejected missing fields and invalid types.',symbol:'3 Jest tests',source:'record-validation'},
+  {repo:'Go-Key-Value',label:'Go Key-Value',text:'Replayed writes and verified the final values.',symbol:'1,000 keys',source:'log-replay'}
 ];
 const end='text-anchor="end"';
 const blue='#99d5f5';
 const rule=(x,y,right)=>`<path d="M${x} ${y}H${right}" stroke="#202b35"/>`;
 const shorten=(s,n)=>s.length>n?s.slice(0,n-1)+'…':s;
-function panels(profile,latest,{base,display,svg,heading,say,tag,detail,arrow,ink,soft,ice,muted}){
+function panels(profile,latest,{featured,base,display,svg,heading,say,tag,detail,arrow,ink,soft,ice,muted}){
+  function workRow(item,active){
+    const label=active?'IN DEVELOPMENT':'OPEN SOURCE';
+    const repo=active?item.repo.split('/')[1]:item.repo;
+    const ref=repo+' #'+item.number;
+    const title=(active?'In development':'Merged contribution')+' · '+ref+' · '+item.title;
+    function draw(phone){
+      const w=phone?420:840,x=phone?24:28,r=w-x,h=phone?84:62;
+      const byline=(active?'Open':'Merged')+' · '+shorten(ref,phone?19:34);
+      return svg(w,h,title,rule(x,.5,r)+tag(x,23,label)+
+        detail(r-22,23,byline,phone?13:14,blue,end)+arrow(r-10,23)+
+        say(x,phone?55:46,shorten(item.title,phone?35:74),phone?16:17,ink,'font-weight="600"')+rule(x,h-1.5,r),0);
+    }
+    return {title,href:item.href,draw,pulse:false};
+  }
+  const collaboration=profile.work?.collaboration&&workRow(profile.work.collaboration,false);
   let pit;
-  if(latest&&Number.isFinite(Date.parse(latest.pushedAt))){
+  if(profile.work?.current)pit=workRow(profile.work.current,true);
+  else if(latest&&Number.isFinite(Date.parse(latest.pushedAt))){
     const name=display(latest),lang=latest.language||'';
     const date=new Date(latest.pushedAt).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric',timeZone:'UTC'});
     const age=Math.floor((Date.parse(profile.through)-Date.parse(latest.pushedAt.slice(0,10)))/86400000);
@@ -43,24 +57,23 @@ function panels(profile,latest,{base,display,svg,heading,say,tag,detail,arrow,in
     }
     pit={title,href:base+'/'+encodeURIComponent(latest.name),draw,pulse};
   }
-  const eligible=new Set(profile.repositories.filter(r=>includesProject(r,profile.login)).map(r=>r.name));
-  const visible=examples.filter(entry=>profile.login.toLowerCase()==='khush-ojha'&&eligible.has(entry.repo));
+  const visible=profile.login.toLowerCase()==='khush-ojha'?featured.filter(r=>includesProject(r,profile.login)).map(r=>examples.find(e=>e.repo===r.name)).filter(Boolean):[];
   function highlightsHeader(phone){
     const w=phone?420:840,x=phone?24:28;
-    return svg(w,43,'Engineering highlights',heading(x,27,w,'ENGINEERING HIGHLIGHTS'),37);
+    return svg(w,43,'Engineering evidence',heading(x,27,w,'ENGINEERING EVIDENCE'),37);
   }
   const highlights=visible.map(({repo,label,text,symbol,source},i)=>{
-    const title=label+' · '+text+' See '+symbol+' in '+repo+'.';
+    const title=label+' · '+text+' '+symbol+'. View the test and pinned revision.';
     function draw(phone){
       const w=phone?420:840,x=phone?24:28,r=w-x,y=phone?23:25;
       const number=detail(x,y-1,'0'+(i+1),12.5,blue,'letter-spacing="1"');
       const name=say(x+32,y,label,15.5,ink,'font-weight="600"');
       const summary=say(phone?x+32:x+200,phone?46:y,text,15,soft);
-      const link=detail(r-25,y-1,symbol,13,ice,end)+arrow(r-10,y-1);
+      const link=detail(r-25,y-1,symbol,13.5,blue,end)+arrow(r-10,y-1);
       return svg(w,phone?60:40,title,rule(x,.5,r)+number+name+summary+link,45+i);
     }
-    return {title,draw,href:base+'/'+repo+'/blob/'+source};
+    return {title,draw,href:base+'/'+profile.login+'/blob/main/evidence/README.md#'+source};
   });
-  return {pit,highlightsHeader,highlights};
+  return {pit,collaboration,highlightsHeader,highlights};
 }
 module.exports={panels};

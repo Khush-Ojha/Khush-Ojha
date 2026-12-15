@@ -17,7 +17,8 @@ The generator rewrites `README.md` and the artwork in `assets/`. Edit the source
 | `contacts.md` | Résumé, email and portfolio destinations |
 | `illustrations.cjs` | Moving brake rotor, wing airflow, suspension and steering wheel on the project cards |
 | `skills.cjs` | Individual technology icons and wrapping for new skills |
-| `pit.cjs` | Latest push strip and the three source links in Engineering Highlights |
+| `pit.cjs` | Pit Wall, optional work rows and measured results in Engineering Evidence |
+| `work.cjs` | Public pull request selection for current work and external contributions |
 | `notes.cjs` | Expandable engineering notes, project names and commit-specific source links |
 | `motion.cjs` | Orbital glint, section highlights and their timing within a lap |
 | `circuit.cjs`, `lights.cjs`, `space.cjs`, `car.cjs` | Moon circuit, layered starfield, dividers and car drawings |
@@ -33,9 +34,10 @@ The generator rewrites `README.md` and the artwork in `assets/`. Edit the source
 - Project cards follow the first four eligible pins. For the original five pins only, the display moves Load Balancer to second. Changing the pin list or order restores GitHub order. Recently pushed projects fill empty slots. The latest push uses the same eligibility rules. The public repo count includes all public repos.
 - Race History counts contributions and active days over 365 UTC days through the refresh date. The scan only highlights dates with contributions.
 - The portrait and X link come from GitHub. Clear the introduction in [profile.md](profile.md) to use the GitHub bio. Alternative roles use native type. Each skills line uses `- Group | First skill, Second skill`. Edit the lines as your stack changes.
-- The four contact images stay in place. Blank destinations stay unlinked.
+- The five contact images stay together. Add links in [contacts.md](contacts.md) to activate Résumé and Portfolio. LinkedIn uses the configured URL and X follows the public GitHub profile. Set or clear Location and Work preferences in [profile.md](profile.md).
 - Pit Wall follows the last eligible project push. It pulses for ages 0–14 UTC days, shows Recent work for days 15–60, and switches to an undated Project spotlight after 60 days. The strip disappears if no project has a push date. If the project's primary language is in the top five, a small key identifies its glowing car. This uses the repository's primary language regardless of which files changed.
-- Engineering Highlights links to fixed lines in specific commits. Edit the examples in `pit.cjs` to change the work shown. An example disappears from the profile if its repository leaves the eligible public set.
+- In development replaces Pit Wall when one of the owner's open public pull requests in an eligible project has been updated within 14 UTC days. Open source shows one merged public pull request in another owner's repository. Both lookups check the 25 most recently updated matches. Empty or unavailable results hide the corresponding row. The GitHub Actions workflow only reads public metadata and never executes project code.
+- Engineering Evidence follows the featured projects. [Reproduce the measurements](../evidence/README.md) before editing the examples in `pit.cjs`. These numbers describe pinned revisions. The profile refresh does not remeasure them. Projects without a measured example get no evidence row.
 - Engineering notes follow the order of Featured Builds and only appear for eligible featured projects with a matching entry in `notes.cjs`. The whole disclosure disappears when there are no matches. Check the linked lines and update the pinned commit when revising an explanation.
 
 ## How the circuit works

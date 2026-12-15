@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="105" height="70" viewBox="0 0 105 70" role="img" aria-label="Résumé (preview)">
-    <defs><clipPath id="edge"><rect width="105" height="70"/></clipPath><radialGradient id="mist"><stop stop-color="#accdf0" stop-opacity=".47"/><stop offset=".43" stop-color="#92b9e3" stop-opacity=".175"/><stop offset="1" stop-color="#7c9dc3" stop-opacity="0"/></radialGradient>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="90" height="82" viewBox="0 0 90 82" role="img" aria-label="Résumé (preview)">
+    <defs><clipPath id="edge"><rect width="90" height="82"/></clipPath><radialGradient id="mist"><stop stop-color="#accdf0" stop-opacity=".47"/><stop offset=".43" stop-color="#92b9e3" stop-opacity=".175"/><stop offset="1" stop-color="#7c9dc3" stop-opacity="0"/></radialGradient>
   </defs>
-    <g clip-path="url(#edge)" font-family="'Segoe UI',Arial,sans-serif"><rect width="105" height="70" fill="#000"/>
-    <path d="M24 .5H105" stroke="#202934"/>
-    <path d="M4 1h8l5 5v13H3V1h1Zm8 0v6h5M7 10h6m-6 4h6" transform="translate(43.5 13) scale(.9)" fill="none" stroke="#b6cee7" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round"/>
-    <text x="52.5" y="53" fill="#edf1f6" font-size="16" text-anchor="middle" font-weight="500">Résumé</text>
+    <g clip-path="url(#edge)" font-family="'Segoe UI',Arial,sans-serif"><rect width="90" height="82" fill="#000"/>
+    <path d="M28 .5H90" stroke="#202934"/>
+    <path d="M4 1h8l5 5v13H3V1h1Zm8 0v6h5M7 10h6m-6 4h6" transform="translate(34.5 14) scale(1.05)" fill="none" stroke="#b6cee7" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="45" y="62" fill="#edf1f6" font-size="18" text-anchor="middle" font-weight="500">Résumé</text>
     </g></svg>

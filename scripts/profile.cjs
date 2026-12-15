@@ -13,7 +13,7 @@ function parseProfile(source){
     if(fields.length!==2||!fields[0]||!fields[1])throw Error('Use - Group | Skill, Skill in scripts/profile.md');
     return {name:fields[0],items:fields[1].split(',').map(s=>s.trim()).filter(Boolean)};
   });
-  return {role:paragraph('Role'),intro:paragraph('Introduction'),skills};
+  return {role:paragraph('Role'),intro:paragraph('Introduction'),location:paragraph('Location'),workStyle:paragraph('Work preferences'),skills};
 }
 const settings=parseProfile(fs.readFileSync(path.join(__dirname,'profile.md'),'utf8'));
 module.exports={parseProfile,settings};
