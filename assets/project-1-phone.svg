@@ -20,7 +20,7 @@
         <path d="M-121 0h242M0 -64V64" stroke-dasharray="12 4 2 4"/>
         <path d="M-101 -45v-7h7m188 0h7v7m0 90v7h-7m-188 0h-7v-7"/>
         </g>
-        <g transform="scale(0.72) translate(-375 -100)" opacity="0.88"><g stroke="#bfd2e7" stroke-width=".98" stroke-linejoin="round" fill="none" opacity=".82">
+        <g transform="scale(0.72) translate(-375 -100)" opacity="0.78"><g stroke="#bfd2e7" stroke-width=".98" stroke-linejoin="round" fill="none" opacity=".82">
     <g opacity=".37" stroke-width=".8">
       <path stroke-dasharray="8 5 2 5" d="M240 95H418M363 0V186"/>
       <circle cx="364" cy="95" r="86" stroke-dasharray="3 6"/>
@@ -41,10 +41,10 @@
   </g></g>
       </g>
     </g>
-    <text x="24" y="28" fill="#99d5f5" font-size="14" font-family="Consolas,'Liberation Mono',monospace" font-weight="bold" letter-spacing="1.25">P01   /   GO</text>
+    <text x="24" y="28" fill="#99d5f5" font-size="12.5" font-family="Consolas,'Liberation Mono',monospace" font-weight="bold" letter-spacing="1.25">P01   /   GO</text>
     <text x="23" y="61" fill="#edf1f6" font-size="24" font-weight="700" letter-spacing="-.65">DNS Resolver</text>
-    <text x="24" y="91" fill="#cbd3df" font-size="17" >Follows referrals and aliases</text><text x="24" y="114" fill="#cbd3df" font-size="17" >to resolve names over UDP.</text>
+    <text x="24" y="91" fill="#c1c9d3" font-size="17" >Follows referrals and aliases</text><text x="24" y="114" fill="#c1c9d3" font-size="17" >to resolve names over UDP.</text>
     <circle cx="391" cy="23" r="11" fill="#000"/>
     <path d="M386 28l9 -9m-8 0h8v8" fill="none" stroke="#b6cee7" stroke-linecap="round" stroke-width="1.4"/><defs><clipPath id="buildLight"><rect x="21" y="-11.5" width="378" height="24"/></clipPath></defs>
-    <g clip-path="url(#buildLight)"><g opacity="0"><animate attributeName="opacity" dur="20s" values="0;0;0.57;0.57;0;0" keyTimes="0;0.3025;0.31295;0.34985;0.364;1" calcMode="linear" repeatCount="indefinite"/><g transform="translate(24 0.5)"><animateTransform attributeName="transform" type="translate" dur="20s" values="24 0.5;24 0.5;72.36 0.5;343.92 0.5;396 0.5;396 0.5" keyTimes="0;0.3025;0.3148;0.3517;0.364;1" calcMode="linear" repeatCount="indefinite"/><g transform="scale(1 1)"><path d="M-108 0 L0 -.82V.82Z" fill="url(#silver)"/>
+    <g clip-path="url(#buildLight)"><g opacity="0"><animate attributeName="opacity" dur="20s" values="0;0;0.68;0.68;0;0" keyTimes="0;0.3025;0.31295;0.34985;0.364;1" calcMode="linear" repeatCount="indefinite"/><g transform="translate(24 0.5)"><animateTransform attributeName="transform" type="translate" dur="20s" values="24 0.5;24 0.5;72.36 0.5;343.92 0.5;396 0.5;396 0.5" keyTimes="0;0.3025;0.3148;0.3517;0.364;1" calcMode="linear" repeatCount="indefinite"/><g transform="scale(1 1)"><path d="M-108 0 L0 -.82V.82Z" fill="url(#silver)"/>
       <ellipse rx="38" ry="3" fill="url(#moonlight)" opacity=".52"/><ellipse rx="11.700000000000001" ry="9" fill="url(#moonlight)"/><circle r="1.36" fill="#f7fbff"/></g></g></g></g><g opacity="0"><animate attributeName="opacity" dur="20s" values="0;0;0.609;0.87;0.5394;0;0" keyTimes="0;0.3285;0.3467;0.3545;0.3636;0.3805;1" calcMode="linear" repeatCount="indefinite"/><g transform="translate(391 23)"><circle r="13" fill="url(#moonlight)" opacity=".47"/><path d="M-5 5l9 -9m-8 0h8v8" stroke="white" stroke-width="1.4" fill="none"/></g></g></g></svg>

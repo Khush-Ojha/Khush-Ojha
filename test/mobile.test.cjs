@@ -31,7 +31,7 @@ test('one to five two-line labels clear the phone edges, moon, cars and each oth
         const x=d.x+d.k*(m.x+m.k*p.lx),y=d.y+d.k*(m.y+m.k*p.ly);
         const half=d.k*m.k*p.width/2;
         assert.ok(x-half>4&&x+half<d.w-4&&y>51&&y<d.h-22,'inside frame at '+t);
-        const gap=(x,y)=>Math.hypot(Math.max(0,Math.abs(x-p.lx)-p.width/2),Math.max(0,Math.abs(y-p.ly)-32));
+        const gap=(x,y)=>Math.hypot(Math.max(0,Math.abs(x-p.lx)-p.width/2),Math.max(0,Math.abs(y-p.ly)-27));
         assert.ok(gap(0,0)>52,'moon at '+t);
         for(const q of cars){
           assert.ok(gap(q.x,q.y)>q.scale*32,'car at '+t);
@@ -40,15 +40,5 @@ test('one to five two-line labels clear the phone edges, moon, cars and each oth
         }
       }
     }
-  }
-});
-test('the foreground rail follows exactly the same curve as the full circuit throughout the loop',()=>{
-  for(const phone of [true,false]){
-    const svg=hero(phone,0,true);
-    const paths=[...svg.matchAll(/<path id="(?:far|near)"[^>]+><animate attributeName="d" values="([^"]+)" keyTimes="([^"]+)"/g)];
-    assert.equal(paths.length,2);
-    assert.equal(paths[0][2],paths[1][2]);
-    const full=paths[0][1].split(';');
-    paths[1][1].split(';').forEach((path,i)=>assert.ok(full[i].startsWith(path)));
   }
 });

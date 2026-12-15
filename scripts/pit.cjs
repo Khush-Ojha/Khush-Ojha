@@ -2,10 +2,10 @@
 const {includesProject}=require('./stats.cjs');
 // Frozen results. Update the reproduction notes and rerun the checks first.
 const examples=[
-  {repo:'DNS-Resolver',label:'DNS Resolver',text:'Tested cache misses, hits and expiry.',symbol:'3 cache states',source:'dns-cache'},
-  {repo:'Load-Balancer',label:'Load Balancer',text:'Two servers split 3,000 selections evenly.',symbol:'1,500 each',source:'backend-selection'},
+  {repo:'DNS-Resolver',label:'DNS Resolver',text:'Checked missing, fresh and expired answers.',symbol:'3 cache states',source:'dns-cache'},
+  {repo:'Load-Balancer',label:'Load Balancer',text:'Two healthy servers split 3,000 selections.',symbol:'1,500 each',source:'backend-selection'},
   {repo:'Mini-ORM',label:'Mini ORM',text:'Rejected missing fields and invalid types.',symbol:'3 Jest tests',source:'record-validation'},
-  {repo:'Go-Key-Value',label:'Go Key-Value',text:'Verified final values after log replay.',symbol:'1,000 keys',source:'log-replay'}
+  {repo:'Go-Key-Value',label:'Go Key-Value',text:'Replayed writes and verified the final values.',symbol:'1,000 keys',source:'log-replay'}
 ];
 const end='text-anchor="end"';
 const blue='#99d5f5';
@@ -65,12 +65,12 @@ function panels(profile,latest,{featured,base,display,svg,heading,say,tag,detail
   const highlights=visible.map(({repo,label,text,symbol,source},i)=>{
     const title=label+' · '+text+' '+symbol+'. View the test and pinned revision.';
     function draw(phone){
-      const w=phone?420:840,x=phone?24:28,r=w-x,y=25;
-      const number=detail(x,y-1,'0'+(i+1),phone?14:12.5,blue,'letter-spacing="1"');
-      const name=say(x+32,y,label,phone?17:16,ink,'font-weight="600"');
-      const summary=say(phone?x+32:x+200,phone?50:y,text,phone?16:15,soft);
-      const link=detail(r-25,y-1,symbol,phone?15:14,blue,end)+arrow(r-10,y-1);
-      return svg(w,phone?66:42,title,rule(x,.5,r)+number+name+summary+link,45+i);
+      const w=phone?420:840,x=phone?24:28,r=w-x,y=phone?23:25;
+      const number=detail(x,y-1,'0'+(i+1),12.5,blue,'letter-spacing="1"');
+      const name=say(x+32,y,label,15.5,ink,'font-weight="600"');
+      const summary=say(phone?x+32:x+200,phone?46:y,text,15,soft);
+      const link=detail(r-25,y-1,symbol,13.5,blue,end)+arrow(r-10,y-1);
+      return svg(w,phone?60:40,title,rule(x,.5,r)+number+name+summary+link,45+i);
     }
     return {title,draw,href:base+'/'+profile.login+'/blob/main/evidence/README.md#'+source};
   });

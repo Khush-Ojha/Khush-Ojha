@@ -57,7 +57,7 @@ function illuminate(id,phone,svg,time){
     const spark=animate('translate',crest,`<g transform="rotate(36)">
       <ellipse rx="44" ry="9" fill="url(#moonlight)"/>${flare(23)}
       <path d="M-50 0L0 -.8L50 0L0 .8ZM0 -11L.6 0L0 11L-.6 0Z" fill="#ecf6ff" opacity=".72"/></g>`);
-    accents=`<g transform="translate(0 ${phone?38:-29}) scale(${phone?.42:1})">${fade(0,1.77,.68,spark)}</g>`;
+    accents=`<g transform="translate(0 ${phone?0:-29}) scale(${phone?.42:1})">${fade(0,1.77,.9,spark)}</g>`;
   }
   if(header[id]){
     const [a,b]=header[id];
@@ -68,7 +68,7 @@ function illuminate(id,phone,svg,time){
     accents+=sum(3,i=>blink(a+.105*i,`<g transform="translate(${x+3+6*i} ${y-5.5}) skewX(-22)">
       <rect width="3.8" height="10" fill="#fff"/>
       <ellipse cx="1.9" cy="5" rx="8" ry="12" fill="url(#moonlight)"/></g>`,.94,.36));
-    accents+=sweep('edgeLight',start,end,y,a+.18,b,.76);
+    accents+=sweep('edgeLight',start,end,y,a+.18,b,.98);
     accents+=blink(b-.1,`<g transform="translate(${end} ${y})">${flare(8)}</g>`,.68,.43);
   }
   if(id==='driver'){
@@ -95,9 +95,9 @@ function illuminate(id,phone,svg,time){
     accents+='<g transform="translate('+(x+10)+' '+y+')" stroke="#d7f4ff" stroke-width="1.5" fill="none" stroke-linecap="round">'+radio+'</g>';
   }
   if(id.startsWith('highlight-')){
-    const n=Number(id.slice(10)),y=phone?20:20;
+    const n=Number(id.slice(10)),y=phone?18:20;
     const flash='<ellipse cx="'+(x+8)+'" cy="'+y+'" rx="21" ry="13" fill="url(#moonlight)"/>';
-    accents+=blink(9.96+n*.42,flash,.45,.72);
+    accents+=blink(9.96+n*.36,flash,.55,.52);
   }
   if(id==='specs'){
     const icons=[...svg.matchAll(/<path transform="translate\(([\d.]+) ([\d.]+)\) scale\(\.75\)" d="([^"]+)"/g)];
@@ -115,7 +115,7 @@ function illuminate(id,phone,svg,time){
     const glow=blink(t+.64,'<circle r="84" fill="url(#moonlight)" opacity=".32"/>',.78,.95);
     svg=svg.replace('<circle r="90" fill="url(#mist)"',glow+'<circle r="90" fill="url(#mist)"');
     const edge=phone?24:26;
-    accents+=sweep('buildLight',edge,420-edge,.5,t,t+1.23,.57);
+    accents+=sweep('buildLight',edge,420-edge,.5,t,t+1.23,.68);
     accents+=blink(t+1.04,`<g transform="translate(${420-edge-5} 23)"><circle r="13" fill="url(#moonlight)" opacity=".47"/><path d="M-5 5l9 -9m-8 0h8v8" stroke="white" stroke-width="1.4" fill="none"/></g>`,.87,.52);
   }
   if(id==='history'){

@@ -41,8 +41,8 @@
   </g></g>
       </g>
     </g>
-    <text x="26" y="30" fill="#99d5f5" font-size="13" font-family="Consolas,'Liberation Mono',monospace" font-weight="bold" letter-spacing="1.25">P02   /   GO</text>
+    <text x="26" y="30" fill="#99d5f5" font-size="12.5" font-family="Consolas,'Liberation Mono',monospace" font-weight="bold" letter-spacing="1.25">P02   /   GO</text>
     <text x="25" y="62" fill="#edf1f6" font-size="24" font-weight="700" letter-spacing="-.65">Load Balancer</text>
-    <text x="26" y="93" fill="#cbd3df" font-size="15.5" >Skips failed servers and resumes</text><text x="26" y="114" fill="#cbd3df" font-size="15.5" >routing when they recover.</text>
+    <text x="26" y="93" fill="#c1c9d3" font-size="15.5" >Skips failed servers and resumes</text><text x="26" y="114" fill="#c1c9d3" font-size="15.5" >routing when they recover.</text>
     <circle cx="389" cy="23" r="11" fill="#000"/>
     <path d="M384 28l9 -9m-8 0h8v8" fill="none" stroke="#b6cee7" stroke-linecap="round" stroke-width="1.4"/></g></svg>

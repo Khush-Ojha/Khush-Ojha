@@ -57,11 +57,11 @@ flowchart LR
 
 The camera drifts over 40 seconds while each car takes 20 seconds per lap. Perspective projection turns the 3D points into SVG paths. The far rail and cars draw first, then the moon, then the front crossing. One continuous base rail keeps the joins smooth as the camera turns.
 
-[The moon](moon.cjs) cycles through 640 views in 80 seconds. The phone atlas uses 56-pixel frames and the desktop atlas uses 96-pixel frames. On phones, each car carries a two-line language and percentage label. Guide points in `circuit.cjs` steer labels away from the other cars. Labels fade near the moon and return as cars clear it. Still views include all five labels at the starting positions. Three layers of [stars](space.cjs) drift at different speeds to give the background depth.
+[The moon](moon.cjs) cycles through 640 views in 80 seconds. The phone atlas uses 56-pixel frames and the desktop atlas uses 96-pixel frames. On phones, two-line language labels follow the cars and fade at the moon crossing. Three layers of [stars](space.cjs) drift at different speeds to give the background depth.
 
 Featured Builds groups four independently linked project images in pairs. At viewport widths of 1024, 1160 and 1280 pixels the cards use intrinsic widths of 312, 366 and 420 pixels respectively. Below 1024 pixels the taller phone cards wrap into a single column. Pairs can also wrap if the available space is narrower than their combined width. Each animated panel has a still version for readers who prefer reduced motion.
 
-The renderer samples the cars over a 40-second loop. For long animation sequences it drops redundant intermediate keys only when linear interpolation stays within the tolerances in `circuit.cjs`. The two rail paths share camera keys to keep the crossing aligned. Compression limits the error of each control point to 0.18 desktop units or 0.4 phone units before scaling. The moon and layer changes keep their original timing.
+The renderer samples the cars over a 40-second loop. For long animation sequences it drops redundant intermediate keys only when linear interpolation stays within the tolerances in `circuit.cjs`. The track, camera, moon and front/back layer changes retain their original samples.
 
 Each card position has its own racing illustration. Changing the pinned projects updates the text and links while keeping the four illustrations in place.
 
