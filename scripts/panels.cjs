@@ -1,19 +1,19 @@
 'use strict';
 const {summary,xml}=require('./stats.cjs');
 const {illustration}=require('./illustrations.cjs');
-const {grid}=require('./skills.cjs');
+const {grid,icon}=require('./skills.cjs');
 const {readLinks}=require('./contacts.cjs');
 const {lights:starLight}=require('./lights.cjs');
 const {ruler,ticks,dust}=require('./space.cjs');
 const copy=new Map([
   ['A program that translates a human-readable domain name (like google.com) into an IP address',
-    'Follows referrals and aliases to resolve names over UDP.'],
+    'Resolves IPv4 addresses via DNS referrals and aliases.'],
   ['Type-safe ORM with automatic static inference',
-    'Infers types from a schema and validates records at runtime.'],
+    'Infers types from schemas and checks records at runtime.'],
   ['A Persistent, Thread-Safe In-Memory Key-Value Store',
-    'Restores keys on restart by replaying an append-only log.'],
+    'Replays an append-only log to restore keys on restart.'],
   ['Go-LoadBalancer: A High-Performance HTTP Load Balancer',
-    'Skips failed servers and resumes routing when they recover.']
+    'Routes requests to healthy servers in round-robin order.']
 ]);
 const names=new Map([['DNS-Resolver','DNS Resolver'],['Mini-ORM','Mini ORM'],['Go-Key-Value','Go Key-Value Store'],['Load-Balancer','Load Balancer']]);
 const display=repo=>names.get(repo.name)||repo.name;
@@ -32,7 +32,7 @@ const intro=settings.intro||profile.bio;
 // A change to GitHub pins restores their exact order.
 if(profile.pinned.join('/')==='DNS-Resolver/Mini-ORM/Go-Key-Value/Load-Balancer/Server-Go'&&featured[3]?.name==='Load-Balancer')
   featured.splice(1,0,featured.pop());
-const availability='Open to internships & full-time opportunities';
+const availability='Open to internships & full-time roles';
 const base='https://github.com/'+profile.login;
 const many=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
 const say=(x,y,s,size=16,color=ink,extra='')=>`<text x="${x}" y="${y}" fill="${color}" font-size="${size}" ${extra}>${xml(s)}</text>`;
@@ -170,7 +170,7 @@ function bio(phone){
     ${body.map((s,i)=>say(x,y+i*23,s,18,soft)).join('')}
     <circle cx="${x+4}" cy="${status-4.5}" r="10" fill="url(#mist)" opacity=".8"/>
     <circle cx="${x+4}" cy="${status-4.5}" r="3.1" fill="#8ddaff"/>
-    ${detail(x+18,status,phone?'Open to internships & full-time roles':availability,phone?15:14,ice)}
+    ${detail(x+18,status,availability,phone?15.5:15,'#a8dcf8')}
     ${avatarMark(phone?352:717,phone?82:99,phone?29:49)}
   `,0,'top');
 }
@@ -220,8 +220,27 @@ function projectLines(text,phone){
   wrap(0,[],0);
   return rows||lines(text,width,3);
 }
+const toolsByRepo=new Map([['DNS-Resolver','UDP'],['Load-Balancer','HTTP'],['Mini-ORM','Jest'],['Go-Key-Value','TCP']]);
+function technologies(repo){
+  const extra=profile.login.toLowerCase()==='khush-ojha'&&toolsByRepo.get(repo.name);
+  return [repo.language,extra].filter(Boolean);
+}
+const projectTitle=repo=>[display(repo),...technologies(repo),description(repo)].join(' · ');
+function cardCaption(repo,i,left,y){
+  const items=technologies(repo),id='P0'+(i+1);
+  const style='font-weight="bold" letter-spacing="1.25"';
+  if(items.length<2)return detail(left,y,id+'   /   '+(items[0]||'Project').toUpperCase(),12.5,'#99d5f5',style);
+  let cursor=left+53;
+  const marks=items.map(item=>{
+    const start=cursor;
+    cursor+=40+item.length*8.4;
+    return `<path transform="translate(${start} ${y-14}) scale(.75)" d="${icon(item)}" fill="none" stroke="${ice}" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>`+
+      detail(start+23,y,item,14,ice);
+  });
+  return detail(left,y,id,12.5,'#99d5f5',style)+`<path d="M${left+39} ${y-11}v13" stroke="#3b5065"/>`+marks.join('');
+}
 function card(repo,i,phone,live){
-  const lang=repo.language||'Project',text=description(repo);
+  const text=description(repo);
   const rows=projectLines(text,phone),label=display(repo);
   const name=label.length>25?label.slice(0,24)+'…':label;
   // Equal heights keep each desktop pair aligned even when a description needs three lines.
@@ -229,8 +248,7 @@ function card(repo,i,phone,live){
   const left=x,artX=349,artY=h/2;
   const scale=[.72,.57,.67,.62][i];
   const anchor=[[375,100],[365,99],[358,92],[366,95]][i];
-  const caption='P0'+(i+1)+'   /   '+lang.toUpperCase();
-  return svg(w,h,label+' · '+lang+' · '+text,`
+  return svg(w,h,projectTitle(repo),`
     <defs>
       <linearGradient id="cut"><stop offset=".65" stop-color="#000"/><stop offset=".81" stop-color="#fff"/></linearGradient>
       <mask id="plate" maskUnits="userSpaceOnUse" x="0" y="0" width="${w}" height="${h}">
@@ -249,7 +267,7 @@ function card(repo,i,phone,live){
         <g transform="scale(${scale}) translate(${-anchor[0]} ${-anchor[1]})" opacity="${phone?.78:.92}">${illustration(i,live)}</g>
       </g>
     </g>
-    ${detail(left,phone?28:30,caption,12.5,'#99d5f5','font-weight="bold" letter-spacing="1.25"')}
+    ${cardCaption(repo,i,left,phone?28:30)}
     ${say(left-1,phone?61:62,name,name.length>18?19:24,ink,'font-weight="700" letter-spacing="-.65"')}
     ${rows.map((row,j)=>say(left,(phone?91:93)+j*(phone?23:21),row,phone?17:15.5,soft)).join('')}
     <circle cx="${w-x-5}" cy="23" r="11" fill="#000"/>
@@ -296,6 +314,6 @@ function history(phone){
 const additions=require('./pit.cjs').panels(profile,latest,{featured,
   base,display,svg,heading,say,tag,detail,arrow,ink,soft,ice,muted
 });
-return {...additions,specs,specsTitle,section,links,profile,base,featured,languages,dimensions,hero,heroTitle,bio,bioTitle,contact,card,history,activity};
+return {...additions,specs,specsTitle,section,links,profile,base,featured,languages,dimensions,hero,heroTitle,bio,bioTitle,contact,card,projectTitle,history,activity};
 }
 module.exports={createPanels,description,display};

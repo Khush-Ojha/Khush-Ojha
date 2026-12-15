@@ -6,7 +6,7 @@ Backend & Full-Stack Developer
 
 ## Introduction
 
-Curious about what happens beneath the abstractions.
+I build network services and storage tools in Go and TypeScript.
 
 ## Location
 

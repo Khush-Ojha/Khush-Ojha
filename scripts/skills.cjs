@@ -48,4 +48,4 @@ function grid(skills,phone,{say,detail,ink,muted}){
   }
   return {height:y+4,body};
 }
-module.exports={grid};
+module.exports={grid,icon};

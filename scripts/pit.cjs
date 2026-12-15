@@ -2,10 +2,10 @@
 const {includesProject}=require('./stats.cjs');
 // Frozen results. Update the reproduction notes and rerun the checks first.
 const examples=[
-  {repo:'DNS-Resolver',label:'DNS Resolver',text:'Checked missing, fresh and expired answers.',symbol:'3 cache states',source:'dns-cache'},
-  {repo:'Load-Balancer',label:'Load Balancer',text:'Two healthy servers split 3,000 selections.',symbol:'1,500 each',source:'backend-selection'},
-  {repo:'Mini-ORM',label:'Mini ORM',text:'Rejected missing fields and invalid types.',symbol:'3 Jest tests',source:'record-validation'},
-  {repo:'Go-Key-Value',label:'Go Key-Value',text:'Replayed writes and verified the final values.',symbol:'1,000 keys',source:'log-replay'}
+  {repo:'DNS-Resolver',label:'DNS Resolver',text:'Verified cache misses, hits and expiry.',symbol:'3 states',source:'dns-cache'},
+  {repo:'Load-Balancer',label:'Load Balancer',text:'Two healthy servers split 3,000 selections.',symbol:'50/50 split',source:'backend-selection'},
+  {repo:'Mini-ORM',label:'Mini ORM',text:'Rejected missing fields and incorrect types.',symbol:'3/3 passed',context:'3 Jest tests',source:'record-validation'},
+  {repo:'Go-Key-Value',label:'Go Key-Value',text:'Log replay restored all permanent values.',symbol:'1,000 keys',source:'log-replay'}
 ];
 const end='text-anchor="end"';
 const blue='#99d5f5';
@@ -57,20 +57,23 @@ function panels(profile,latest,{featured,base,display,svg,heading,say,tag,detail
     }
     pit={title,href:base+'/'+encodeURIComponent(latest.name),draw,pulse};
   }
-  const visible=profile.login.toLowerCase()==='khush-ojha'?featured.filter(r=>includesProject(r,profile.login)).map(r=>examples.find(e=>e.repo===r.name)).filter(Boolean):[];
+  const visible=profile.login.toLowerCase()==='khush-ojha'?featured.flatMap((repo,index)=>{
+    const example=examples.find(e=>e.repo===repo.name);
+    return example&&includesProject(repo,profile.login)?[{...example,position:index+1}]:[];
+  }):[];
   function highlightsHeader(phone){
     const w=phone?420:840,x=phone?24:28;
     return svg(w,43,'Engineering evidence',heading(x,27,w,'ENGINEERING EVIDENCE'),37);
   }
-  const highlights=visible.map(({repo,label,text,symbol,source},i)=>{
-    const title=label+' · '+text+' '+symbol+'. View the test and pinned revision.';
+  const highlights=visible.map(({label,text,symbol,context,source,position},i)=>{
+    const title=[label,context,symbol,text].filter(Boolean).join(' · ')+' View the test and pinned revision.';
     function draw(phone){
-      const w=phone?420:840,x=phone?24:28,r=w-x,y=phone?23:25;
-      const number=detail(x,y-1,'0'+(i+1),12.5,blue,'letter-spacing="1"');
-      const name=say(x+32,y,label,15.5,ink,'font-weight="600"');
-      const summary=say(phone?x+32:x+200,phone?46:y,text,15,soft);
-      const link=detail(r-25,y-1,symbol,13.5,blue,end)+arrow(r-10,y-1);
-      return svg(w,phone?60:40,title,rule(x,.5,r)+number+name+summary+link,45+i);
+      const w=phone?420:840,x=phone?24:28,r=w-x,y=phone?25:29;
+      const number=detail(x,y-1,'P0'+position,12.5,blue,'letter-spacing="1.25" font-weight="bold"');
+      const name=say(x+44,y,label,phone?17:16,ink,'font-weight="600"');
+      const metric=detail(phone?r-26:x+215,y,symbol,phone?16:17,blue,'font-weight="bold" '+(phone?end:''));
+      const summary=say(phone?x+44:x+375,phone?49:y,text,15,soft);
+      return svg(w,phone?64:47,title,rule(x,.5,r)+number+name+metric+summary+arrow(r-10,y-1),45+i);
     }
     return {title,draw,href:base+'/'+profile.login+'/blob/main/evidence/README.md#'+source};
   });

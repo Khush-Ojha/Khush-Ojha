@@ -4,7 +4,7 @@ const path=require('node:path');
 const {createHash}=require('node:crypto');
 const {xml}=require('./stats.cjs');
 const {collect,avatarType}=require('./github.cjs');
-const {createPanels,description,display}=require('./panels.cjs');
+const {createPanels}=require('./panels.cjs');
 const {illuminate}=require('./motion.cjs');
 const {engineeringNotes}=require('./notes.cjs');
 const {fetchWork}=require('./work.cjs');
@@ -20,7 +20,7 @@ function anchor(url,content){
   return `<a href="${xml(url)}"${title}>${content}</a>`;
 }
 function assemble(profile,avatar,settings){
-  const {links,base,featured,hero,heroTitle,bio,bioTitle,contact,specs,specsTitle,section,card,activity:a,history,pit,collaboration,highlights,highlightsHeader}=createPanels(profile,portrait(avatar),sky,settings);
+  const {links,base,featured,hero,heroTitle,bio,bioTitle,contact,specs,specsTitle,section,card,projectTitle,activity:a,history,pit,collaboration,highlights,highlightsHeader}=createPanels(profile,portrait(avatar),sky,settings);
   const rows=[],files={};
   function tile(id,alt,render,options={}){
     const {href,width='100%',motion=true,project=false}=options;
@@ -69,7 +69,7 @@ function assemble(profile,avatar,settings){
   if(featured.length)rows.push([tile('featured','Featured builds',phone=>section(phone))]);
   const projects=featured.map((repo,i)=>{
     const href=base+'/'+encodeURIComponent(repo.name);
-    return tile('project-'+(i+1),[display(repo),repo.language,description(repo)].filter(Boolean).join(' · '),
+    return tile('project-'+(i+1),projectTitle(repo),
       (phone,live)=>card(repo,i,phone,live),{href,project:true});
   });
   for(let i=0;i<projects.length;i+=2)rows.push(projects.slice(i,i+2));

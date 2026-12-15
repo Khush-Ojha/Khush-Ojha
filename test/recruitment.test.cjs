@@ -57,3 +57,17 @@ test('each measurement leads to a documented experiment',()=>{
   assert.equal(anchors.length,4);
   for(const [,id] of anchors)assert.ok(report.toLowerCase().includes('## '+id.replaceAll('-',' ')));
 });
+test('card technologies and results stay with each build when pins change',()=>{
+  const pinned=['New-Project','Mini-ORM','DNS-Resolver'];
+  const repositories=pinned.map(name=>({...source.repositories[0],name,language:name==='Mini-ORM'?'TypeScript':'Go'}));
+  const files=assemble({...source,pinned,repositories},avatar);
+  for(const suffix of ['','-phone','-still','-phone-still']){
+    const tile=id=>files['assets/'+id+suffix+'.svg'];
+    assert.doesNotMatch(tile('project-1'),/Jest|UDP|HTTP|TCP/);
+    assert.match(tile('project-2'),/Mini ORM · TypeScript · Jest/);
+    assert.match(tile('project-3'),/DNS Resolver · Go · UDP/);
+    assert.match(tile('highlight-1'),/>P02<.*>Mini ORM</s);
+    assert.match(tile('highlight-2'),/>P03<.*>DNS Resolver</s);
+    assert.equal(tile('highlight-3'),undefined);
+  }
+});

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="420" height="166" viewBox="0 0 420 166" role="img" aria-label="Load Balancer · Go · Skips failed servers and resumes routing when they recover.">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="420" height="166" viewBox="0 0 420 166" role="img" aria-label="Load Balancer · Go · HTTP · Routes requests to healthy servers in round-robin order.">
     <defs><clipPath id="edge"><rect width="420" height="166"/></clipPath><radialGradient id="mist"><stop stop-color="#accdf0" stop-opacity=".47"/><stop offset=".43" stop-color="#92b9e3" stop-opacity=".175"/><stop offset="1" stop-color="#7c9dc3" stop-opacity="0"/></radialGradient>
   </defs>
     <g clip-path="url(#edge)" font-family="'Segoe UI',Arial,sans-serif"><rect width="420" height="166" fill="#000"/><g fill="#deeeff"><circle cx="369" cy="145" r="0.46" opacity="0.21"/><circle cx="262" cy="121" r="0.52" opacity="0.21"/><circle cx="289" cy="103" r="0.47" opacity="0.10"/><circle cx="350" cy="93" r="0.61" opacity="0.18"/><circle cx="45" cy="157" r="0.55" opacity="0.32"/><circle cx="236" cy="128" r="0.43" opacity="0.35"/><circle cx="60" cy="138" r="0.46" opacity="0.14"/><circle cx="363" cy="33" r="0.40" opacity="0.32"/></g><g fill="#deeeff"><circle cx="293" cy="73" r="0.60" opacity="0.17"/><circle cx="358" cy="70" r="0.62" opacity="0.15"/></g><g fill="#deeeff"><circle cx="354" cy="133" r="0.79" opacity="0.24"/></g>
@@ -41,8 +41,8 @@
   </g></g>
       </g>
     </g>
-    <text x="26" y="30" fill="#99d5f5" font-size="12.5" font-family="Consolas,'Liberation Mono',monospace" font-weight="bold" letter-spacing="1.25">P02   /   GO</text>
+    <text x="26" y="30" fill="#99d5f5" font-size="12.5" font-family="Consolas,'Liberation Mono',monospace" font-weight="bold" letter-spacing="1.25">P02</text><path d="M65 19v13" stroke="#3b5065"/><path transform="translate(79 16) scale(.75)" d="M1 8H7M2 12H5M3 16H7M13 9a5 5 0 1 0 0 6v-3h-3M22 12a3.5 4.5 0 1 0 -7 0a3.5 4.5 0 1 0 7 0" fill="none" stroke="#b6cee7" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><text x="102" y="30" fill="#b6cee7" font-size="14" font-family="Consolas,'Liberation Mono',monospace" >Go</text><path transform="translate(135.8 16) scale(.75)" d="M2 4h20v16H2ZM2 9h20M5 6.5h.3M8 6.5h.3M7 14h10m-3 -3 3 3 -3 3" fill="none" stroke="#b6cee7" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><text x="158.8" y="30" fill="#b6cee7" font-size="14" font-family="Consolas,'Liberation Mono',monospace" >HTTP</text>
     <text x="25" y="62" fill="#edf1f6" font-size="24" font-weight="700" letter-spacing="-.65">Load Balancer</text>
-    <text x="26" y="93" fill="#c1c9d3" font-size="15.5" >Skips failed servers and resumes</text><text x="26" y="114" fill="#c1c9d3" font-size="15.5" >routing when they recover.</text>
+    <text x="26" y="93" fill="#c1c9d3" font-size="15.5" >Routes requests to healthy</text><text x="26" y="114" fill="#c1c9d3" font-size="15.5" >servers in round-robin order.</text>
     <circle cx="389" cy="23" r="11" fill="#000"/>
     <path d="M384 28l9 -9m-8 0h8v8" fill="none" stroke="#b6cee7" stroke-linecap="round" stroke-width="1.4"/></g></svg>
