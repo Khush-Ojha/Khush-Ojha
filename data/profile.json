@@ -12,8 +12,7 @@
     "DNS-Resolver",
     "Mini-ORM",
     "Go-Key-Value",
-    "Load-Balancer",
-    "Server-Go"
+    "Load-Balancer"
   ],
   "repositories": [
     {
@@ -111,7 +110,8 @@
     "2026-11-17": 1,
     "2026-12-13": 9,
     "2026-12-14": 15,
-    "2026-12-15": 4
+    "2026-12-15": 4,
+    "2026-12-16": 1
   },
   "work": {}
 }
