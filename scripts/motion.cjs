@@ -83,17 +83,6 @@ function illuminate(id,phone,svg,time){
     if(!anchor.test(svg))throw Error('Missing avatar orbit');
     svg=svg.replace(anchor,satellite);
   }
-  if(id==='pit'){
-    const y=phone?23:26;
-    const inner='<path d="M-4 -4Q-7.7 0 -4 4M4 -4Q7.7 0 4 4"/>';
-    const outer='<path d="M-7 -7Q-13.2 0 -7 7M7 -7Q13.2 0 7 7"/>';
-    const radio=sum(4,i=>{
-      const t=4.05+i*5;
-      return blink(t,'<circle r="17" fill="url(#moonlight)" stroke="none"/>',.6,.72)+
-        blink(t+.13,inner,.85,.43)+blink(t+.32,outer,.96,.43);
-    });
-    accents+='<g transform="translate('+(x+10)+' '+y+')" stroke="#d7f4ff" stroke-width="1.5" fill="none" stroke-linecap="round">'+radio+'</g>';
-  }
   if(id.startsWith('highlight-')){
     const n=Number(id.slice(10)),y=phone?18:20;
     const flash='<ellipse cx="'+(x+8)+'" cy="'+y+'" rx="21" ry="13" fill="url(#moonlight)"/>';
@@ -127,10 +116,6 @@ function illuminate(id,phone,svg,time){
     accents+=`<defs><clipPath id="activity">${mask}</clipPath></defs>
       <g clip-path="url(#activity)">${fade(14.1,17.2,.63,scan)}</g>`;
     accents+=sweep('scan',x,w-x,phone?124:151,14.1,17.2,.65);
-  }
-  if(id==='behind'){
-    accents+=sweep('finish',w-x-26,x+208,26.5,16.9,18.87,.93);
-    accents+=blink(18.93,`<ellipse cx="${x+12}" cy="26" rx="33" ry="18" fill="url(#moonlight)"/>`,.77,.87);
   }
   if(!accents)return svg;
   return svg.replace('<defs>',defs+'<defs>').replace('</g></svg>',accents+'</g></svg>');

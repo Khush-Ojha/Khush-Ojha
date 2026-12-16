@@ -20,7 +20,7 @@ function anchor(url,content){
   return `<a href="${xml(url)}"${title}>${content}</a>`;
 }
 function assemble(profile,avatar,settings){
-  const {links,base,featured,hero,heroTitle,bio,bioTitle,contact,specs,specsTitle,section,card,projectTitle,activity:a,history,pit,collaboration,highlights,highlightsHeader}=createPanels(profile,portrait(avatar),sky,settings);
+  const {links,base,featured,hero,heroTitle,bio,bioTitle,contact,specs,specsTitle,section,card,projectTitle,activity:a,history,intro,collaboration,highlights,highlightsHeader}=createPanels(profile,portrait(avatar),sky,settings);
   const rows=[],files={};
   function tile(id,alt,render,options={}){
     const {href,width='100%',motion=true,project=false}=options;
@@ -34,8 +34,7 @@ function assemble(profile,avatar,settings){
     // its content changes, without forcing a reload on activity-only refreshes.
     function url(suffix){
       const file=`assets/${id}${suffix}.svg`;
-      const phoneCircuit=id==='circuit'&&suffix.startsWith('-phone');
-      if(!phoneCircuit&&!['driver','resume','email','portfolio','linkedin','x','pit','highlights','collaboration'].includes(id)&&!id.startsWith('highlight-'))return './'+file;
+      if(!['driver','resume','email','portfolio','linkedin','x','circuit','history','highlights','collaboration'].includes(id)&&!id.startsWith('highlight-'))return './'+file;
       const version=createHash('sha256').update(files[file].replace(/[ \t]+$/gm,'')).digest('hex').slice(0,12);
       return './'+file+'?v='+version;
     }
@@ -65,7 +64,6 @@ function assemble(profile,avatar,settings){
     return tile(c.id,label+(c.href?'':' (not linked yet)'),phone=>contact(c,phone),{width:c.width+'%',href:c.href,motion:false});
   }));
   rows.push([tile('circuit',heroTitle,(phone,live)=>hero(phone,0,live),{href:base+'?tab=repositories'})]);
-  if(pit)rows.push([tile('pit',pit.title,pit.draw,{href:pit.href,motion:pit.pulse})]);
   if(featured.length)rows.push([tile('featured','Featured builds',phone=>section(phone))]);
   const projects=featured.map((repo,i)=>{
     const href=base+'/'+encodeURIComponent(repo.name);
@@ -82,9 +80,11 @@ function assemble(profile,avatar,settings){
   rows.push([tile('specs',specsTitle,specs)]);
   const facts=`${count(a.total,'contribution')} over ${count(a.active,'active day')} in the last 365 days through ${profile.through}.`;
   rows.push([tile('history','Race History. '+facts,history)]);
-  rows.push([tile('behind','Behind the circuit · I built this profile with animated SVGs. GitHub Actions refreshes the data every six hours.',phone=>section(phone,true),{href:base+'/'+profile.login+'/blob/main/scripts/README.md#how-the-circuit-works'})]);
   const block=group=>'<p align="center">'+group.map(row=>row.join('')).join('<br>')+'</p>\n';
-  const md=notes?block(rows.slice(0,split))+'\n'+notes+'\n\n'+block(rows.slice(split)):block(rows);
+  // Keep the introduction selectable between contact links and the circuit.
+  const lead=intro?block(rows.slice(0,2))+'\n<p align="center">'+xml(intro)+'</p>\n\n':'';
+  const main=block(rows.slice(intro?2:0,notes?split:rows.length));
+  const md=lead+main+(notes?'\n'+notes+'\n\n'+block(rows.slice(split)):'');
   const outputs={'README.md':md};
   for(const [file,svg] of Object.entries(files))outputs[file]=svg.replace(/[ \t]+$/gm,'');
   return outputs;
@@ -106,7 +106,7 @@ async function build(live=false){
     fs.writeFileSync(path.join(root,name),content);
   }
   for(const name of fs.readdirSync(path.join(root,'assets'))){
-    if(/^((project-[1-4]|featured|pit|highlights|highlight-[1-4]|collaboration)(-phone|-compact|-medium)?(-still)?|activity(-small)?|builds(-small)?|driver-small)\.svg$/.test(name)&&!outputs['assets/'+name]){
+    if(/^((project-[1-4]|featured|pit|behind|highlights|highlight-[1-4]|collaboration)(-phone|-compact|-medium)?(-still)?|activity(-small)?|builds(-small)?|driver-small)\.svg$/.test(name)&&!outputs['assets/'+name]){
       fs.unlinkSync(path.join(root,'assets',name));
     }
   }

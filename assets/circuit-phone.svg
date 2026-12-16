@@ -502,9 +502,7 @@
     <text y="-4" font-size="28" font-weight="bold" fill="#f4f8ff" transform="scale(.83 1)" textLength="130" lengthAdjust="spacingAndGlyphs">JavaScript</text>
     <text y="22" font-family="Consolas,'Liberation Mono',monospace" font-size="24" fill="#c0d8f1">0.7%</text>
   </g></g></g></g></g></g></g></g>
-    <text x="24" y="26" fill="#b6cee7" font-size="14" font-family="Consolas,'Liberation Mono',monospace" font-weight="bold" letter-spacing="1">CODE BY LANGUAGE</text><g transform="translate(396 26)">
-    <circle cx="-3" cy="-4" r="10" fill="url(#spark)"/><circle cx="-3" cy="-4" r="2.5" fill="#b2e5ff"/>
-    <text x="-16" y="0" fill="#b6cee7" font-size="13.5" font-family="Consolas,'Liberation Mono',monospace" text-anchor="end">Pit Wall · Go</text></g>
+    <text x="24" y="26" fill="#b6cee7" font-size="14" font-family="Consolas,'Liberation Mono',monospace" font-weight="bold" letter-spacing="1">CODE BY LANGUAGE</text>
     <g transform="translate(0 0) scale(0.42)"><g opacity="0"><animate attributeName="opacity" dur="20s" values="0;0.9;0.9;0;0" keyTimes="0;0.01504;0.06814;0.0885;1" calcMode="linear" repeatCount="indefinite"/><g transform="translate(126 440)"><animateTransform attributeName="transform" type="translate" dur="20s" values="126 440;147 453;168 468;189 483;208 501;227 518;241 531;241 531" keyTimes="0;0.013;0.028;0.0425;0.0565;0.0735;0.0885;1" calcMode="linear" repeatCount="indefinite"/><g transform="rotate(36)">
       <ellipse rx="44" ry="9" fill="url(#moonlight)"/><ellipse rx="23" ry="23" fill="url(#moonlight)"/><circle r="1.36" fill="#f7fbff"/>
       <path d="M-50 0L0 -.8L50 0L0 .8ZM0 -11L.6 0L0 11L-.6 0Z" fill="#ecf6ff" opacity=".72"/></g></g></g></g></g></svg>

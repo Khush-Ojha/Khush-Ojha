@@ -421,7 +421,5 @@
     <text y="-4" font-size="28" font-weight="bold" fill="#f4f8ff" transform="scale(.83 1)" textLength="130" lengthAdjust="spacingAndGlyphs">JavaScript</text>
     <text y="22" font-family="Consolas,'Liberation Mono',monospace" font-size="24" fill="#c0d8f1">0.7%</text>
   </g></g></g></g></g></g></g></g>
-    <text x="24" y="26" fill="#b6cee7" font-size="14" font-family="Consolas,'Liberation Mono',monospace" font-weight="bold" letter-spacing="1">CODE BY LANGUAGE</text><g transform="translate(396 26)">
-    <circle cx="-3" cy="-4" r="10" fill="url(#spark)"/><circle cx="-3" cy="-4" r="2.5" fill="#b2e5ff"/>
-    <text x="-16" y="0" fill="#b6cee7" font-size="13.5" font-family="Consolas,'Liberation Mono',monospace" text-anchor="end">Pit Wall · Go</text></g>
+    <text x="24" y="26" fill="#b6cee7" font-size="14" font-family="Consolas,'Liberation Mono',monospace" font-weight="bold" letter-spacing="1">CODE BY LANGUAGE</text>
     </g></svg>

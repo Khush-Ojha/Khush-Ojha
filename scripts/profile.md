@@ -4,10 +4,6 @@
 
 Backend & Full-Stack Developer
 
-## Introduction
-
-I build network services and storage tools in Go and TypeScript.
-
 ## Location
 
 India

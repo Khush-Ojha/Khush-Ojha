@@ -35,7 +35,7 @@ test('one-shot rail illumination and three external gates on both sizes',()=>{
     for(const [,id] of svg.matchAll(/(?:xlink:href="#|url\(#)([\w-]+)/g))assert.ok(ids.includes(id),id);
   }
 });
-test('the Pit Wall key follows the repository language and disappears with missing activity',()=>{
+test('the language glow works without an extra label',()=>{
   const {profile,avatar}=saved();
   for(const language of ['Go','Other']){
     for(const pushedAt of [null,profile.through]){
@@ -44,7 +44,7 @@ test('the Pit Wall key follows the repository language and disappears with missi
       for(const phone of [false,true]){
         const svg=panels.hero(phone,0,false);
         const visible=language==='Go'&&!!pushedAt;
-        assert.equal(svg.includes('Pit Wall · Go'),visible);
+        assert.doesNotMatch(svg,/Pit Wall|PIT WALL/);
         assert.equal(svg.includes('id="activeLanguage"'),visible);
       }
     }

@@ -13,9 +13,9 @@ test('current work expires, closes and excludes unrelated, archived or invalid e
   assert.deepEqual(selectWork({...source,repositories:source.repositories.map(r=>({...r,isArchived:true}))},[open]),{});
   const files=assemble({...source,work:{}},avatar);
   assert.doesNotMatch(files['README.md'],/In development|collaboration\.svg/);
-  assert.match(files['README.md'],/Project spotlight/);
+  assert.doesNotMatch(files['README.md'],/Project spotlight|Pit Wall/);
 });
-test('current work takes the Pit Wall slot and merged work has one separate accessible link',async()=>{
+test('only the merged contribution gets a separate work row',async()=>{
   const work=await fetchWork(source,async (url,opts)=>{
     assert.ok(!opts.headers.Authorization);
     const q=new URL(url).searchParams.get('q');
@@ -26,17 +26,17 @@ test('current work takes the Pit Wall slot and merged work has one separate acce
   assert.equal(work.current.href,open.html_url);
   assert.equal(work.collaboration.href,merged.html_url);
   const readme=files['README.md'];
-  assert.ok(readme.includes(open.html_url)&&readme.includes(merged.html_url));
+  assert.ok(!readme.includes(open.html_url)&&readme.includes(merged.html_url));
   assert.ok(!readme.includes('Project spotlight'));
   for(const suffix of ['','-phone']){
-    assert.match(files['assets/pit'+suffix+'.svg'],/Add &lt;cache&gt; &amp; tests/);
+    assert.equal(files['assets/pit'+suffix+'.svg'],undefined);
     assert.match(files['assets/collaboration'+suffix+'.svg'],/Merged · example\/demo #4/);
   }
 });
 test('profile preferences and five contact tiles keep correct destinations and proportions',()=>{
   const settings=parseProfile('## Location\nIndia\n## Work preferences\nOpen to remote work\n## Engine specifications\n- Languages | Go');
   const files=assemble(source,avatar,settings);
-  const contact=files['README.md'].split('<br>')[1];
+  const contact=files['README.md'].split('<br>')[1].split('</p>')[0];
   assert.match(contact,/href="https:\/\/www.linkedin.com\/in\/khush-ojha\/"><picture>.*linkedin\.svg\?v=/);
   const links=[...contact.matchAll(/(?:<a href="([^"]+)"[^>]*>)?<picture>.*?<img src="\.\/assets\/([\w-]+)\.svg[^"]*"[^>]*width="(\d+)%"/g)];
   assert.equal(links.length,5);

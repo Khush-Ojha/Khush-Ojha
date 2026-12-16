@@ -28,13 +28,12 @@ const sans="'Segoe UI',Arial,sans-serif", mono="Consolas,'Liberation Mono',monos
 const ink='#edf1f6',ice='#b6cee7',soft='#c1c9d3',muted='#98a9bf';
 const {role:defaultRole,roleMark}=require('./driver-lettering.cjs');
 const role=settings.role||defaultRole;
-const intro=settings.intro||profile.bio;
+const intro=settings.intro||'';
 // A change to GitHub pins restores their exact order.
 if(profile.pinned.join('/')==='DNS-Resolver/Mini-ORM/Go-Key-Value/Load-Balancer/Server-Go'&&featured[3]?.name==='Load-Balancer')
   featured.splice(1,0,featured.pop());
 const availability='Open to internships & full-time roles';
 const base='https://github.com/'+profile.login;
-const many=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
 const say=(x,y,s,size=16,color=ink,extra='')=>`<text x="${x}" y="${y}" fill="${color}" font-size="${size}" ${extra}>${xml(s)}</text>`;
 const tag=(x,y,s,extra='')=>say(x,y,s,12,ice,`font-family="${mono}" font-weight="bold" letter-spacing="1.45" ${extra}`);
 const detail=(x,y,s,size=12.5,color=muted,extra='')=>say(x,y,s,size,color,`font-family="${mono}" ${extra}`);
@@ -51,12 +50,6 @@ function svg(w,h,title,contents,seed,mode='full'){
     <defs><clipPath id="edge">${shape}</clipPath>${mode==='scene'?def:def.split('<linearGradient')[0]}</defs>
     <g clip-path="url(#edge)" font-family="${sans}">${bg}${seed?dust(w,h,seed):''}${contents}</g></svg>`;
 }
-function checker(x,y){
-  return `<g transform="translate(${x+3} ${y-10}) skewX(-13)" fill="${ice}">${many(15,i=>{
-    const x=i%5,y=~~(i/5);
-    return (x+y)%2?'':`<rect x="${x*3.7}" y="${y*3.7}" width="3.7" height="3.7"/>`;
-  })}</g>`;
-}
 function heading(x,y,w,name,tail=''){
   const right=w-x;
   const small=w===420;
@@ -66,8 +59,7 @@ function heading(x,y,w,name,tail=''){
 }
 const describe=rows=>'Top languages in my public projects by code size. '+rows.map(l=>l.name+' '+l.pct).join(', ')+'.';
 const active=Number.isFinite(Date.parse(latest?.pushedAt))&&languages.find(l=>l.name===latest.language);
-const focus=profile.work?.current?'In development':'Pit Wall';
-const heroTitle=describe(languages)+(active?' The glowing car shows '+active.name+', the primary language of the '+focus+' project.':'')+' Browse repositories.';
+const heroTitle=describe(languages)+(active?' The highlighted car shows '+active.name+', the primary language of '+latest.name+'.':'')+' Browse repositories.';
 const orbit=require('./circuit.cjs');
 function dimensions(phone){
   return phone?{w:420,h:303,x:210,y:135,k:.53}:{w:1000,h:532,x:510,y:283,k:1};
@@ -77,9 +69,6 @@ function hero(phone=false,t=0,animate=true,part='all',ranked=languages) {
   const {w,h,x,y,k}=dimensions(phone);
   const lights=starLight(t,animate);
   const featuredLanguage=grid.find(l=>l.name===active?.name);
-  const key=featuredLanguage?`<g transform="translate(${w-(phone?24:34)} ${phone?26:36})">
-    <circle cx="-3" cy="-4" r="10" fill="url(#spark)"/><circle cx="-3" cy="-4" r="2.5" fill="#b2e5ff"/>
-    ${detail(-16,0,(profile.work?.current?'Active':'Pit Wall')+' · '+orbit.labelFor(featuredLanguage.name),phone?13.5:14,ice,'text-anchor="end"')}</g>`:'';
   return svg(w,h,describe(grid),`
     <defs>
       <linearGradient id="fadeOut" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000"/></linearGradient>
@@ -94,7 +83,7 @@ function hero(phone=false,t=0,animate=true,part='all',ranked=languages) {
     ${dust(w,phone?246:h,719,animate)}`}
     ${part==='sky'?'':`<g transform="translate(0 ${phone?0:-29}) scale(${w/1000})">${lights}</g>
     <g transform="translate(${x} ${y}) scale(${k})">${orbit.scene(grid,phone,t,animate,featuredLanguage?.name)}</g>`}
-    ${part==='motion'?'':(phone?detail(24,26,'CODE BY LANGUAGE',14,ice,'font-weight="bold" letter-spacing="1"'):tag(34,36,'PUBLIC CODE BY LANGUAGE'))+key}
+    ${part==='motion'?'':(phone?detail(24,26,'CODE BY LANGUAGE',14,ice,'font-weight="bold" letter-spacing="1"'):tag(34,36,'PUBLIC CODE BY LANGUAGE'))}
     `,0,'scene');
 }
 function lines(str,width,max=3){
@@ -127,28 +116,10 @@ function avatarMark(x,y,r){
     </g>`;
 }
 const workplace=[settings.location,settings.workStyle].filter(Boolean).join(' · ');
-const bioTitle=[role+'.',intro,availability+'.',workplace&&workplace+'.'].filter(Boolean).join(' ');
-function driverLines(text,phone){
-  if(!text)return [];
-  const limit=phone?39:65;
-  const rows=lines(text,limit,5);
-  if(rows.length!==2)return rows;
-  // Balance two short lines, favoring punctuation and the start of a phrase.
-  const line=rows.join(' ');
-  let best=Infinity,result=rows;
-  for(const {index} of line.matchAll(/ /g)){
-    const before=line.slice(0,index),after=line.slice(index+1);
-    if(Math.max(before.length,after.length)>limit)continue;
-    const score=Math.abs(before.length-after.length)-(/[,!.?]$/.test(before)?24:/^(of|by|with|from|and) /.test(after)?12:0);
-    if(score<best){best=score;result=[before,after]}
-  }
-  return result;
-}
+const bioTitle=[role+'.',availability+'.',workplace&&workplace+'.'].filter(Boolean).join(' ');
 function bio(phone){
   const w=phone?420:840,x=phone?24:28;
-  const body=driverLines(intro,phone);
-  const y=phone?130:111;
-  const status=y+body.length*23+10;
+  const status=phone?134:116;
   const locationRows=workplace?lines(workplace,phone?37:52,2):[];
   const stacked=phone||workplace.length>36;
   const h=status+(phone?23:26)+(stacked?locationRows.length*23:0);
@@ -167,11 +138,10 @@ function bio(phone){
     ${heading(x,phone?30:33,w-reserve,'DRIVER PROFILE')}
     ${location}
     ${title}
-    ${body.map((s,i)=>say(x,y+i*23,s,18,soft)).join('')}
     <circle cx="${x+4}" cy="${status-4.5}" r="10" fill="url(#mist)" opacity=".8"/>
     <circle cx="${x+4}" cy="${status-4.5}" r="3.1" fill="#8ddaff"/>
     ${detail(x+18,status,availability,phone?15.5:15,'#a8dcf8')}
-    ${avatarMark(phone?352:717,phone?82:99,phone?29:49)}
+    ${avatarMark(phone?352:717,phone?82:86,phone?29:43)}
   `,0,'top');
 }
 const icons=[
@@ -280,15 +250,9 @@ function specs(phone){
   return svg(w,height,specsTitle,heading(x,28,w,'ENGINE SPECIFICATIONS')+body,44);
 }
 
-function section(phone,footer=false) {
+function section(phone){
   const w=phone?420:840,x=phone?24:28;
-  if(!footer)return svg(w,54,'Featured builds',heading(x,34,w,'FEATURED BUILDS'),32);
-  const text=phone?['I built this profile with animated SVGs.','GitHub Actions refreshes it every six hours.']:
-    ['I built this profile with animated SVGs. GitHub Actions refreshes it every six hours.'];
-  return svg(w,phone?105:83,'Behind the circuit · '+text.join(' '),
-    checker(x,31)+tag(x+31,31,'BEHIND THE CIRCUIT')+
-    ruler(x+208,26.5,w-x-26)+arrow(w-x-10,31)+
-    text.map((s,i)=>say(x,58+21*i,s,phone?16:15,soft)).join(''),64,'bottom');
+  return svg(w,54,'Featured builds',heading(x,34,w,'FEATURED BUILDS'),32);
 }
 function history(phone){
   const {days,total,active}=activity;
@@ -309,11 +273,11 @@ function history(phone){
   }).join('');
   const facts=total+' contributions over '+active+' active days';
   const text=detail(x,h-11,facts,phone?13:13.5,soft);
-  return svg(w,h,facts,heading(x,32,w,'RACE HISTORY','365 DAYS')+months+heat+text,71);
+  return svg(w,h,facts,heading(x,32,w,'RACE HISTORY','365 DAYS')+months+heat+text,71,'bottom');
 }
-const additions=require('./pit.cjs').panels(profile,latest,{featured,
-  base,display,svg,heading,say,tag,detail,arrow,ink,soft,ice,muted
+const additions=require('./evidence.cjs').panels(profile,{featured,
+  base,svg,heading,say,tag,detail,arrow,ink,soft
 });
-return {...additions,specs,specsTitle,section,links,profile,base,featured,languages,dimensions,hero,heroTitle,bio,bioTitle,contact,card,projectTitle,history,activity};
+return {...additions,specs,specsTitle,section,links,profile,base,featured,languages,dimensions,hero,heroTitle,bio,bioTitle,intro,contact,card,projectTitle,history,activity};
 }
 module.exports={createPanels,description,display};

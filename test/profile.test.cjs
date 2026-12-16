@@ -90,7 +90,7 @@ test('refresh loads every page, skips the profile and only authenticates the API
   assert.deepEqual(result.profile.socials,['https://x.com/driver']);
   assert.deepEqual(result.avatar,avatar);
   const output=assemble(result.profile,result.avatar,{intro:'',role:'',skills:[]});
-  assert.match(output['assets/driver.svg'],/Build &amp; learn/);
+  assert.doesNotMatch(output['README.md'],/Build &amp; learn/);
   assert.match(output['assets/project-1.svg'],/A &lt; B &amp; C/);
   assert.ok(!output['assets/project-3.svg']);
   assert.match(output['README.md'],/Racer\/beta/);
@@ -238,8 +238,8 @@ test('Email hover shows the address without adding a second contact row',()=>{
   }
   const rows=md.split('<br>');
   assert.ok(rows[0].includes('assets/driver.svg'));
-  assert.ok(rows[2].includes('assets/circuit.svg'));
-  const contacts=rows[1];
+  assert.ok(md.indexOf('assets/circuit.svg')>md.indexOf('assets/x.svg'));
+  const contacts=rows[1].split('</p>')[0];
   const widths=[...contacts.matchAll(/width="(\d+)%"/g)].map(m=>Number(m[1]));
   assert.equal(widths.reduce((a,b)=>a+b,0),100);
   assert.deepEqual([...contacts.matchAll(/<img src="\.\/assets\/([\w-]+)\.svg/g)].map(m=>m[1]),
@@ -318,7 +318,7 @@ test('saved data reproduces all linked images, including phone variants',()=>{
     assert.ok(live.includes('id="moonlight"')&&live.includes('dur="'+lap+'s"'),key);
     assert.ok(illuminate(id,!!phone,still,0)===illuminate(id,!!phone,still,lap),key);
   }
-  for(const id of ['driver','specs','history','behind']){
+  for(const id of ['driver','specs','history']){
     for(const suffix of ['','-phone'])assert.ok(files['assets/'+id+suffix+'-still.svg']);
   }
   assert.match(files['assets/circuit.svg'],/<animateTransform\b/);
@@ -379,8 +379,9 @@ test('custom roles and long project names stay readable without changing the pro
   for(const suffix of ['','-phone']){
     const driver=output['assets/driver'+suffix+'.svg'];
     assert.match(driver,/<text[^>]*>Cloud &amp; API/);
-    assert.match(driver,/Ship &lt;small&gt; changes/);
+    assert.doesNotMatch(driver,/Ship &lt;small&gt; changes/);
   }
+  assert.match(output['README.md'],/<p align="center">Ship &lt;small&gt; changes\.<\/p>/);
   assert.ok(output['README.md'].includes('/'+project.name+'"'));
   const visible=output['assets/project-1.svg'].match(/<text[^>]*>[^<]+/g);
   assert.ok(visible.some(row=>row.endsWith('…')));
