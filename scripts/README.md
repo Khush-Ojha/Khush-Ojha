@@ -74,7 +74,7 @@ The camera drifts over 40 seconds while each car takes 20 seconds per lap. Persp
 
 [The moon](moon.cjs) cycles through 640 views in 80 seconds. The phone atlas uses 56-pixel frames and the desktop atlas uses 96-pixel frames. On phones, two-line language labels follow the cars and fade at the moon crossing. Three layers of [stars](space.cjs) drift at different speeds to give the background depth.
 
-Featured Builds groups four independently linked project images in pairs. At viewport widths of 1024, 1100, 1160, 1220 and 1280 pixels the cards use intrinsic widths of 312, 326, 366, 394 and 420 pixels respectively. Below 1024 pixels the taller phone cards wrap into a single column. Pairs can also wrap if the available space is narrower than their combined width. Each animated panel has a still version for readers who prefer reduced motion.
+Featured Builds groups four independently linked project images in pairs. At viewport widths of 1024, 1160 and 1280 pixels the cards use intrinsic widths of 312, 366 and 420 pixels respectively. Below 1024 pixels the taller phone cards wrap into a single column. Pairs can also wrap if the available space is narrower than their combined width. Each animated panel has a still version for readers who prefer reduced motion.
 
 The renderer samples the cars over a 40-second loop. For long animation sequences it drops redundant intermediate keys only when linear interpolation stays within the tolerances in `circuit.cjs`. The track, camera, moon and front/back layer changes retain their original samples.
 

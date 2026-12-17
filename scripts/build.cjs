@@ -12,7 +12,7 @@ const root=path.join(__dirname,'..');
 const read=p=>fs.readFileSync(path.join(root,p));
 const sky=read('scripts/art/space.png').toString('base64');
 const portrait=avatar=>'data:'+avatarType(avatar)+';base64,'+avatar.toString('base64');
-const cardSizes=[['-compact',1099,312],['-laptop',1159,326],['-medium',1219,366],['-wide',1279,394]];
+const cardSizes=[['-compact',1159,312],['-medium',1279,366]];
 const count=(n,unit)=>n+' '+unit+(n===1?'':'s');
 
 function anchor(url,content){
@@ -31,13 +31,6 @@ function assemble(profile,avatar,settings,warnings=[]){
       const svg=render(phone,motion);
       files[key+'.svg']=motion?illuminate(id,phone,svg):svg;
       if(motion)files[key+'-still.svg']=render(phone,false);
-      // Each card fills the available column on phones and tablets. Keep its viewBox.
-      if(paired&&phone){
-        for(const state of motion?['','-still']:['']){
-          const file=key+state+'.svg';
-          files[file]=files[file].replace(/width="420" height="(\d+)"/,(_,h)=>`width="840" height="${2*h}"`);
-        }
-      }
     }
     // Hash the exact bytes written for each size and motion preference.
     function url(suffix){

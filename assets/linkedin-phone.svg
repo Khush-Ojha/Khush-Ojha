@@ -3,5 +3,5 @@
       <g font-family="'Segoe UI',Arial,sans-serif">
     <path d="M0 .5H105" stroke="#202934"/>
     <path d="M3 1H17Q19 1 19 3V17Q19 19 17 19H3Q1 19 1 17V3Q1 1 3 1ZM5.7 8.6V15M5.7 5.4V5.6M9.5 8.6V15M9.5 11.6C9.5 7.6 15 7.4 15 11.3V15" transform="translate(42 14) scale(1.05)" fill="none" stroke="#b6cee7" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round"/>
-    <text x="52.5" y="62" fill="#edf1f6" font-size="20" text-anchor="middle" font-weight="500">LinkedIn</text>
+    <text x="52.5" y="62" fill="#edf1f6" font-size="18" text-anchor="middle" font-weight="500">LinkedIn</text>
     </g></svg>

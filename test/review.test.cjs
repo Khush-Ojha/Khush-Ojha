@@ -48,7 +48,7 @@ test('all card image URLs change with their content and unrelated card URLs stay
   const before=urls();
   data.repositories[0].description='Fresh summary';
   const after=urls();
-  assert.equal(before.size,24);
+  assert.equal(before.size,16);
   for(const [file,hash] of before)assert.equal(after.get(file)===hash,file.startsWith('assets/project-2'));
 });
 

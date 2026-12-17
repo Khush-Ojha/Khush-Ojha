@@ -3,5 +3,5 @@
       <g font-family="'Segoe UI',Arial,sans-serif">
     <path d="M0 .5H100" stroke="#202934"/>
     <path d="M10 1a9 9 0 1 0 .01 0M10 1c-5 0-5 18 0 18S15 1 10 1M1 10h18" transform="translate(39.5 14) scale(1.05)" fill="none" stroke="#b6cee7" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round"/>
-    <text x="50" y="62" fill="#edf1f6" font-size="18.32358674463938" text-anchor="middle" font-weight="500">Portfolio</text>
+    <text x="50" y="62" fill="#edf1f6" font-size="16.333333333333332" text-anchor="middle" font-weight="500">Portfolio</text>
     </g></svg>

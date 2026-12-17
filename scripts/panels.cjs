@@ -126,7 +126,7 @@ function bio(phone){
     const left=stacked?x:w-x-reserve+22;
     const top=stacked?status+extra+23*(i+1):33;
     const pin=i?'':`<g transform="translate(${left+4} ${top-5})" fill="none" stroke="#9ed2f0" stroke-width="1.25"><path d="M0 6Q-5 1 -5 -2A5 5 0 0 1 5 -2Q5 1 0 6Z"/><circle cy="-2" r="1.7"/></g>`;
-    return pin+detail(left+18,top,line,phone?16:14,ice);
+    return pin+detail(left+18,top,line,phone?15:14,ice);
   }).join('');
   const title=role===defaultRole?
     `<g transform="translate(${x+4} ${phone?47:54}) skewX(-10) translate(${-x} ${phone?-47:-54})">${roleMark(x,phone).replaceAll('stroke-width="3.5"','stroke-width="4.25"')}</g>`:lines(role,phone?19:35,2).map((row,i)=>
@@ -138,7 +138,7 @@ function bio(phone){
     ${title}
     ${statusRows.length?`<circle cx="${x+4}" cy="${status-4.5}" r="10" fill="url(#mist)" opacity=".8"/>
     <circle cx="${x+4}" cy="${status-4.5}" r="3.1" fill="#8ddaff"/>
-    ${statusRows.map((line,i)=>detail(x+18,status+22*i,line,phone?15.75:15,'#a8dcf8')).join('')}`:''}
+    ${statusRows.map((line,i)=>detail(x+18,status+22*i,line,phone?15.5:15,'#a8dcf8')).join('')}`:''}
     ${avatarMark(phone?352:717,portraitY,phone?29:43)}
   `,0,'top');
 }
@@ -156,7 +156,7 @@ function contact(c,phone){
   const handle=c.name==='X'&&!!c.href;
   // Keep the handle inside the tile even when a browser substitutes a wider font.
   const size=handle?Math.min(phone?17:16,(phone?111:148)/((phone?.54:.6)*name.length)):
-    phone?Math.min(20,(w-6)/(.57*name.length)):17;
+    phone?Math.min(18,147/name.length):17;
   const labelWidth=handle?+(name.length*size*(phone?.54:.6)).toFixed(2):name.length*size*.57;
   const textAttrs=[phone?'text-anchor="middle"':'',handle?`textLength="${labelWidth}" lengthAdjust="spacingAndGlyphs"`:''].filter(Boolean).join(' ');
   const start=Math.round((w-labelWidth-32-(c.href?24:0))/2);
@@ -195,8 +195,8 @@ const projectTitle=repo=>[display(repo),...technologies(repo),description(repo)]
 function cardCaption(repo,i,left,y,phone){
   const items=technologies(repo),id='P0'+(i+1);
   const style='font-weight="bold" letter-spacing="1.25"';
-  if(!items.length)return detail(left,y,id+'   /   PROJECT',phone?14:12.5,'#99d5f5',style);
-  const size=Math.min(phone?15.5:14,Math.max(10,(290-items.length*40)/(.61*items.join('').length)));
+  if(!items.length)return detail(left,y,id+'   /   PROJECT',12.5,'#99d5f5',style);
+  const size=Math.min(14,Math.max(10,(290-items.length*40)/(.61*items.join('').length)));
   let cursor=left+53;
   const marks=items.map(item=>{
     const start=cursor;
@@ -205,7 +205,7 @@ function cardCaption(repo,i,left,y,phone){
     return `<path transform="translate(${start} ${y-14}) scale(.75)" d="${icon(item)}" fill="none" stroke="${ice}" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>`+
       detail(start+23,y,label,size,phone?"#d1e6fa":ice);
   });
-  return detail(left,y,id,phone?14:12.5,'#99d5f5',style)+`<path d="M${left+39} ${y-11}v13" stroke="#3b5065"/>`+marks.join('');
+  return detail(left,y,id,12.5,'#99d5f5',style)+`<path d="M${left+39} ${y-11}v13" stroke="#3b5065"/>`+marks.join('');
 }
 function card(repo,i,phone,live){
   const text=description(repo);
@@ -237,7 +237,7 @@ function card(repo,i,phone,live){
     </g>
     ${cardCaption(repo,i,left,phone?28:30,phone)}
     ${say(left-1,phone?61:62,name,name.length>18?19:24,ink,'font-weight="700" letter-spacing="-.65"')}
-    ${rows.map((row,j)=>say(left,(phone?91:93)+j*(phone?23:21),row,phone?17.5:15.5,phone?'#d7dfe9':soft)).join('')}
+    ${rows.map((row,j)=>say(left,(phone?91:93)+j*(phone?23:21),row,phone?17:15.5,phone?'#d7dfe9':soft)).join('')}
     <circle cx="${w-x-5}" cy="23" r="11" fill="#000"/>
     ${arrow(w-x-10,28)}`,i+8);
 }

@@ -3,5 +3,5 @@
       <g font-family="'Segoe UI',Arial,sans-serif">
     <path d="M0 .5H80" stroke="#202934"/>
     <path d="M1 4h18v12H1ZM1 4l9 7 9-7" transform="translate(29.5 14) scale(1.05)" fill="none" stroke="#b6cee7" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round"/>
-    <text x="40" y="62" fill="#edf1f6" font-size="20" text-anchor="middle" font-weight="500">Email</text>
+    <text x="40" y="62" fill="#edf1f6" font-size="18" text-anchor="middle" font-weight="500">Email</text>
     </g></svg>

@@ -23,9 +23,9 @@ function measure(name,size){
   return Math.ceil(units*size)+25;
 }
 function skillPanel({name,items},phone,linked,{say,detail,arrow,ink,muted}){
-  const x=phone?24:28,width=420-2*x,font=phone?18:15.5;
+  const x=phone?24:28,width=420-2*x,font=phone?17:15.5;
   let body='<path d="M'+x+' .5h'+width+'" stroke="#202b35"/>'+
-    detail(x,21,name.toUpperCase(),phone?14:12,phone?'#bbd1e8':muted,'letter-spacing="1.2"')+
+    detail(x,21,name.toUpperCase(),phone?13:12,phone?'#bbd1e8':muted,'letter-spacing="1.2"')+
     (linked?arrow(420-x-10,21):'');
   let cursor=0,row=0;
   for(const item of items){

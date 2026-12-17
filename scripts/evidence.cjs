@@ -30,10 +30,10 @@ function panels(profile,{featured,checked,base,svg,heading,say,tag,detail,arrow,
     const title=[label,topic,result,explanation].join(' · ')+' View the test and pinned revision.';
     function draw(phone){
       const w=phone?420:840,x=phone?24:28,r=w-x,y=phone?25:29;
-      const number=detail(x,y-1,'P0'+position,phone?14:12.5,blue,'letter-spacing="1.25" font-weight="bold"');
+      const number=detail(x,y-1,'P0'+position,12.5,blue,'letter-spacing="1.25" font-weight="bold"');
       const name=say(x+44,y,label,phone?17:16,ink,'font-weight="600"');
-      const subject=say(phone?x+44:x+245,phone?48:y,topic,phone?16.5:16,phone?'#d4dfec':soft);
-      const metric=detail(r-30,y,result,phone?15.5:16,blue,'font-weight="bold" '+end);
+      const subject=say(phone?x+44:x+245,phone?48:y,topic,phone?15.5:16,phone?'#d4dfec':soft);
+      const metric=detail(r-30,y,result,phone?14.5:16,blue,'font-weight="bold" '+end);
       return svg(w,phone?64:47,title,rule(x,.5,r)+number+name+subject+metric+arrow(r-10,y-1),45+i);
     }
     return {title,draw,href:base+'/'+profile.login+'/blob/main/evidence/README.md#'+source};

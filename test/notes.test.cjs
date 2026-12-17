@@ -63,7 +63,7 @@ test('skill groups open matching source examples after reordering and custom gro
     const row=rows[Math.floor(i/2)],target='evidence/skills.md#'+name.toLowerCase();
     if(name==='Extra'){assert.ok(!row.includes('<a '));continue}
     assert.ok(page.includes('## '+name)&&row.includes(target));
-    for(const suffix of ['','-phone','-compact','-laptop','-medium','-wide']){
+    for(const suffix of ['','-phone','-compact','-medium']){
       const id='assets/skill-'+(i+1)+suffix;
       assert.ok(files[id+'.svg'].includes(name.toUpperCase()));
       assert.match(files[id+'.svg'],/<animate/);
