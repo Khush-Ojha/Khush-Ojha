@@ -295,7 +295,7 @@ test('the four racing illustrations stay in place when pins change',()=>{
   }
 });
 test('the skills grid wraps additional entries and escapes custom labels',()=>{
-  const make=items=>createPanels(profile,portrait(avatar),sky,{skills:[{name:'Custom',items}]}).specs(true);
+  const make=items=>createPanels(profile,portrait(avatar),sky,{skills:[{name:'Custom',items}]}).skillCard(0,true);
   const rows=make(['C++','Rust','Test & Build','More tooling','Python','Go','TypeScript']);
   const height=svg=>Number(svg.match(/height="(\d+)"/)[1]);
   assert.ok(height(rows)>height(make(['C++'])));
@@ -326,7 +326,7 @@ test('saved data reproduces all linked images, including phone variants',()=>{
     const actual=fs.readFileSync(path.resolve(__dirname,'..',file),'utf8').replace(/\r\n/g,'\n');
     assert.ok(actual===svg,'Rebuild '+file+' with node scripts/build.cjs');
     if(file.endsWith('.svg')){
-      assert.match(svg,/<rect width="\d+" height="\d+" fill="#000"\/>/,file);
+      if(!file.startsWith('assets/finish'))assert.match(svg,/<rect width="\d+" height="\d+" fill="#000"\/>/,file);
       const markup=svg.replace(/data:image\/[^;"]+;base64,[^"]+/g,'');
       assert.ok(!/<script\b|href="https?:/i.test(markup),file+' must be self-contained');
       assert.ok(!/\b(NaN|Infinity)\b/.test(markup),file+' contains invalid coordinates');

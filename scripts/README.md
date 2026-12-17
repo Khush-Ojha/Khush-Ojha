@@ -38,6 +38,7 @@ The generator rewrites `README.md` and the artwork in `assets/`. Edit the source
 - The highlighted car represents the primary language of the most recently pushed eligible repository. A public pull request updated in the last 14 UTC days in one of the owner's eligible projects takes priority. The highlight only appears for a language in the top five.
 - Open source shows one merged public pull request in another owner's repository. The two pull request searches each check up to 25 recently updated public matches. The workflow reads public metadata and never executes project code.
 - Engineering Evidence follows the featured projects. [Reproduce the measurements](../evidence/README.md) before editing the examples in `evidence.cjs`. These numbers describe pinned revisions. The profile refresh does not remeasure them. Projects without a measured example get no evidence row.
+- Engine Specifications links the four default groups to [source examples](../evidence/skills.md). Check the examples when you edit the skills. New groups stay unlinked until you add a matching heading and include the group in `panels.cjs`.
 - Engineering notes follow the order of Featured Builds and only appear for eligible featured projects with a matching entry in `notes.cjs`. The whole disclosure disappears when there are no matches. Check the linked lines and update the pinned commit when revising an explanation.
 
 ## Behind the circuit

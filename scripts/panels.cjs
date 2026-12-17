@@ -1,7 +1,7 @@
 'use strict';
 const {summary,xml}=require('./stats.cjs');
 const {illustration}=require('./illustrations.cjs');
-const {grid,icon}=require('./skills.cjs');
+const {skillPanel,icon}=require('./skills.cjs');
 const {readLinks}=require('./contacts.cjs');
 const {lights:starLight}=require('./lights.cjs');
 const {ruler,ticks,dust}=require('./space.cjs');
@@ -243,13 +243,40 @@ function card(repo,i,phone,live){
     <circle cx="${w-x-5}" cy="23" r="11" fill="#000"/>
     ${arrow(w-x-10,28)}`,i+8);
 }
-const specsTitle='Engine specifications. '+settings.skills.map(g=>g.name+' — '+g.items.join(', ')).join('. ');
+const specsTitle='Engine specifications';
 function specs(phone){
   const w=phone?420:840,x=phone?24:28;
-  const {height,body}=grid(settings.skills,phone,{say,detail,ink,muted});
-  return svg(w,height,specsTitle,heading(x,28,w,'ENGINE SPECIFICATIONS')+body,44);
+  return svg(w,44,specsTitle,heading(x,28,w,'ENGINE SPECIFICATIONS'),44);
 }
-
+const skillGroups=settings.skills.map(({name,items})=>{
+  const slug=name.toLowerCase();
+  const linked=profile.login.toLowerCase()==='khush-ojha'&&['languages','networking','tooling','testing'].includes(slug);
+  const href=linked?base+'/'+profile.login+'/blob/main/evidence/skills.md#'+slug:null;
+  const title=name+' — '+items.join(', ')+(linked?' · View source examples':'');
+  return {title,href,draw:phone=>skillPanel({name,items},phone,linked,{say,detail,arrow,ink,muted})};
+});
+function skillCard(i,phone){
+  const {title,draw}=skillGroups[i];
+  const panel=draw(phone),partner=skillGroups[i^1];
+  const height=phone||!partner?panel.height:Math.max(panel.height,partner.draw(false).height);
+  return svg(420,height,title,panel.body,55+i);
+}
+function browse(phone){
+  const w=phone?420:840,x=phone?24:28,r=w-x;
+  const label='Explore all repositories';
+  return svg(w,phone?46:42,label,ruler(x,21,r-(phone?261:249))+
+    detail(r-23,26,label,phone?15:14,ice,'text-anchor="end"')+arrow(r-10,26),61);
+}
+function finish(phone){
+  const w=phone?420:840,mid=w/2;
+  const squares=Array.from({length:21},(_,i)=>{
+    const col=i%7,row=Math.floor(i/7);
+    return (col+row)%2?'':'<rect x="'+(col*4)+'" y="'+(row*4)+'" width="4" height="4"/>';
+  }).join('');
+  const pattern='<g transform="translate('+(mid-12)+' 11) skewX(-16)" fill="#889eb4">'+squares+'</g>';
+  const bars='<path d="M'+(mid-105)+' 17h80m50 0h80" stroke="#425264"/>';
+  return svg(w,34,'Checkered flag',bars+pattern,0,'scene');
+}
 function section(phone){
   const w=phone?420:840,x=phone?24:28;
   return svg(w,54,'Featured builds',heading(x,34,w,'FEATURED BUILDS'),32);
@@ -278,6 +305,6 @@ function history(phone){
 const additions=require('./evidence.cjs').panels(profile,{featured,
   base,svg,heading,say,tag,detail,arrow,ink,soft
 });
-return {...additions,specs,specsTitle,section,links,profile,base,featured,languages,dimensions,hero,heroTitle,bio,bioTitle,intro,contact,card,projectTitle,history,activity};
+return {...additions,specs,specsTitle,skillGroups,skillCard,browse,finish,section,links,profile,base,featured,languages,dimensions,hero,heroTitle,bio,bioTitle,intro,contact,card,projectTitle,history,activity};
 }
 module.exports={createPanels,description,display};

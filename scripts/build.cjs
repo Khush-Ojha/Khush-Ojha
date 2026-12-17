@@ -20,10 +20,10 @@ function anchor(url,content){
   return `<a href="${xml(url)}"${title}>${content}</a>`;
 }
 function assemble(profile,avatar,settings){
-  const {links,base,featured,hero,heroTitle,bio,bioTitle,contact,specs,specsTitle,section,card,projectTitle,activity:a,history,intro,collaboration,highlights,highlightsHeader}=createPanels(profile,portrait(avatar),sky,settings);
+  const {links,base,featured,hero,heroTitle,bio,bioTitle,contact,specs,specsTitle,skillGroups,skillCard,browse,finish,section,card,projectTitle,activity:a,history,intro,collaboration,highlights,highlightsHeader}=createPanels(profile,portrait(avatar),sky,settings);
   const rows=[],files={};
   function tile(id,alt,render,options={}){
-    const {href,width='100%',motion=true,project=false}=options;
+    const {href,width='100%',motion=true,paired=false}=options;
     for(const phone of [false,true]){
       const key='assets/'+id+(phone?'-phone':'');
       const svg=render(phone,motion);
@@ -34,17 +34,17 @@ function assemble(profile,avatar,settings){
     // its content changes, without forcing a reload on activity-only refreshes.
     function url(suffix){
       const file=`assets/${id}${suffix}.svg`;
-      if(!['driver','resume','email','portfolio','linkedin','x','circuit','history','highlights','collaboration'].includes(id)&&!id.startsWith('highlight-'))return './'+file;
+      if(!['driver','resume','email','portfolio','linkedin','x','circuit','history','highlights','specs','browse','finish','collaboration'].includes(id)&&!id.startsWith('highlight-')&&!id.startsWith('skill-'))return './'+file;
       const version=createHash('sha256').update(files[file].replace(/[ \t]+$/gm,'')).digest('hex').slice(0,12);
       return './'+file+'?v='+version;
     }
     const source=(suffix,media)=>`<source media="${media}" srcset="${url(suffix)}">`;
     // Intrinsic card sizes let a pair fit beside GitHub's sidebar without
     // shrinking the phone cards to half width or duplicating any links.
-    const sizes=project?[['-phone',1023],['-compact',1159],['-medium',1279]]:[['-phone',760]];
-    if(project){
+    const sizes=paired?[['-phone',1023],['-compact',1159],['-medium',1279]]:[['-phone',760]];
+    if(paired){
       for(const [suffix,w] of [['-compact',312],['-medium',366]]){
-        for(const state of ['','-still']){
+        for(const state of motion?['','-still']:['']){
           const key='assets/'+id;
           files[key+suffix+state+'.svg']=files[key+state+'.svg'].replace(/width="(\d+)" height="(\d+)"/,(_,width,height)=>`width="${w}" height="${(height*w/width).toFixed(2)}"`);
         }
@@ -55,7 +55,7 @@ function assemble(profile,avatar,settings){
       const small=`(max-width: ${max}px)`;
       return (motion?source(suffix+'-still',small+' and '+reduce):'')+source(suffix,small);
     }).join('')+(motion?source('-still',reduce):'');
-    const pic=`<picture>${versions}<img src="${url('')}" alt="${xml(alt)}"${project?'':` width="${width}"`}></picture>`;
+    const pic=`<picture>${versions}<img src="${url('')}" alt="${xml(alt)}"${paired?'':` width="${width}"`}></picture>`;
     return anchor(href,pic);
   }
   rows.push([tile('driver',bioTitle,bio)]);
@@ -68,18 +68,24 @@ function assemble(profile,avatar,settings){
   const projects=featured.map((repo,i)=>{
     const href=base+'/'+encodeURIComponent(repo.name);
     return tile('project-'+(i+1),projectTitle(repo),
-      (phone,live)=>card(repo,i,phone,live),{href,project:true});
+      (phone,live)=>card(repo,i,phone,live),{href,paired:true});
   });
   for(let i=0;i<projects.length;i+=2)rows.push(projects.slice(i,i+2));
+  if(featured.length)rows.push([tile('browse','Explore all repositories',browse,{href:base+'?tab=repositories',motion:false})]);
   if(highlights.length){
     rows.push([tile('highlights','Engineering evidence · Tested on pinned revisions',highlightsHeader)]);
     highlights.forEach(({href,title,draw},i)=>rows.push([tile('highlight-'+(i+1),title,draw,{href})]));
   }
   const split=rows.length,notes=engineeringNotes(profile,featured);
   if(collaboration)rows.push([tile('collaboration',collaboration.title,collaboration.draw,{href:collaboration.href,motion:false})]);
-  rows.push([tile('specs',specsTitle,specs)]);
+  if(skillGroups.length){
+    rows.push([tile('specs',specsTitle,specs)]);
+    const groups=skillGroups.map(({href,title},i)=>tile('skill-'+(i+1),title,phone=>skillCard(i,phone),{paired:true,href}));
+    for(let i=0;i<groups.length;i+=2)rows.push(groups.slice(i,i+2));
+  }
   const facts=`${count(a.total,'contribution')} over ${count(a.active,'active day')} in the last 365 days through ${profile.through}.`;
   rows.push([tile('history','Race History. '+facts,history)]);
+  rows.push([tile('finish','Checkered flag',finish,{motion:false})]);
   const block=group=>'<p align="center">'+group.map(row=>row.join('')).join('<br>')+'</p>\n';
   // Keep the introduction selectable between contact links and the circuit.
   const lead=intro?block(rows.slice(0,2))+'\n<p align="center">'+xml(intro)+'</p>\n\n':'';
@@ -106,7 +112,7 @@ async function build(live=false){
     fs.writeFileSync(path.join(root,name),content);
   }
   for(const name of fs.readdirSync(path.join(root,'assets'))){
-    if(/^((project-[1-4]|featured|pit|behind|highlights|highlight-[1-4]|collaboration)(-phone|-compact|-medium)?(-still)?|activity(-small)?|builds(-small)?|driver-small)\.svg$/.test(name)&&!outputs['assets/'+name]){
+    if(/^((project-[1-4]|specs|skill-\d+|browse|featured|pit|behind|highlights|highlight-[1-4]|collaboration)(-phone|-compact|-medium)?(-still)?|activity(-small)?|builds(-small)?|driver-small)\.svg$/.test(name)&&!outputs['assets/'+name]){
       fs.unlinkSync(path.join(root,'assets',name));
     }
   }

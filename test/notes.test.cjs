@@ -9,6 +9,7 @@ test('engineering notes follow eligible featured projects, in order, with pinned
   assert.match(notes,/^<details>\n<summary>/);
   assert.ok(notes.indexOf('Mini-ORM')<notes.indexOf('DNS-Resolver'));
   assert.equal((notes.match(/\/blob\/[a-f0-9]{40}\/[\w./-]+#L\d+-L\d+/g)||[]).length,2);
+  assert.ok(notes.includes('P01')&&notes.includes('P03')&&!notes.includes('P02'));
   assert.doesNotMatch(notes,/Other|Go-Key-Value|Load-Balancer/);
 });
 test('no empty disclosure or unrelated engineering claims',()=>{
@@ -24,7 +25,9 @@ test('notes are separate from the cards and history, with accessible contact tex
   const md=assemble({...profile,pinned:[dns.name],repositories:[{...dns,languages:{Go:25},language:'Go'}]},avatar)['README.md'];
   assert.match(md,/project-1\.svg[^]*?<\/p>\s*<details>[^]*?<\/details>\s*<p align="center">[^]*?history\.svg/);
   assert.equal((md.match(/<details>/g)||[]).length,1);
-  assert.match(md,/<h4>DNS-Resolver · <a href=/);
+  assert.match(md,/<h4><samp>P01<\/samp> · DNS-Resolver · When should a cached address expire/);
+  for(const label of ['Problem','Implementation','Trade-off','Next step'])assert.ok(md.includes('<strong>'+label+'</strong>'));
+  assert.match(md,/View implementation/);
   assert.match(md,/assets\/featured\.svg[^]*?assets\/project-1\.svg[^]*?assets\/highlights\.svg[^]*?<details>[^]*?assets\/specs\.svg[^]*?assets\/history\.svg/);
   assert.doesNotMatch(md,/\?tab=overview/);
   assert.match(md,/main\.go#L24-L44/);
@@ -33,4 +36,34 @@ test('notes are separate from the cards and history, with accessible contact tex
   const email=md.match(/href="mailto:([^"]+)"/);
   if(email)assert.ok(md.includes('alt="Email '+decodeURIComponent(email[1])+'"'));
   assert.doesNotMatch(md,/alt=""/);
+});
+
+test('the repository link follows the cards and the checkered flag follows Race History',()=>{
+  const files=assemble({...profile,pinned:[dns.name],repositories:[{...dns,languages:{Go:2},language:'Go'}]},avatar);
+  const md=files['README.md'];
+  const rows=md.split('<br>');
+  const index=rows.findIndex(row=>row.includes('assets/project-1.svg'));
+  assert.ok(index>=0&&rows[index+1].includes('href="https://github.com/'+profile.login+'?tab=repositories"'));
+  assert.ok(rows[index+1].includes('Explore all repositories'));
+  assert.ok(rows.at(-2).includes('assets/history.svg')&&rows.at(-1).includes('assets/finish.svg'));
+  assert.throws(()=>assemble({...profile,pinned:[],repositories:[]},avatar),/Missing language data/);
+});
+
+test('skill groups open matching source examples after reordering and custom groups stay plain',()=>{
+  const page=require('node:fs').readFileSync(require('node:path').join(__dirname,'../evidence/skills.md'),'utf8');
+  const skills=['Testing','Languages','Networking','Tooling','Extra'].map(name=>({name,items:['Custom']}));
+  const files=assemble({...profile,login:'Khush-Ojha'},avatar,{skills});
+  const rows=files['README.md'].split('<br>').filter(row=>row.includes('assets/skill-'));
+  assert.equal(rows.length,3);
+  for(const [i,{name}] of skills.entries()){
+    const row=rows[Math.floor(i/2)],target='evidence/skills.md#'+name.toLowerCase();
+    if(name==='Extra'){assert.ok(!row.includes('<a '));continue}
+    assert.ok(page.includes('## '+name)&&row.includes(target));
+    for(const suffix of ['','-phone','-compact','-medium']){
+      const id='assets/skill-'+(i+1)+suffix;
+      assert.ok(files[id+'.svg'].includes(name.toUpperCase()));
+      assert.match(files[id+'.svg'],/<animate/);
+      assert.doesNotMatch(files[id+'-still.svg'],/<animate/);
+    }
+  }
 });

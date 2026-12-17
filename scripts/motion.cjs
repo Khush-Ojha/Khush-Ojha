@@ -88,10 +88,10 @@ function illuminate(id,phone,svg,time){
     const flash='<ellipse cx="'+(x+8)+'" cy="'+y+'" rx="21" ry="13" fill="url(#moonlight)"/>';
     accents+=blink(9.96+n*.36,flash,.55,.52);
   }
-  if(id==='specs'){
+  if(id.startsWith('skill-')){
     const icons=[...svg.matchAll(/<path transform="translate\(([\d.]+) ([\d.]+)\) scale\(\.75\)" d="([^"]+)"/g)];
     icons.forEach(([,sx,sy,d],i)=>{
-      const t=12.05+1.58*(i+.5)/icons.length;
+      const t=12.05+.4*((Number(id.slice(6))-1)%4)+.38*(i+.5)/icons.length;
       accents+=blink(t,`<g transform="translate(${sx} ${sy}) scale(.75)">
         <circle cx="12" cy="12" r="24" fill="url(#moonlight)" opacity=".48"/>
         <path d="${d}" stroke="#8ddaff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`,.86,.51);
