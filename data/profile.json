@@ -1,7 +1,7 @@
 {
   "login": "Khush-Ojha",
   "bio": "Building backend systems with Go and TypeScript. Interested in networking, concurrency and developer tools.",
-  "location": "",
+  "location": "INDIA",
   "publicRepos": 8,
   "followers": 9,
   "socials": [
@@ -17,6 +17,7 @@
   "repositories": [
     {
       "name": "DNS-Resolver",
+      "head": "4ec55ce5ef533d0367ef6d4e6bc3d88d303185c8",
       "description": "A program that translates a human-readable domain name (like google.com) into an IP address",
       "language": "Go",
       "pushedAt": "2026-01-02T04:02:54Z",
@@ -28,6 +29,7 @@
     },
     {
       "name": "Mini-ORM",
+      "head": "ef86532d789bc37e9445d1debbe56e18b857c872",
       "description": "Type-safe ORM with automatic static inference",
       "language": "TypeScript",
       "pushedAt": "2025-12-24T04:55:28Z",
@@ -40,6 +42,7 @@
     },
     {
       "name": "Go-Key-Value",
+      "head": "e90404608a874d9aef6bba4ebf67f64a47b6e3aa",
       "description": "A Persistent, Thread-Safe In-Memory Key-Value Store",
       "language": "Go",
       "pushedAt": "2025-12-23T06:02:14Z",
@@ -51,6 +54,7 @@
     },
     {
       "name": "Load-Balancer",
+      "head": "7ed1893770a2b18a73bcc4556dca15ea51652193",
       "description": "Go-LoadBalancer: A High-Performance HTTP Load Balancer",
       "language": "Go",
       "pushedAt": "2025-12-15T15:13:45Z",
@@ -62,6 +66,7 @@
     },
     {
       "name": "Server-Go",
+      "head": "0235e364022c622696ca8bb72de73c21368fe840",
       "description": "A simple Go server that serves static files and handles GET/POST routes.",
       "language": "Go",
       "pushedAt": "2025-12-12T17:59:22Z",
@@ -74,6 +79,7 @@
     },
     {
       "name": "GIT-intelligent-issue-triage",
+      "head": "f38cc7d7757b81c62c3382922e5a853714a8566a",
       "description": "An AI-powered bot that automatically classifies and labels GitHub issues using NLP.",
       "language": "Python",
       "pushedAt": "2025-09-25T08:41:05Z",
@@ -112,7 +118,7 @@
     "2026-12-14": 15,
     "2026-12-15": 4,
     "2026-12-16": 1,
-    "2026-12-17": 1
+    "2026-12-17": 2
   },
   "work": {}
 }
