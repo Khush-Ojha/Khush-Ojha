@@ -119,6 +119,8 @@ function bio(phone){
   const locationRows=workplace?lines(workplace,phone?37:52,2):[];
   const stacked=phone||workplace.length>36;
   const h=status+extra+(phone?23:26)+(stacked?locationRows.length*23:0);
+  // The desktop profile has about 6px between the header and the contact rule.
+  const portraitY=phone?82:stacked||!workplace?86:(33+h+6)/2;
   const reserve=stacked||!workplace?0:workplace.length*8.6+42;
   const location=locationRows.map((line,i)=>{
     const left=stacked?x:w-x-reserve+22;
@@ -137,7 +139,7 @@ function bio(phone){
     ${statusRows.length?`<circle cx="${x+4}" cy="${status-4.5}" r="10" fill="url(#mist)" opacity=".8"/>
     <circle cx="${x+4}" cy="${status-4.5}" r="3.1" fill="#8ddaff"/>
     ${statusRows.map((line,i)=>detail(x+18,status+22*i,line,phone?15.75:15,'#a8dcf8')).join('')}`:''}
-    ${avatarMark(phone?352:717,phone?82:86,phone?29:43)}
+    ${avatarMark(phone?352:717,portraitY,phone?29:43)}
   `,0,'top');
 }
 const icons=[

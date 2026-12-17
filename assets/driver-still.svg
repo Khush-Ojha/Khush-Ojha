@@ -15,7 +15,7 @@
       <linearGradient id="rim" x2=".36" y2="1"><stop stop-color="#f6fbff"/><stop offset=".57" stop-color="#8c9daf"/><stop offset="1" stop-color="#35424e"/></linearGradient>
       <linearGradient id="orbit"><stop stop-color="#d4e6ff"/><stop offset=".4" stop-color="#7387a4" stop-opacity=".25"/><stop offset="1" stop-color="#c8dbf3"/></linearGradient>
     </defs>
-    <g transform="translate(717 86) scale(0.8269230769230769)">
+    <g transform="translate(717 90.5) scale(0.8269230769230769)">
       <circle r="102" fill="url(#mist)" opacity=".32"/>
       <g transform="rotate(-25)">
         <ellipse rx="98" ry="25" stroke="url(#orbit)" stroke-width="1.1" fill="none" opacity=".59"/>
