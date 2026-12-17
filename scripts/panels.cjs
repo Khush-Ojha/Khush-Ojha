@@ -5,21 +5,7 @@ const {skillPanel,icon}=require('./skills.cjs');
 const {readLinks}=require('./contacts.cjs');
 const {lights:starLight}=require('./lights.cjs');
 const {ruler,ticks,dust}=require('./space.cjs');
-const copy=new Map([
-  ['A program that translates a human-readable domain name (like google.com) into an IP address',
-    'Resolves IPv4 addresses via DNS referrals and aliases.'],
-  ['Type-safe ORM with automatic static inference',
-    'Infers types from schemas and checks records at runtime.'],
-  ['A Persistent, Thread-Safe In-Memory Key-Value Store',
-    'Replays an append-only log to restore keys on restart.'],
-  ['Go-LoadBalancer: A High-Performance HTTP Load Balancer',
-    'Routes requests to healthy servers in round-robin order.']
-]);
-const names=new Map([['DNS-Resolver','DNS Resolver'],['Mini-ORM','Mini ORM'],['Go-Key-Value','Go Key-Value Store'],['Load-Balancer','Load Balancer']]);
-const display=repo=>names.get(repo.name)||repo.name;
-function description(repo){
-  return copy.get(repo.description)||repo.description||'Open the repository on GitHub.';
-}
+const {review}=require('./review.cjs');
 function createPanels(profile,face,sky,settings=require('./profile.cjs').settings){
 const {languages,featured,activity,latest:recent}=summary(profile);
 const latest=profile.repositories.find(r=>profile.work?.current?.repo===profile.login+'/'+r.name)||recent;
@@ -29,10 +15,11 @@ const ink='#edf1f6',ice='#b6cee7',soft='#c1c9d3',muted='#98a9bf';
 const {role:defaultRole,roleMark}=require('./driver-lettering.cjs');
 const role=settings.role||defaultRole;
 const intro=settings.intro||'';
-// A change to GitHub pins restores their exact order.
-if(profile.pinned.join('/')==='DNS-Resolver/Mini-ORM/Go-Key-Value/Load-Balancer/Server-Go'&&featured[3]?.name==='Load-Balancer')
-  featured.splice(1,0,featured.pop());
-const availability='Open to internships & full-time roles';
+const checked=review(profile,featured,settings);
+const entry=repo=>checked.projects.get(repo.name);
+const display=repo=>entry(repo)?.title||repo.name;
+const description=repo=>entry(repo)?.summary||repo.description||'Open the repository on GitHub.';
+const availability=settings.availability??require('./profile.cjs').settings.availability;
 const base='https://github.com/'+profile.login;
 const say=(x,y,s,size=16,color=ink,extra='')=>`<text x="${x}" y="${y}" fill="${color}" font-size="${size}" ${extra}>${xml(s)}</text>`;
 const tag=(x,y,s,extra='')=>say(x,y,s,12,ice,`font-family="${mono}" font-weight="bold" letter-spacing="1.45" ${extra}`);
@@ -42,6 +29,13 @@ const def=`<radialGradient id="mist"><stop stop-color="#accdf0" stop-opacity=".4
   <linearGradient id="night" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#090e17"/><stop offset="1" stop-color="#03060b"/></linearGradient>
   <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#03060b" stop-opacity="0"/><stop offset="1" stop-color="#03060b"/></linearGradient>`;
 function svg(w,h,title,contents,seed,mode='full'){
+  // A contact is one slice of a single black row. Avoid double antialiasing
+  // at shared edges when the browser rounds the percentage widths.
+  if(['left','middle','right'].includes(mode)){
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" role="img" aria-label="${xml(title)}" style="background:#000">
+      <g font-family="${sans}" shape-rendering="crispEdges"><rect width="${w}" height="${h}" fill="#000"/></g>
+      <g font-family="${sans}">${contents}</g></svg>`;
+  }
   const shape=mode==='top'?`<rect width="${w}" height="${h+15}" rx="15"/>`:
     mode==='bottom'?`<rect y="-15" width="${w}" height="${h+15}" rx="15"/>`:
     `<rect width="${w}" height="${h}"/>`;
@@ -116,19 +110,21 @@ function avatarMark(x,y,r){
     </g>`;
 }
 const workplace=[settings.location,settings.workStyle].filter(Boolean).join(' · ');
-const bioTitle=[role+'.',availability+'.',workplace&&workplace+'.'].filter(Boolean).join(' ');
+const bioTitle=[role+'.',availability&&availability+'.',workplace&&workplace+'.'].filter(Boolean).join(' ');
 function bio(phone){
   const w=phone?420:840,x=phone?24:28;
   const status=phone?134:116;
+  const statusRows=availability?lines(availability,phone?37:55,3):[];
+  const extra=Math.max(0,statusRows.length-1)*22;
   const locationRows=workplace?lines(workplace,phone?37:52,2):[];
   const stacked=phone||workplace.length>36;
-  const h=status+(phone?23:26)+(stacked?locationRows.length*23:0);
+  const h=status+extra+(phone?23:26)+(stacked?locationRows.length*23:0);
   const reserve=stacked||!workplace?0:workplace.length*8.6+42;
   const location=locationRows.map((line,i)=>{
     const left=stacked?x:w-x-reserve+22;
-    const top=stacked?status+23*(i+1):33;
+    const top=stacked?status+extra+23*(i+1):33;
     const pin=i?'':`<g transform="translate(${left+4} ${top-5})" fill="none" stroke="#9ed2f0" stroke-width="1.25"><path d="M0 6Q-5 1 -5 -2A5 5 0 0 1 5 -2Q5 1 0 6Z"/><circle cy="-2" r="1.7"/></g>`;
-    return pin+detail(left+18,top,line,phone?15:14,ice);
+    return pin+detail(left+18,top,line,phone?16:14,ice);
   }).join('');
   const title=role===defaultRole?
     `<g transform="translate(${x+4} ${phone?47:54}) skewX(-10) translate(${-x} ${phone?-47:-54})">${roleMark(x,phone).replaceAll('stroke-width="3.5"','stroke-width="4.25"')}</g>`:lines(role,phone?19:35,2).map((row,i)=>
@@ -138,9 +134,9 @@ function bio(phone){
     ${heading(x,phone?30:33,w-reserve,'DRIVER PROFILE')}
     ${location}
     ${title}
-    <circle cx="${x+4}" cy="${status-4.5}" r="10" fill="url(#mist)" opacity=".8"/>
+    ${statusRows.length?`<circle cx="${x+4}" cy="${status-4.5}" r="10" fill="url(#mist)" opacity=".8"/>
     <circle cx="${x+4}" cy="${status-4.5}" r="3.1" fill="#8ddaff"/>
-    ${detail(x+18,status,availability,phone?15.5:15,'#a8dcf8')}
+    ${statusRows.map((line,i)=>detail(x+18,status+22*i,line,phone?15.75:15,'#a8dcf8')).join('')}`:''}
     ${avatarMark(phone?352:717,phone?82:86,phone?29:43)}
   `,0,'top');
 }
@@ -158,7 +154,7 @@ function contact(c,phone){
   const handle=c.name==='X'&&!!c.href;
   // Keep the handle inside the tile even when a browser substitutes a wider font.
   const size=handle?Math.min(phone?17:16,(phone?111:148)/((phone?.54:.6)*name.length)):
-    phone?Math.min(18,147/name.length):17;
+    phone?Math.min(20,(w-6)/(.57*name.length)):17;
   const labelWidth=handle?+(name.length*size*(phone?.54:.6)).toFixed(2):name.length*size*.57;
   const textAttrs=[phone?'text-anchor="middle"':'',handle?`textLength="${labelWidth}" lengthAdjust="spacingAndGlyphs"`:''].filter(Boolean).join(' ');
   const start=Math.round((w-labelWidth-32-(c.href?24:0))/2);
@@ -190,24 +186,24 @@ function projectLines(text,phone){
   wrap(0,[],0);
   return rows||lines(text,width,3);
 }
-const toolsByRepo=new Map([['DNS-Resolver','UDP'],['Load-Balancer','HTTP'],['Mini-ORM','Jest'],['Go-Key-Value','TCP']]);
 function technologies(repo){
-  const extra=profile.login.toLowerCase()==='khush-ojha'&&toolsByRepo.get(repo.name);
-  return [repo.language,extra].filter(Boolean);
+  return [...new Set([repo.language,entry(repo)?.technology].filter(Boolean))];
 }
 const projectTitle=repo=>[display(repo),...technologies(repo),description(repo)].join(' · ');
-function cardCaption(repo,i,left,y){
+function cardCaption(repo,i,left,y,phone){
   const items=technologies(repo),id='P0'+(i+1);
   const style='font-weight="bold" letter-spacing="1.25"';
-  if(items.length<2)return detail(left,y,id+'   /   '+(items[0]||'Project').toUpperCase(),12.5,'#99d5f5',style);
+  if(!items.length)return detail(left,y,id+'   /   PROJECT',phone?14:12.5,'#99d5f5',style);
+  const size=Math.min(phone?15.5:14,Math.max(10,(290-items.length*40)/(.61*items.join('').length)));
   let cursor=left+53;
   const marks=items.map(item=>{
     const start=cursor;
-    cursor+=40+item.length*8.4;
+    const label=item.length>17?item.slice(0,16)+"…":item;
+    cursor+=40+label.length*size*.6;
     return `<path transform="translate(${start} ${y-14}) scale(.75)" d="${icon(item)}" fill="none" stroke="${ice}" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>`+
-      detail(start+23,y,item,14,ice);
+      detail(start+23,y,label,size,phone?"#d1e6fa":ice);
   });
-  return detail(left,y,id,12.5,'#99d5f5',style)+`<path d="M${left+39} ${y-11}v13" stroke="#3b5065"/>`+marks.join('');
+  return detail(left,y,id,phone?14:12.5,'#99d5f5',style)+`<path d="M${left+39} ${y-11}v13" stroke="#3b5065"/>`+marks.join('');
 }
 function card(repo,i,phone,live){
   const text=description(repo);
@@ -237,9 +233,9 @@ function card(repo,i,phone,live){
         <g transform="scale(${scale}) translate(${-anchor[0]} ${-anchor[1]})" opacity="${phone?.78:.92}">${illustration(i,live)}</g>
       </g>
     </g>
-    ${cardCaption(repo,i,left,phone?28:30)}
+    ${cardCaption(repo,i,left,phone?28:30,phone)}
     ${say(left-1,phone?61:62,name,name.length>18?19:24,ink,'font-weight="700" letter-spacing="-.65"')}
-    ${rows.map((row,j)=>say(left,(phone?91:93)+j*(phone?23:21),row,phone?17:15.5,soft)).join('')}
+    ${rows.map((row,j)=>say(left,(phone?91:93)+j*(phone?23:21),row,phone?17.5:15.5,phone?'#d7dfe9':soft)).join('')}
     <circle cx="${w-x-5}" cy="23" r="11" fill="#000"/>
     ${arrow(w-x-10,28)}`,i+8);
 }
@@ -249,8 +245,8 @@ function specs(phone){
   return svg(w,44,specsTitle,heading(x,28,w,'ENGINE SPECIFICATIONS'),44);
 }
 const skillGroups=settings.skills.map(({name,items})=>{
-  const slug=name.toLowerCase();
-  const linked=profile.login.toLowerCase()==='khush-ojha'&&['languages','networking','tooling','testing'].includes(slug);
+  const slug=checked.groups.get(name)?.slug;
+  const linked=!!slug;
   const href=linked?base+'/'+profile.login+'/blob/main/evidence/skills.md#'+slug:null;
   const title=name+' — '+items.join(', ')+(linked?' · View source examples':'');
   return {title,href,draw:phone=>skillPanel({name,items},phone,linked,{say,detail,arrow,ink,muted})};
@@ -302,9 +298,9 @@ function history(phone){
   const text=detail(x,h-11,facts,phone?13:13.5,soft);
   return svg(w,h,facts,heading(x,32,w,'RACE HISTORY','365 DAYS')+months+heat+text,71,'bottom');
 }
-const additions=require('./evidence.cjs').panels(profile,{featured,
+const additions=require('./evidence.cjs').panels(profile,{featured,checked,
   base,svg,heading,say,tag,detail,arrow,ink,soft
 });
-return {...additions,specs,specsTitle,skillGroups,skillCard,browse,finish,section,links,profile,base,featured,languages,dimensions,hero,heroTitle,bio,bioTitle,intro,contact,card,projectTitle,history,activity};
+return {...additions,checked,specs,specsTitle,skillGroups,skillCard,browse,finish,section,links,profile,base,featured,languages,dimensions,hero,heroTitle,bio,bioTitle,intro,contact,card,projectTitle,history,activity};
 }
-module.exports={createPanels,description,display};
+module.exports={createPanels};

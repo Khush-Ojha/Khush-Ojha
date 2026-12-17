@@ -17,6 +17,7 @@ const query=`query Profile($login: String!, $after: String, $from: DateTime!, $t
       totalCount pageInfo { hasNextPage endCursor }
       nodes {
         name description pushedAt isArchived isPrivate isFork stargazerCount forkCount
+        defaultBranchRef { target { oid } }
         primaryLanguage { name }
         languages(first: 100, orderBy: {field: SIZE, direction: DESC}) {
           totalCount edges { size node { name } }
@@ -73,7 +74,7 @@ async function collect(login,token,{request=fetch,now=new Date()}={}){
       const lang=r.languages;
       if(!lang||lang.totalCount!==lang.edges.length)throw Error('Incomplete language data for '+r.name);
       repositories.push({
-        name:r.name,description:r.description||'',language:r.primaryLanguage?.name||'',
+        name:r.name,head:r.defaultBranchRef?.target?.oid||null,description:r.description||'',language:r.primaryLanguage?.name||'',
         pushedAt:r.pushedAt,stars:r.stargazerCount,forks:r.forkCount,
         languages:Object.fromEntries(lang.edges.map(e=>[e.node.name,e.size]))
       });

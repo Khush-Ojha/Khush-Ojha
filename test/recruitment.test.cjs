@@ -1,4 +1,5 @@
 'use strict';
+const fixture=require('./builds-fixture.cjs');
 const {test}=require('node:test'),assert=require('node:assert/strict');
 const {saved,assemble}=require('../scripts/build.cjs');
 const {selectWork,fetchWork}=require('../scripts/work.cjs');
@@ -50,9 +51,9 @@ test('profile preferences and five contact tiles keep correct destinations and p
   for(const suffix of ['','-phone','-still','-phone-still'])assert.ok(files['assets/driver'+suffix+'.svg'].includes('India · Open to remote work'));
 });
 test('each measurement leads to a documented experiment',()=>{
-  const report=require('node:fs').readFileSync(require('node:path').join(__dirname,'../evidence/README.md'),'utf8');
+  const report=fixture.reportText;
   const data={...source,pinned:[],repositories:['DNS-Resolver','Load-Balancer','Mini-ORM','Go-Key-Value'].map(name=>({...source.repositories[0],name}))};
-  const md=assemble(data,avatar)['README.md'];
+  const md=assemble(data,avatar,fixture)['README.md'];
   const anchors=[...md.matchAll(/evidence\/README\.md#([\w-]+)/g)];
   assert.equal(anchors.length,4);
   for(const [,id] of anchors)assert.ok(report.toLowerCase().includes('## '+id.replaceAll('-',' ')));
@@ -60,7 +61,7 @@ test('each measurement leads to a documented experiment',()=>{
 test('card technologies and results stay with each build when pins change',()=>{
   const pinned=['New-Project','Mini-ORM','DNS-Resolver'];
   const repositories=pinned.map(name=>({...source.repositories[0],name,language:name==='Mini-ORM'?'TypeScript':'Go'}));
-  const files=assemble({...source,pinned,repositories},avatar);
+  const files=assemble({...source,pinned,repositories},avatar,fixture);
   for(const suffix of ['','-phone','-still','-phone-still']){
     const tile=id=>files['assets/'+id+suffix+'.svg'];
     assert.doesNotMatch(tile('project-1'),/Jest|UDP|HTTP|TCP/);

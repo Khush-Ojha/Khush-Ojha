@@ -1,8 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="80" height="82" viewBox="0 0 80 82" role="img" aria-label="Email">
-    <defs><clipPath id="edge"><rect width="80" height="82"/></clipPath><radialGradient id="mist"><stop stop-color="#accdf0" stop-opacity=".47"/><stop offset=".43" stop-color="#92b9e3" stop-opacity=".175"/><stop offset="1" stop-color="#7c9dc3" stop-opacity="0"/></radialGradient>
-  </defs>
-    <g clip-path="url(#edge)" font-family="'Segoe UI',Arial,sans-serif"><rect width="80" height="82" fill="#000"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="82" viewBox="0 0 80 82" preserveAspectRatio="none" role="img" aria-label="Email" style="background:#000">
+      <g font-family="'Segoe UI',Arial,sans-serif" shape-rendering="crispEdges"><rect width="80" height="82" fill="#000"/></g>
+      <g font-family="'Segoe UI',Arial,sans-serif">
     <path d="M0 .5H80" stroke="#202934"/>
     <path d="M1 4h18v12H1ZM1 4l9 7 9-7" transform="translate(29.5 14) scale(1.05)" fill="none" stroke="#b6cee7" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round"/>
-    <text x="40" y="62" fill="#edf1f6" font-size="18" text-anchor="middle" font-weight="500">Email</text>
+    <text x="40" y="62" fill="#edf1f6" font-size="20" text-anchor="middle" font-weight="500">Email</text>
     </g></svg>

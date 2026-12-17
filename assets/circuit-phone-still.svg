@@ -407,19 +407,19 @@
     <use xlink:href="#near" fill="none" stroke="white" opacity="0.97" stroke-width="0.6" />
   </g></g><g opacity="1"><use xlink:href="#car0"/></g><g opacity="0"><use xlink:href="#car1"/></g><g opacity="0"><use xlink:href="#car2"/></g><g opacity="0"><use xlink:href="#car3"/></g><g opacity="1"><use xlink:href="#car4"/></g><g id="label0"><g transform="translate(89.14 -65.6)"><g opacity="1"><path d="M16.48 -6.66L91.41 -36.95" stroke="#abbccc" stroke-width="1.7" opacity=".7"></path><g transform="translate(138.41 -55.95)"><g stroke="#000" stroke-width="5" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">
     <text y="-4" font-size="28" font-weight="bold" fill="#a9ddff">Go</text>
-    <text y="22" font-family="Consolas,'Liberation Mono',monospace" font-size="24" fill="#c0d8f1">53.1%</text>
+    <text y="22" font-family="Consolas,'Liberation Mono',monospace" font-size="25" fill="#deedff">53.1%</text>
   </g></g></g></g></g><g id="label1"><g transform="translate(-31.21 -107.04)"><g opacity="1"><path d="M-11.74 -4.18L-71.62 -25.49" stroke="#abbccc" stroke-width="1.7" opacity=".7"></path><g transform="translate(-119.62 -42.57)"><g stroke="#000" stroke-width="5" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">
     <text y="-4" font-size="28" font-weight="bold" fill="#f4f8ff" transform="scale(.83 1)" textLength="102" lengthAdjust="spacingAndGlyphs">Python</text>
-    <text y="22" font-family="Consolas,'Liberation Mono',monospace" font-size="24" fill="#c0d8f1">31.3%</text>
+    <text y="22" font-family="Consolas,'Liberation Mono',monospace" font-size="25" fill="#deedff">31.3%</text>
   </g></g></g></g></g><g id="label2"><g transform="translate(154.99 31.08)"><g opacity="1"><path d="M20.76 0.08L76.38 0.31" stroke="#abbccc" stroke-width="1.7" opacity=".7"></path><g transform="translate(136.38 0.56)"><g stroke="#000" stroke-width="5" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">
     <text y="-4" font-size="28" font-weight="bold" fill="#f4f8ff" transform="scale(.83 1)" textLength="130" lengthAdjust="spacingAndGlyphs">TypeScript</text>
-    <text y="22" font-family="Consolas,'Liberation Mono',monospace" font-size="24" fill="#c0d8f1">13.4%</text>
+    <text y="22" font-family="Consolas,'Liberation Mono',monospace" font-size="25" fill="#deedff">13.4%</text>
   </g></g></g></g></g><g id="label3"><g transform="translate(-125.94 -16)"><g opacity="1"><path d="M-21.22 -7.18L-67.09 -22.69" stroke="#abbccc" stroke-width="1.7" opacity=".7"></path><g transform="translate(-114.09 -38.59)"><g stroke="#000" stroke-width="5" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">
     <text y="-4" font-size="28" font-weight="bold" fill="#f4f8ff">HTML</text>
-    <text y="22" font-family="Consolas,'Liberation Mono',monospace" font-size="24" fill="#c0d8f1">1.4%</text>
+    <text y="22" font-family="Consolas,'Liberation Mono',monospace" font-size="25" fill="#deedff">1.4%</text>
   </g></g></g></g></g><g id="label4"><g transform="translate(-129.51 71.15)"><g opacity="1"><path d="M-8.79 13.68L-32.55 50.66" stroke="#abbccc" stroke-width="1.7" opacity=".7"></path><g transform="translate(-52.47 81.66)"><g stroke="#000" stroke-width="5" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">
     <text y="-4" font-size="28" font-weight="bold" fill="#f4f8ff" transform="scale(.83 1)" textLength="130" lengthAdjust="spacingAndGlyphs">JavaScript</text>
-    <text y="22" font-family="Consolas,'Liberation Mono',monospace" font-size="24" fill="#c0d8f1">0.7%</text>
+    <text y="22" font-family="Consolas,'Liberation Mono',monospace" font-size="25" fill="#deedff">0.7%</text>
   </g></g></g></g></g></g></g></g>
     <text x="24" y="26" fill="#b6cee7" font-size="14" font-family="Consolas,'Liberation Mono',monospace" font-weight="bold" letter-spacing="1">CODE BY LANGUAGE</text>
     </g></svg>

@@ -54,6 +54,7 @@ test('social links are canonical and the portrait must be a raster image',()=>{
 function githubPage(after){
   const days=calendar(today,{[today]:2}).days.map(d=>({date:d.date,contributionCount:d.count}));
   const repo={
+    defaultBranchRef:after?null:{target:{oid:'b'.repeat(40)}},
     name:after?'beta':'alpha',description:'A < B & C',primaryLanguage:{name:'Go'},
     pushedAt:now.toISOString(),stargazerCount:1,forkCount:0,
     languages:{totalCount:1,edges:[{node:{name:'Go'},size:100}]}
@@ -85,6 +86,7 @@ test('refresh loads every page, skips the profile and only authenticates the API
   const result=await collect('Racer','example',{request,now});
   assert.deepEqual(cursors,[null,'page2']);
   assert.deepEqual(result.profile.repositories.map(r=>r.name),['alpha','beta']);
+  assert.deepEqual(result.profile.repositories.map(r=>r.head),['b'.repeat(40),null]);
   assert.deepEqual(result.profile.pinned,['beta']);
   assert.deepEqual(result.profile.contributions,{[today]:2});
   assert.deepEqual(result.profile.socials,['https://x.com/driver']);
@@ -266,9 +268,9 @@ test('Featured Builds pairs independent links and keeps both still and animated 
   assert.equal(grid.length,2);
   projects.forEach((repo,i)=>{
     const row=grid[Math.floor(i/2)],id='project-'+(i+1);
-    assert.equal((row.match(/<img src="\.\/assets\/project-[1-4]\.svg" alt="[^"]+">/g)||[]).length,2);
+    assert.equal((row.match(/<img src="\.\/assets\/project-[1-4]\.svg\?v=[a-f0-9]{12}" alt="[^"]+">/g)||[]).length,2);
     assert.ok(row.includes('/'+repo.name+'"><picture>'));
-    for(const suffix of ['','-phone','-compact','-medium']){
+    for(const suffix of ['','-phone','-compact','-laptop','-medium','-wide']){
       const path='assets/'+id+suffix;
       assert.ok(row.includes(path+'.svg')&&row.includes(path+'-still.svg'));
       assert.match(files[path+'.svg'],/<animate/);
@@ -311,14 +313,14 @@ test('saved data reproduces all linked images, including phone variants',()=>{
   assert.doesNotMatch(md,/last 30 days/);
   const {illuminate,lap}=require('../scripts/motion.cjs');
   for(const key of images.filter(name=>name.endsWith('-still.svg'))){
-    const [,id,layout]=key.match(/^assets\/(.+?)(-phone|-compact|-medium)?-still\.svg$/);
+    const [,id,layout]=key.match(/^assets\/(.+?)(-phone|-compact|-laptop|-medium|-wide)?-still\.svg$/);
     const phone=layout==='-phone';
     const still=files[key],live=files[key.replace('-still.svg','.svg')];
     assert.doesNotMatch(still,/<animate/);
     assert.ok(live.includes('id="moonlight"')&&live.includes('dur="'+lap+'s"'),key);
     assert.ok(illuminate(id,!!phone,still,0)===illuminate(id,!!phone,still,lap),key);
   }
-  for(const id of ['driver','specs','history']){
+  for(const id of ['driver','history',...(files['assets/specs.svg']?['specs']:[])]){
     for(const suffix of ['','-phone'])assert.ok(files['assets/'+id+suffix+'-still.svg']);
   }
   assert.match(files['assets/circuit.svg'],/<animateTransform\b/);
@@ -385,5 +387,5 @@ test('custom roles and long project names stay readable without changing the pro
   assert.ok(output['README.md'].includes('/'+project.name+'"'));
   const visible=output['assets/project-1.svg'].match(/<text[^>]*>[^<]+/g);
   assert.ok(visible.some(row=>row.endsWith('…')));
-  assert.ok(visible.length<=5);
+  assert.ok(visible.length<=6); // slot, language, title and up to three lines of copy
 });

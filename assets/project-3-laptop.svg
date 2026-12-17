@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="326" height="128.85" viewBox="0 0 420 166" role="img" aria-label="Go Key-Value Store · Go · TCP · Replays an append-only log to restore keys on restart.">
+    <defs>
+  <radialGradient id="moonlight"><stop stop-color="#f6fcff" stop-opacity="1"/><stop offset=".07" stop-color="#dbeeff" stop-opacity=".85"/><stop offset=".25" stop-color="#b0d6ff" stop-opacity=".34"/><stop offset=".56" stop-color="#88b5ec" stop-opacity=".12"/><stop offset="1" stop-color="#6999cc" stop-opacity="0"/></radialGradient>
+  <linearGradient id="silver"><stop stop-color="#9bc4fa" stop-opacity="0"/><stop offset=".6" stop-color="#aed4ff" stop-opacity=".4"/><stop offset="1" stop-color="#f2faff" stop-opacity=".98"/></linearGradient>
+</defs><defs><clipPath id="edge"><rect width="420" height="166"/></clipPath><radialGradient id="mist"><stop stop-color="#accdf0" stop-opacity=".47"/><stop offset=".43" stop-color="#92b9e3" stop-opacity=".175"/><stop offset="1" stop-color="#7c9dc3" stop-opacity="0"/></radialGradient>
+  </defs>
+    <g clip-path="url(#edge)" font-family="'Segoe UI',Arial,sans-serif"><rect width="420" height="166" fill="#000"/><g fill="#deeeff"><circle cx="287" cy="157" r="0.43" opacity="0.24"/><circle cx="405" cy="138" r="0.40" opacity="0.20"/><circle cx="403" cy="9" r="0.50" opacity="0.35"/><circle cx="357" cy="47" r="0.37" opacity="0.11"/><circle cx="318" cy="68" r="0.42" opacity="0.34"/><circle cx="305" cy="15" r="0.39" opacity="0.12"/><circle cx="393" cy="103" r="0.47" opacity="0.13"/></g><g fill="#deeeff"><circle cx="402" cy="136" r="0.69" opacity="0.10"/><circle cx="353" cy="153" r="0.57" opacity="0.24"/><circle cx="332" cy="155" r="0.61" opacity="0.19"/></g><g fill="#deeeff"><circle cx="152" cy="149" r="0.89" opacity="0.17"/><path d="M148 149h8m-4 -4v8" stroke="#d8ecff" opacity=".32" stroke-width=".46"/></g>
+    <defs>
+      <linearGradient id="cut"><stop offset=".65" stop-color="#000"/><stop offset=".81" stop-color="#fff"/></linearGradient>
+      <mask id="plate" maskUnits="userSpaceOnUse" x="0" y="0" width="420" height="166">
+      <rect width="420" height="166" fill="url(#cut)"/></mask>
+      <clipPath id="frame"><rect y="6" width="420" height="154"/></clipPath>
+    </defs>
+    <path d="M26 .5H394" stroke="#1c2833"/>
+
+    <g clip-path="url(#frame)" mask="url(#plate)">
+      <g transform="translate(349 83)">
+        <g opacity="0"><animate attributeName="opacity" dur="20s" values="0;0;0.546;0.78;0.4836;0;0" keyTimes="0;0.364;0.39725;0.4115;0.42812;0.459;1" calcMode="linear" repeatCount="indefinite"/><circle r="84" fill="url(#moonlight)" opacity=".32"/></g><circle r="90" fill="url(#mist)" opacity=".17"/>
+        <g opacity=".35" stroke="#65819a" fill="none" stroke-width=".8">
+        <path d="M-121 0h242M0 -64V64" stroke-dasharray="12 4 2 4"/>
+        <path d="M-101 -45v-7h7m188 0h7v7m0 90v7h-7m-188 0h-7v-7"/>
+        </g>
+        <g transform="scale(0.67) translate(-358 -92)" opacity="0.92"><g stroke="#bfd2e7" stroke-width=".98" stroke-linejoin="round" fill="none" opacity=".82">
+    <g opacity=".37" stroke-width=".8">
+      <path stroke-dasharray="8 5 2 5" d="M240 95H418M363 0V186"/>
+      <circle cx="364" cy="95" r="86" stroke-dasharray="3 6"/>
+      <path d="M257 9v10m-5 -5h10m21 143v10m-5 -5h10"/>
+    </g>
+    <g transform="translate(358 92) rotate(33)">
+    <g><animateTransform attributeName="transform" type="scale" values="1 1;1 1;1 .87;1 1;1 1" keyTimes="0;.15;.34;.63;1" calcMode="spline" keySplines=".4 0 .6 1;.4 0 .6 1;.4 0 .6 1;.4 0 .6 1" dur="8s" repeatCount="indefinite"/><path d="M-16 -46H16V21H-16ZM-11 21V48H11V21M-4 48V67H4V48"/>
+    <g stroke-width=".7" opacity=".7"><path d="M-15 -40q15 5 30 0"/><path d="M-15 -36q15 5 30 0"/><path d="M-15 -32q15 5 30 0"/><path d="M-15 -28q15 5 30 0"/><path d="M-15 -24q15 5 30 0"/><path d="M-15 -20q15 5 30 0"/><path d="M-15 -16q15 5 30 0"/><path d="M-15 -12q15 5 30 0"/><path d="M-15 -8q15 5 30 0"/><path d="M-15 -4q15 5 30 0"/><path d="M-15 0q15 5 30 0"/></g>
+    <g transform="scale(1 -1)">
+      <rect x="-28" y="48" width="56" height="5" rx="2"/><rect x="-25" y="53" width="50" height="5" rx="2"/>
+      <path d="M-20 58L-13 62H13L20 58M-8 62V68Q-16 82 0 86Q16 82 8 68V62"/>
+      <circle cy="76" r="5.4"/><circle cy="76" r="7.5"/>
+    </g><g transform="scale(1 1)">
+      <rect x="-28" y="48" width="56" height="5" rx="2"/><rect x="-25" y="53" width="50" height="5" rx="2"/>
+      <path d="M-20 58L-13 62H13L20 58M-8 62V68Q-16 82 0 86Q16 82 8 68V62"/>
+      <circle cy="76" r="5.4"/><circle cy="76" r="7.5"/>
+    </g>
+    <path transform="translate(0 -44)" fill="#0a0a0c" d="M-24 -4C-37 -1 -22 1 6 5S27 11 19 12L24 15C40 7 8 4 -12 1Q-24 0 -19 -2Z"/><path transform="translate(0 -32.5)" fill="#0a0a0c" d="M-24 -4C-37 -1 -22 1 6 5S27 11 19 12L24 15C40 7 8 4 -12 1Q-24 0 -19 -2Z"/><path transform="translate(0 -21)" fill="#0a0a0c" d="M-24 -4C-37 -1 -22 1 6 5S27 11 19 12L24 15C40 7 8 4 -12 1Q-24 0 -19 -2Z"/><path transform="translate(0 -9.5)" fill="#0a0a0c" d="M-24 -4C-37 -1 -22 1 6 5S27 11 19 12L24 15C40 7 8 4 -12 1Q-24 0 -19 -2Z"/><path transform="translate(0 2)" fill="#0a0a0c" d="M-24 -4C-37 -1 -22 1 6 5S27 11 19 12L24 15C40 7 8 4 -12 1Q-24 0 -19 -2Z"/><path transform="translate(0 13.5)" fill="#0a0a0c" d="M-24 -4C-37 -1 -22 1 6 5S27 11 19 12L24 15C40 7 8 4 -12 1Q-24 0 -19 -2Z"/><path transform="translate(0 25)" fill="#0a0a0c" d="M-24 -4C-37 -1 -22 1 6 5S27 11 19 12L24 15C40 7 8 4 -12 1Q-24 0 -19 -2Z"/><path transform="translate(0 36.5)" fill="#0a0a0c" d="M-24 -4C-37 -1 -22 1 6 5S27 11 19 12L24 15C40 7 8 4 -12 1Q-24 0 -19 -2Z"/>
+    </g><g opacity=".7" stroke-dasharray="4 4"><path d="M-61 -76H55M-61 76H55M-47 -85V85M39 -48V48"/></g>
+    <path d="M-51 69l4 7 4 -7M-51 -69l4 -7 4 7"/>
+  </g>
+  </g></g>
+      </g>
+    </g>
+    <text x="26" y="30" fill="#99d5f5" font-size="12.5" font-family="Consolas,'Liberation Mono',monospace" font-weight="bold" letter-spacing="1.25">P03</text><path d="M65 19v13" stroke="#3b5065"/><path transform="translate(79 16) scale(.75)" d="M1 8H7M2 12H5M3 16H7M13 9a5 5 0 1 0 0 6v-3h-3M22 12a3.5 4.5 0 1 0 -7 0a3.5 4.5 0 1 0 7 0" fill="none" stroke="#b6cee7" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><text x="102" y="30" fill="#b6cee7" font-size="14" font-family="Consolas,'Liberation Mono',monospace" >Go</text><path transform="translate(135.8 16) scale(.75)" d="M2 8h19l-5 -5M22 16H3l5 5" fill="none" stroke="#b6cee7" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><text x="158.8" y="30" fill="#b6cee7" font-size="14" font-family="Consolas,'Liberation Mono',monospace" >TCP</text>
+    <text x="25" y="62" fill="#edf1f6" font-size="24" font-weight="700" letter-spacing="-.65">Go Key-Value Store</text>
+    <text x="26" y="93" fill="#c1c9d3" font-size="15.5" >Replays an append-only log</text><text x="26" y="114" fill="#c1c9d3" font-size="15.5" >to restore keys on restart.</text>
+    <circle cx="389" cy="23" r="11" fill="#000"/>
+    <path d="M384 28l9 -9m-8 0h8v8" fill="none" stroke="#b6cee7" stroke-linecap="round" stroke-width="1.4"/><defs><clipPath id="buildLight"><rect x="23" y="-11.5" width="374" height="24"/></clipPath></defs>
+    <g clip-path="url(#buildLight)"><g opacity="0"><animate attributeName="opacity" dur="20s" values="0;0;0.68;0.68;0;0" keyTimes="0;0.3795;0.38995;0.42686;0.441;1" calcMode="linear" repeatCount="indefinite"/><g transform="translate(26 0.5)"><animateTransform attributeName="transform" type="translate" dur="20s" values="26 0.5;26 0.5;73.84 0.5;342.48 0.5;394 0.5;394 0.5" keyTimes="0;0.3795;0.3918;0.4287;0.441;1" calcMode="linear" repeatCount="indefinite"/><g transform="scale(1 1)"><path d="M-108 0 L0 -.82V.82Z" fill="url(#silver)"/>
+      <ellipse rx="38" ry="3" fill="url(#moonlight)" opacity=".52"/><ellipse rx="11.700000000000001" ry="9" fill="url(#moonlight)"/><circle r="1.36" fill="#f7fbff"/></g></g></g></g><g opacity="0"><animate attributeName="opacity" dur="20s" values="0;0;0.609;0.87;0.5394;0;0" keyTimes="0;0.4055;0.4237;0.4315;0.4406;0.4575;1" calcMode="linear" repeatCount="indefinite"/><g transform="translate(389 23)"><circle r="13" fill="url(#moonlight)" opacity=".47"/><path d="M-5 5l9 -9m-8 0h8v8" stroke="white" stroke-width="1.4" fill="none"/></g></g></g></svg>

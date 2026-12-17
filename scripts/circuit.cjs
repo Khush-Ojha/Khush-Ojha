@@ -270,7 +270,7 @@ function machine(i,info,phone,p,frames,active){
   const fit=short.length>5?' transform="scale(.83 1)" textLength="'+Math.min(short.length*17,130)+'" lengthAdjust="spacingAndGlyphs"':'';
   const type=phone?`<g stroke="#000" stroke-width="5" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">
     <text y="-4" font-size="28" font-weight="bold" fill="${active?'#a9ddff':'#f4f8ff'}"${fit}>${xml(short)}</text>
-    <text y="22" font-family="Consolas,'Liberation Mono',monospace" font-size="24" fill="#c0d8f1">${xml(info.pct)}</text>
+    <text y="22" font-family="Consolas,'Liberation Mono',monospace" font-size="25" fill="#deedff">${xml(info.pct)}</text>
   </g>`:`<g stroke="#010309" stroke-width="4.8" stroke-linejoin="round" paint-order="stroke" font-size="14" font-family="Consolas,'Liberation Mono',monospace" text-anchor="middle">
   <text y="5" font-weight="bold" fill="${active?'#a9ddff':'#f0f4f9'}">${xml(short)}<tspan dx="7" fill="#d1e1f7" font-weight="normal">${xml(info.pct)}</tspan></text></g>`;
   const leader=`<path d="${p.thread}" stroke="#abbccc" stroke-width="${phone?1.7:'.87'}" opacity=".7">${anim('d',frames&&frames.map(f=>f.thread))}</path>`;

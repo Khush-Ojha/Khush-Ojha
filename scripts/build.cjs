@@ -12,6 +12,7 @@ const root=path.join(__dirname,'..');
 const read=p=>fs.readFileSync(path.join(root,p));
 const sky=read('scripts/art/space.png').toString('base64');
 const portrait=avatar=>'data:'+avatarType(avatar)+';base64,'+avatar.toString('base64');
+const cardSizes=[['-compact',1099,312],['-laptop',1159,326],['-medium',1219,366],['-wide',1279,394]];
 const count=(n,unit)=>n+' '+unit+(n===1?'':'s');
 
 function anchor(url,content){
@@ -19,8 +20,9 @@ function anchor(url,content){
   const title=url.startsWith('mailto:')?` title="${xml(decodeURIComponent(new URL(url).pathname))}"`:'';
   return `<a href="${xml(url)}"${title}>${content}</a>`;
 }
-function assemble(profile,avatar,settings){
-  const {links,base,featured,hero,heroTitle,bio,bioTitle,contact,specs,specsTitle,skillGroups,skillCard,browse,finish,section,card,projectTitle,activity:a,history,intro,collaboration,highlights,highlightsHeader}=createPanels(profile,portrait(avatar),sky,settings);
+function assemble(profile,avatar,settings,warnings=[]){
+  const {checked,links,base,featured,hero,heroTitle,bio,bioTitle,contact,specs,specsTitle,skillGroups,skillCard,browse,finish,section,card,projectTitle,activity:a,history,intro,collaboration,highlights,highlightsHeader}=createPanels(profile,portrait(avatar),sky,settings);
+  warnings.push(...checked.warnings);
   const rows=[],files={};
   function tile(id,alt,render,options={}){
     const {href,width='100%',motion=true,paired=false}=options;
@@ -29,21 +31,26 @@ function assemble(profile,avatar,settings){
       const svg=render(phone,motion);
       files[key+'.svg']=motion?illuminate(id,phone,svg):svg;
       if(motion)files[key+'-still.svg']=render(phone,false);
+      // Each card fills the available column on phones and tablets. Keep its viewBox.
+      if(paired&&phone){
+        for(const state of motion?['','-still']:['']){
+          const file=key+state+'.svg';
+          files[file]=files[file].replace(/width="420" height="(\d+)"/,(_,h)=>`width="840" height="${2*h}"`);
+        }
+      }
     }
-    // The title is drawn in the SVG. Invalidate the cached graphic whenever
-    // its content changes, without forcing a reload on activity-only refreshes.
+    // Hash the exact bytes written for each size and motion preference.
     function url(suffix){
       const file=`assets/${id}${suffix}.svg`;
-      if(!['driver','resume','email','portfolio','linkedin','x','circuit','history','highlights','specs','browse','finish','collaboration'].includes(id)&&!id.startsWith('highlight-')&&!id.startsWith('skill-'))return './'+file;
       const version=createHash('sha256').update(files[file].replace(/[ \t]+$/gm,'')).digest('hex').slice(0,12);
       return './'+file+'?v='+version;
     }
     const source=(suffix,media)=>`<source media="${media}" srcset="${url(suffix)}">`;
     // Intrinsic card sizes let a pair fit beside GitHub's sidebar without
     // shrinking the phone cards to half width or duplicating any links.
-    const sizes=paired?[['-phone',1023],['-compact',1159],['-medium',1279]]:[['-phone',760]];
+    const sizes=paired?[['-phone',1023],...cardSizes]:[['-phone',760]];
     if(paired){
-      for(const [suffix,w] of [['-compact',312],['-medium',366]]){
+      for(const [suffix,,w] of cardSizes){
         for(const state of motion?['','-still']:['']){
           const key='assets/'+id;
           files[key+suffix+state+'.svg']=files[key+state+'.svg'].replace(/width="(\d+)" height="(\d+)"/,(_,width,height)=>`width="${w}" height="${(height*w/width).toFixed(2)}"`);
@@ -76,7 +83,7 @@ function assemble(profile,avatar,settings){
     rows.push([tile('highlights','Engineering evidence · Tested on pinned revisions',highlightsHeader)]);
     highlights.forEach(({href,title,draw},i)=>rows.push([tile('highlight-'+(i+1),title,draw,{href})]));
   }
-  const split=rows.length,notes=engineeringNotes(profile,featured);
+  const split=rows.length,notes=engineeringNotes(profile,featured,checked);
   if(collaboration)rows.push([tile('collaboration',collaboration.title,collaboration.draw,{href:collaboration.href,motion:false})]);
   if(skillGroups.length){
     rows.push([tile('specs',specsTitle,specs)]);
@@ -91,7 +98,7 @@ function assemble(profile,avatar,settings){
   const lead=intro?block(rows.slice(0,2))+'\n<p align="center">'+xml(intro)+'</p>\n\n':'';
   const main=block(rows.slice(intro?2:0,notes?split:rows.length));
   const md=lead+main+(notes?'\n'+notes+'\n\n'+block(rows.slice(split)):'');
-  const outputs={'README.md':md};
+  const outputs={'README.md':md,'evidence/skills.md':require('./review.cjs').skillsPage(checked.groups)};
   for(const [file,svg] of Object.entries(files))outputs[file]=svg.replace(/[ \t]+$/gm,'');
   return outputs;
 }
@@ -101,7 +108,12 @@ function saved() {
 async function build(live=false){
   const data=live?await collect('Khush-Ojha',process.env.GITHUB_TOKEN):saved();
   if(live)data.profile.work=await fetchWork(data.profile);
-  const outputs=assemble(data.profile,data.avatar);
+  const warnings=[];
+  const outputs=assemble(data.profile,data.avatar,undefined,warnings);
+  for(const warning of warnings){
+    const message=warning.replaceAll('%','%25').replaceAll('\r','%0D').replaceAll('\n','%0A');
+    console.warn((process.env.GITHUB_ACTIONS?'::warning file=scripts/profile.md::':'Review: ')+message);
+  }
   if(live) {
     outputs['data/profile.json']=JSON.stringify(data.profile,null,2)+'\n';
     outputs['data/avatar']=data.avatar;
@@ -112,7 +124,7 @@ async function build(live=false){
     fs.writeFileSync(path.join(root,name),content);
   }
   for(const name of fs.readdirSync(path.join(root,'assets'))){
-    if(/^((project-[1-4]|specs|skill-\d+|browse|featured|pit|behind|highlights|highlight-[1-4]|collaboration)(-phone|-compact|-medium)?(-still)?|activity(-small)?|builds(-small)?|driver-small)\.svg$/.test(name)&&!outputs['assets/'+name]){
+    if(/^((project-[1-4]|specs|skill-\d+|browse|featured|pit|behind|highlights|highlight-[1-4]|collaboration)(-phone|-compact|-laptop|-medium|-wide)?(-still)?|activity(-small)?|builds(-small)?|driver-small)\.svg$/.test(name)&&!outputs['assets/'+name]){
       fs.unlinkSync(path.join(root,'assets',name));
     }
   }
