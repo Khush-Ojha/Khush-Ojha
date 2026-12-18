@@ -2,7 +2,7 @@
   "login": "Khush-Ojha",
   "bio": "Building backend systems with Go and TypeScript. Interested in networking, concurrency and developer tools.",
   "location": "INDIA",
-  "publicRepos": 8,
+  "publicRepos": 9,
   "followers": 9,
   "socials": [
     "https://www.linkedin.com/in/khush-ojha",
@@ -15,6 +15,18 @@
     "Load-Balancer"
   ],
   "repositories": [
+    {
+      "name": "TypeRush",
+      "head": "6b87946502a33e9beef8e75f71af6982f2249db9",
+      "description": "A terminal typing game built in Rust, one challenge at a time.",
+      "language": "Rust",
+      "pushedAt": "2026-12-18T12:32:34Z",
+      "stars": 0,
+      "forks": 0,
+      "languages": {
+        "Rust": 546
+      }
+    },
     {
       "name": "DNS-Resolver",
       "head": "4ec55ce5ef533d0367ef6d4e6bc3d88d303185c8",
@@ -118,7 +130,8 @@
     "2026-12-14": 15,
     "2026-12-15": 4,
     "2026-12-16": 1,
-    "2026-12-17": 4
+    "2026-12-17": 4,
+    "2026-12-18": 4
   },
   "work": {}
 }
