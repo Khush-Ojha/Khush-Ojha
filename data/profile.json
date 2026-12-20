@@ -16,6 +16,18 @@
   ],
   "repositories": [
     {
+      "name": "TypeRush",
+      "head": "177c3469b242c567edad3b77905297a756223332",
+      "description": "A terminal typing game built in Rust, one challenge at a time.",
+      "language": "Rust",
+      "pushedAt": "2026-12-20T18:30:16Z",
+      "stars": 0,
+      "forks": 0,
+      "languages": {
+        "Rust": 17118
+      }
+    },
+    {
       "name": "Load-Balancer",
       "head": "5288fd32c062720b215b69292da36d99b8261aff",
       "description": "Go-LoadBalancer: A High-Performance HTTP Load Balancer",
@@ -62,18 +74,6 @@
       "forks": 0,
       "languages": {
         "Go": 8371
-      }
-    },
-    {
-      "name": "TypeRush",
-      "head": "6b87946502a33e9beef8e75f71af6982f2249db9",
-      "description": "A terminal typing game built in Rust, one challenge at a time.",
-      "language": "Rust",
-      "pushedAt": "2026-12-18T12:32:34Z",
-      "stars": 0,
-      "forks": 0,
-      "languages": {
-        "Rust": 14363
       }
     },
     {
