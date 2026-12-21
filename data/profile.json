@@ -2,7 +2,7 @@
   "login": "Khush-Ojha",
   "bio": "Building backend systems with Go and TypeScript. Interested in networking, concurrency and developer tools.",
   "location": "INDIA",
-  "publicRepos": 9,
+  "publicRepos": 10,
   "followers": 9,
   "socials": [
     "https://www.linkedin.com/in/khush-ojha",
@@ -133,7 +133,7 @@
     "2026-12-17": 4,
     "2026-12-18": 4,
     "2026-12-19": 5,
-    "2026-12-21": 1
+    "2026-12-21": 3
   },
   "work": {}
 }
