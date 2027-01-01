@@ -13,7 +13,6 @@ const read=p=>fs.readFileSync(path.join(root,p));
 const sky=read('scripts/art/space.png').toString('base64');
 const portrait=avatar=>'data:'+avatarType(avatar)+';base64,'+avatar.toString('base64');
 const cardSizes=[['-compact',1159,312],['-medium',1279,366]];
-const count=(n,unit)=>n+' '+unit+(n===1?'':'s');
 
 function anchor(url,content){
   if(!url)return content;
@@ -83,8 +82,7 @@ function assemble(profile,avatar,settings,warnings=[]){
     const groups=skillGroups.map(({href,title},i)=>tile('skill-'+(i+1),title,phone=>skillCard(i,phone),{paired:true,href}));
     for(let i=0;i<groups.length;i+=2)rows.push(groups.slice(i,i+2));
   }
-  const facts=`${count(a.total,'contribution')} over ${count(a.active,'active day')} in the last 365 days through ${profile.through}.`;
-  rows.push([tile('history','Race History. '+facts,history)]);
+  rows.push([tile('history',`Race History. Season ${a.year}. ${a.facts} through ${profile.through}.`,history)]);
   rows.push([tile('finish','Checkered flag',finish,{motion:false})]);
   const block=group=>'<p align="center">'+group.map(row=>row.join('')).join('<br>')+'</p>\n';
   // Keep the introduction selectable between contact links and the circuit.

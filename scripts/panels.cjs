@@ -48,7 +48,7 @@ function heading(x,y,w,name,tail=''){
   const right=w-x;
   const small=w===420;
   const title=small?say(x+30,y,name,14,ice,`font-family="${mono}" font-weight="bold" letter-spacing="1.15"`):tag(x+30,y,name);
-  return ticks(x,y)+title+ruler(x+50+name.length*(small?9.8:8.7),y-4.5,right-(tail?94:0))+
+  return ticks(x,y)+title+ruler(x+50+name.length*(small?9.8:8.7),y-4.5,right-(tail?tail.length*(small?8.5:7.3)+20:0))+
     (tail?detail(right,y,tail,small?14:12,ice,'text-anchor="end"'):'');
 }
 const describe=rows=>'Top languages in my public projects by code size. '+rows.map(l=>l.name+' '+l.pct).join(', ')+'.';
@@ -280,7 +280,7 @@ function section(phone){
   return svg(w,54,'Featured builds',heading(x,34,w,'FEATURED BUILDS'),32);
 }
 function history(phone){
-  const {days,total,active}=activity;
+  const {days,year,facts}=activity;
   const w=phone?420:840,h=phone?143:182,x=phone?24:28;
   const start=new Date(days[0].date).getUTCDay();
   const cols=Math.ceil((start+days.length)/7),dx=(w-2*x)/cols,side=dx*.74,dy=phone?dx:11.2;
@@ -293,12 +293,13 @@ function history(phone){
       months+=detail(left.toFixed(1),58,month,phone?12:11.5,'#a0b0c3');
       prev=col;
     }
+    const box=`<rect x="${left.toFixed(2)}" y="${y.toFixed(2)}" width="${side.toFixed(2)}" height="${(dy*.74).toFixed(2)}" rx="${phone?.9:2}"`;
+    if(count===null)return `${box} fill="none" stroke="#1c2933" stroke-width="${phone?.7:.85}"><title>${date} · Upcoming</title></rect>`;
     const color=colors[count===0?0:count===1?1:count<4?2:count<7?3:4];
-    return `<rect x="${left.toFixed(2)}" y="${y.toFixed(2)}" width="${side.toFixed(2)}" height="${(dy*.74).toFixed(2)}" rx="${phone?.9:2}" fill="${color}"><title>${date} · ${count}</title></rect>`;
+    return `${box} fill="${color}"><title>${date} · ${count}</title></rect>`;
   }).join('');
-  const facts=total+' contributions over '+active+' active days';
   const text=detail(x,h-11,facts,phone?13:13.5,soft);
-  return svg(w,h,facts,heading(x,32,w,'RACE HISTORY','365 DAYS')+months+heat+text,71,'bottom');
+  return svg(w,h,`Season ${year}. ${facts} through ${profile.through}.`,heading(x,32,w,'RACE HISTORY','SEASON '+year)+months+heat+text,71,'bottom');
 }
 const additions=require('./evidence.cjs').panels(profile,{featured,checked,
   base,svg,heading,say,tag,detail,arrow,ink,soft

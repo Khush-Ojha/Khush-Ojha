@@ -33,7 +33,7 @@ The generator rewrites `README.md`, `evidence/skills.md` and the artwork in `ass
 
 - The circuit shows the five largest languages by bytes. Percentages use all languages in original, public, unarchived repositories, excluding the profile repo.
 - Project cards follow the first four eligible pins. They always keep GitHub’s order. Recently pushed projects fill empty slots. The latest push uses the same eligibility rules. The public repo count includes all public repos.
-- Race History counts contributions and active days over 365 UTC days through the refresh date. The scan only highlights dates with contributions.
+- Race History shows January through December of the refresh year in UTC. Totals cover January 1 through the refresh date. Future dates are hollow. Only days with contributions light up during the scan.
 - The portrait and X link come from GitHub. An optional `## Introduction` section in [profile.md](profile.md) adds a line between the contact links and the circuit. Omitting it keeps the panels together even when the GitHub bio changes. Alternative roles use native type. Each skills line uses `- Group | First skill, Second skill`. Edit the lines as your stack changes.
 - The five contact images stay together. Add links in [contacts.md](contacts.md) to activate Résumé and Portfolio. LinkedIn uses the configured URL and X follows the public GitHub profile. Set or clear Location and Work preferences in [profile.md](profile.md).
 - The highlighted car represents the primary language of the most recently pushed eligible repository. A public pull request updated in the last 14 UTC days in one of the owner's eligible projects takes priority. The highlight only appears for a language in the top five.
@@ -64,7 +64,7 @@ flowchart LR
   C --> D[Desktop and phone SVGs]
   D --> E[README pictures]
   A --> F[Daily contributions]
-  F --> G[365-day contribution grid]
+  F --> G[Calendar-year contribution grid]
   G --> E
 ```
 

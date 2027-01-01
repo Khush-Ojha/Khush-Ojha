@@ -53,7 +53,7 @@ function contacts(urls){
 async function collect(login,token,{request=fetch,now=new Date()}={}){
   if(!token)throw Error('Set GITHUB_TOKEN for an online refresh, or run node scripts/build.cjs for the saved data.');
   const to=now.toISOString(),through=to.slice(0,10);
-  const from=new Date(Date.parse(through)-364*86400000).toISOString();
+  const from=new Date(Date.UTC(now.getUTCFullYear(),0,1)).toISOString();
   const repositories=[];
   let after=null,user;
   do{
@@ -87,7 +87,8 @@ async function collect(login,token,{request=fetch,now=new Date()}={}){
   if(user.twitterUsername)accounts.push('https://x.com/'+user.twitterUsername);
   const days=user.contributionsCollection.contributionCalendar.weeks
     .flatMap(w=>w.contributionDays).filter(d=>d.date>=from.slice(0,10)&&d.date<=through);
-  if(new Set(days.map(d=>d.date)).size!==365)throw Error('Incomplete contribution history');
+  const elapsed=1+(Date.parse(through)-Date.parse(from))/86400000;
+  if(new Set(days.map(d=>d.date)).size!==elapsed)throw Error('Incomplete contribution history');
   const profile={
     login:user.login,bio:user.bio||'',location:user.location||'',
     publicRepos:user.repositories.totalCount,followers:user.followers.totalCount,

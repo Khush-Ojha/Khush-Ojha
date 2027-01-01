@@ -8,19 +8,24 @@ function includesProject(r,owner) {
 }
 function calendar(through,counts) {
   const end=Date.parse(through);
-  if(!Number.isFinite(end)) throw Error('Missing contribution date');
-  const days=Array.from({length:365},(_,i)=>{
-    const date=new Date(end-(364-i)*86400000).toISOString().slice(0,10);
-    return {date,count:counts[date]||0};
+  if(!Number.isFinite(end)||new Date(end).toISOString().slice(0,10)!==through) throw Error('Missing contribution date');
+  const year=new Date(end).getUTCFullYear();
+  const start=Date.UTC(year,0,1),length=(Date.UTC(year+1,0,1)-start)/86400000;
+  const days=Array.from({length},(_,i)=>{
+    const date=new Date(start+i*86400000).toISOString().slice(0,10);
+    return {date,count:date>through?null:(counts[date]??0)};
   });
   let longest=0,streak=0,total=0,active=0;
   for(const day of days){
+    if(day.count===null)break;
     if(!Number.isSafeInteger(day.count)||day.count<0) throw Error('Invalid contribution count');
     total+=day.count;
     if(day.count){active++;streak++;}else{streak=0;}
     longest=Math.max(longest,streak);
   }
-  return {days,streak,longest,total,active};
+  const count=(n,unit)=>n+' '+unit+(n===1?'':'s');
+  const facts=count(total,'contribution')+' over '+count(active,'active day');
+  return {year,days,streak,longest,total,active,facts};
 }
 function summary(data){
   const projects=data.repositories.filter(r=>includesProject(r,data.login))

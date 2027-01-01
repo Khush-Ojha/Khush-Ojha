@@ -29,17 +29,43 @@ test('pins stay in order and language shares use all eligible bytes',()=>{
     [['Go','30.0%'],['C','20.0%'],['D','20.0%'],['E','15.0%'],['F','10.0%']]);
 });
 
-test('365-day window includes the final UTC day and leap day',()=>{
+test('seasons span the full UTC calendar year and count through the refresh day',()=>{
   const a=calendar(today,{
     '2023-03-02':100,'2023-03-03':2,'2024-01-31':1,'2024-02-01':2,'2024-02-02':3,
     '2024-02-29':4,'2024-03-01':5,'2024-03-02':100
   });
-  assert.equal(a.days.length,365);
-  assert.equal(a.days[0].date,'2023-03-03');
-  assert.equal(a.days.at(-2).date,'2024-02-29');
-  assert.deepEqual([a.total,a.active,a.streak,a.longest],[17,6,2,3]);
+  assert.equal(a.days.length,366);
+  assert.equal(a.days[0].date,'2024-01-01');
+  assert.equal(a.days[59].date,'2024-02-29');
+  assert.equal(a.days[61].count,null);
+  assert.equal(a.days.at(-1).date,'2024-12-31');
+  assert.deepEqual([a.total,a.active,a.streak,a.longest],[15,5,2,3]);
   assert.equal(calendar(today,{}).longest,0);
   assert.throws(()=>calendar(today,{[today]:-1}),/Invalid/);
+});
+
+test('Race History resets on January 1 and keeps future cells out of the scan',()=>{
+  const through='2027-01-01';
+  const contributions={'2026-12-31':9,[through]:1,'2027-01-02':3};
+  const files=assemble({...profile,through,contributions},avatar);
+  assert.ok(files['README.md'].includes('Season 2027. 1 contribution over 1 active day through 2027-01-01.'));
+  for(const suffix of ['','-phone']){
+    const key='assets/history'+suffix;
+    const still=files[key+'-still.svg'],live=files[key+'.svg'];
+    assert.match(still,/SEASON 2027/);
+    assert.doesNotMatch(still,/2026-12|365 DAYS|<animate/);
+    assert.equal((still.match(/ · Upcoming</g)||[]).length,364);
+    assert.match(still,/<title>2027-01-01 · 1<\/title>/);
+    assert.match(still,/<title>2027-12-31 · Upcoming<\/title>/);
+    const mask=live.match(/<clipPath id="activity">(.*?)<\/clipPath>/)[1];
+    assert.equal((mask.match(/<rect /g)||[]).length,1);
+    assert.match(live,/dur="20s"/);
+  }
+  const leap=calendar('2028-12-31',{'2028-01-01':3,'2028-12-31':5});
+  assert.equal(leap.days.length,366);
+  assert.equal(leap.total,8);
+  assert.ok(leap.days.every(day=>day.count!==null));
+  assert.equal(calendar('2029-01-01',contributions).total,0);
 });
 
 test('social links are canonical and the portrait must be a raster image',()=>{
@@ -52,7 +78,7 @@ test('social links are canonical and the portrait must be a raster image',()=>{
 });
 
 function githubPage(after){
-  const days=calendar(today,{[today]:2}).days.map(d=>({date:d.date,contributionCount:d.count}));
+  const days=calendar(today,{[today]:2}).days.filter(d=>d.date<=today).map(d=>({date:d.date,contributionCount:d.count}));
   const repo={
     defaultBranchRef:after?null:{target:{oid:'b'.repeat(40)}},
     name:after?'beta':'alpha',description:'A < B & C',primaryLanguage:{name:'Go'},
@@ -74,7 +100,7 @@ test('refresh loads every page, skips the profile and only authenticates the API
     if(String(url)==='https://api.github.com/graphql'){
       assert.equal(opts.headers.Authorization,'Bearer example');
       const {variables}=JSON.parse(opts.body);
-      assert.equal(variables.from,'2023-03-03T00:00:00.000Z');
+      assert.equal(variables.from,'2024-01-01T00:00:00.000Z');
       assert.equal(variables.to,now.toISOString());
       cursors.push(variables.after);
       return Response.json({data:{user:githubPage(variables.after)}});
@@ -96,7 +122,7 @@ test('refresh loads every page, skips the profile and only authenticates the API
   assert.match(output['assets/project-1.svg'],/A &lt; B &amp; C/);
   assert.ok(!output['assets/project-3.svg']);
   assert.match(output['README.md'],/Racer\/beta/);
-  assert.ok(output['README.md'].includes('2 contributions over 1 active day in the last 365 days'));
+  assert.ok(output['README.md'].includes('Season 2024. 2 contributions over 1 active day through 2024-03-01'));
   assert.doesNotMatch(output['README.md'],/current streak|longest streak/i);
 });
 
@@ -367,9 +393,9 @@ test('editable skills, annual race history and pin changes',()=>{
   for(const phone of [true,false]){
     const history=panels.history(phone);
     assert.match(history,/RACE HISTORY/);
-    assert.equal((history.match(/<title>/g)||[]).length,365);
+    assert.equal((history.match(/<title>/g)||[]).length,panels.activity.days.length);
     assert.doesNotMatch(history,/TELEMETRY|<animate|30 days/);
-    assert.ok(history.includes(panels.activity.total+' contributions'));
+    assert.ok(history.includes(panels.activity.facts));
     assert.match(panels.specs(phone),/ENGINE SPECIFICATIONS/);
   }
   assert.ok(Buffer.byteLength(panels.hero(true))<Buffer.byteLength(panels.hero(false)));
